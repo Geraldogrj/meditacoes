@@ -1,0 +1,1169 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meditação Interativa - Como Proteger Sua Família em 5 Decisões Espirituais</title>
+<style>
+  :root {
+    --verde: #3d5a4c;
+    --verde-claro: #5b7a68;
+    --verde-suave: #e8efe9;
+    --grafite: #2e3532;
+    --grafite-claro: #55605b;
+    --areia: #f4f1ea;
+    --areia-escura: #e6e0d4;
+    --terracota: #a2674c;
+    --terracota-suave: #f3e6df;
+    --fundo: #faf9f6;
+    --card: #ffffff;
+    --texto: #2e3532;
+    --borda: #d8d3c8;
+    --sombra: rgba(46, 53, 50, .08);
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+    font-size: 20px;
+    line-height: 1.7;
+    background: var(--fundo);
+    color: var(--texto);
+    margin: 0;
+    padding: 0 12px 100px;
+  }
+  header {
+    background: linear-gradient(135deg, #3d5a4c 0%, #2e3532 100%);
+    color: #f4f1ea;
+    padding: 30px 16px 26px;
+    text-align: center;
+    border-radius: 0 0 18px 18px;
+    margin: 0 -12px 24px;
+    box-shadow: 0 3px 14px rgba(46,53,50,.18);
+  }
+  header h1 { margin: 0 0 8px; font-size: 26px; letter-spacing: .4px; font-weight: 600; }
+  header p { margin: 4px 0; font-size: 18px; opacity: .9; font-weight: 300; }
+
+  .abas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    margin-bottom: 22px;
+    position: sticky;
+    top: 0;
+    background: var(--fundo);
+    padding: 10px 0;
+    z-index: 50;
+  }
+  .aba {
+    background: #fff;
+    border: 2px solid var(--borda);
+    color: var(--grafite);
+    padding: 11px 18px;
+    font-size: 16px;
+    font-weight: 600;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: .2s;
+  }
+  .aba:hover { background: var(--verde-suave); border-color: var(--verde-claro); }
+  .aba.ativa { background: var(--verde); color: #fff; border-color: var(--verde); }
+
+  .dia { display: none; animation: fade .3s; }
+  .dia.ativo { display: block; }
+  @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+
+  .card {
+    background: var(--card);
+    border-radius: 14px;
+    padding: 26px;
+    margin-bottom: 22px;
+    box-shadow: 0 1px 6px var(--sombra);
+    border: 1px solid var(--areia-escura);
+    border-top: 4px solid var(--verde);
+  }
+  .card.destaque { border-top-color: var(--verde); }
+  .card h2 {
+    font-size: 22px;
+    color: var(--verde);
+    margin: 0 0 16px;
+    border-bottom: 1px solid var(--areia-escura);
+    padding-bottom: 12px;
+    font-weight: 600;
+  }
+  .card h3 {
+    font-size: 20px;
+    color: var(--grafite);
+    margin-top: 28px;
+    margin-bottom: 10px;
+    font-weight: 600;
+    letter-spacing: .2px;
+  }
+
+  .versiculo-chave {
+    font-style: italic;
+    background: var(--verde-suave);
+    border-left: 4px solid var(--verde-claro);
+    padding: 16px 20px;
+    border-radius: 8px;
+    margin: 14px 0;
+    font-size: 18px;
+    color: var(--grafite);
+    line-height: 1.65;
+  }
+  .versiculo-chave .rotulo {
+    display: block;
+    font-style: normal;
+    font-weight: 700;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--verde-claro);
+    margin-bottom: 6px;
+  }
+
+  .contexto-box { background: var(--areia); border-left: 4px solid var(--terracota); padding: 16px 18px; border-radius: 8px; margin: 16px 0; font-size: 18px; }
+  .contexto-box strong { color: var(--terracota); }
+  .oracao-box { background: var(--verde-suave); border-left: 4px solid var(--verde-claro); padding: 18px 22px; border-radius: 10px; margin: 16px 0; font-size: 18px; color: var(--grafite); }
+  .oracao-box strong { color: var(--verde); display: block; margin-bottom: 8px; font-size: 14px; text-transform: uppercase; letter-spacing: 1px; }
+
+  textarea, input[type="text"] {
+    width: 100%;
+    font-family: inherit;
+    font-size: 18px;
+    padding: 12px;
+    border: 1.5px solid var(--borda);
+    border-radius: 8px;
+    background: #fff;
+    resize: vertical;
+    min-height: 60px;
+    margin-top: 6px;
+    transition: border-color .2s;
+  }
+  textarea:focus, input:focus {
+    outline: none;
+    border-color: var(--verde-claro);
+    box-shadow: 0 0 0 3px rgba(91,122,104,.15);
+  }
+  .salvo-aviso {
+    font-size: 14px;
+    color: var(--verde-claro);
+    margin-top: 4px;
+    height: 18px;
+    font-weight: 600;
+  }
+
+  .versiculo-btn {
+    display: block;
+    width: 100%;
+    background: #fff;
+    color: var(--grafite);
+    border: 1.5px solid var(--borda);
+    padding: 12px 18px;
+    margin: 8px 0;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 17px;
+    font-weight: 600;
+    transition: .2s;
+    text-align: left;
+  }
+  .versiculo-btn:hover { background: var(--verde-suave); border-color: var(--verde-claro); color: var(--verde); }
+
+  .btn {
+    background: var(--verde);
+    color: #fff;
+    border: none;
+    padding: 12px 24px;
+    font-size: 17px;
+    font-weight: 600;
+    border-radius: 10px;
+    cursor: pointer;
+    margin: 8px 8px 8px 0;
+    transition: .2s;
+  }
+  .btn:hover { background: var(--grafite); }
+  .btn-verde { background: var(--verde-claro); }
+  .btn-verde:hover { background: var(--verde); }
+  .btn-limpar { background: #9ca3a0; }
+  .btn-limpar:hover { background: #7a827e; }
+  .btn-ouro { background: var(--terracota); }
+  .btn-ouro:hover { background: #86533c; }
+
+  .feedback { font-size: 17px; font-weight: 600; margin-top: 10px; min-height: 30px; }
+  .feedback.ok { color: var(--verde); }
+  .feedback.erro { color: var(--terracota); }
+
+  .memoriza-area { background: var(--areia); border: 1.5px dashed var(--verde-claro); border-radius: 10px; padding: 20px; margin: 14px 0; }
+  .memoriza-frase { font-size: 19px; line-height: 2.6; margin-bottom: 14px; color: var(--grafite); }
+  .lacuna {
+    display: inline-block;
+    width: 90px;
+    border: none;
+    border-bottom: 2px solid var(--terracota);
+    background: #fff;
+    font-size: 18px;
+    padding: 4px 6px;
+    margin: 0 4px;
+    text-align: center;
+    font-weight: 700;
+    color: var(--verde);
+    border-radius: 4px 4px 0 0;
+  }
+  .lacuna.larga { width: 150px; }
+  .lacuna.curta { width: 55px; }
+  .lacuna:focus { outline: none; background: #fffef9; box-shadow: 0 2px 6px rgba(162,103,76,.2); }
+  .lacuna.correta { border-bottom-color: var(--verde); background: #e3efe6; color: var(--verde); }
+  .lacuna.errada { border-bottom-color: var(--terracota); background: #f7e7e0; color: var(--terracota); }
+  .placar {
+    background: var(--grafite);
+    color: var(--areia);
+    padding: 9px 20px;
+    border-radius: 8px;
+    font-size: 17px;
+    font-weight: 600;
+    display: inline-block;
+    margin: 10px 0;
+    letter-spacing: .3px;
+  }
+
+  .check-group { margin: 12px 0; display: flex; flex-direction: column; gap: 10px; }
+  .check-item { display: flex; align-items: flex-start; gap: 12px; background: #fff; padding: 13px 15px; border-radius: 8px; border: 1.5px solid var(--borda); cursor: pointer; transition: .2s; font-size: 18px; }
+  .check-item:hover { border-color: var(--verde-claro); background: var(--verde-suave); }
+  .check-item input[type="checkbox"] { width: 22px; height: 22px; margin-top: 4px; cursor: pointer; accent-color: var(--verde); flex-shrink: 0; }
+
+  .lista-decisoes { list-style: none; padding: 0; }
+  .lista-decisoes li { background: var(--areia); border-left: 4px solid var(--terracota); padding: 14px 18px; margin-bottom: 12px; border-radius: 8px; font-size: 17px; }
+
+  .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(46,53,50,.7); z-index: 999; justify-content: center; align-items: center; padding: 16px; }
+  .modal-overlay.aberto { display: flex; }
+  .modal { background: #fff; border-radius: 14px; max-width: 720px; width: 100%; max-height: 85vh; overflow-y: auto; padding: 30px; box-shadow: 0 12px 40px rgba(46,53,50,.3); }
+  .modal h3 { margin-top: 0; color: var(--verde); border-bottom: 2px solid var(--areia-escura); padding-bottom: 12px; font-size: 22px; }
+  .modal .texto-nvi { font-size: 20px; line-height: 1.8; color: var(--grafite); }
+  .modal .ref { font-weight: 600; color: var(--terracota); margin-bottom: 14px; font-size: 15px; text-transform: uppercase; letter-spacing: .5px; }
+  .modal .pergunta { background: var(--verde-suave); border-left: 4px solid var(--verde-claro); padding: 14px 18px; border-radius: 8px; margin: 18px 0; font-size: 18px; font-weight: 600; color: var(--verde); }
+  .modal .btn-fechar { background: var(--grafite); margin-top: 18px; }
+  .modal .btn-fechar:hover { background: #1d2320; }
+
+  footer { text-align: center; color: #8a938e; font-size: 14px; margin-top: 30px; padding: 20px; border-top: 1px solid var(--borda); }
+  footer p { margin: 4px 0; }
+
+  @media (max-width: 600px) {
+    body { font-size: 18px; }
+    .aba { font-size: 14px; padding: 10px 12px; }
+    .lacuna { width: 65px; }
+    .lacuna.larga { width: 110px; }
+    .lacuna.curta { width: 45px; }
+    .card h2 { font-size: 20px; }
+    .card { padding: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🏠 Como Proteger Sua Família em 5 Decisões Espirituais</h1>
+  <p>Construindo uma família que caminha com Deus</p>
+</header>
+
+<div class="abas">
+  <button class="aba ativa" onclick="mostrarDia(0, this)">Segunda</button>
+  <button class="aba" onclick="mostrarDia(1, this)">Terça</button>
+  <button class="aba" onclick="mostrarDia(2, this)">Quarta</button>
+  <button class="aba" onclick="mostrarDia(3, this)">Quinta</button>
+  <button class="aba" onclick="mostrarDia(4, this)">Sexta</button>
+  <button class="aba" onclick="mostrarDia(5, this)">📋 Decisões</button>
+</div>
+
+<!-- ============ SEGUNDA ============ -->
+<div class="dia ativo" id="dia-0">
+  <div class="card destaque">
+    <h2>Segunda-feira – Uma família precisa saber quem ocupa o primeiro lugar</h2>
+
+    <div class="versiculo-chave">
+      <span class="rotulo">Para memorizar · Deuteronômio 6:4–5</span>
+      “Ouça, ó Israel: O Senhor, o nosso Deus, é o único Senhor. Ame o Senhor, o seu Deus, de todo o seu coração, de toda a sua alma e de todas as suas forças.”
+    </div>
+
+    <h3>Entendendo a Palavra</h3>
+    <p>Antes de falar sobre como ensinar os filhos, Moisés apresenta uma verdade fundamental: o Senhor é o único Deus e deve ser amado de todo o coração, alma e força.</p>
+    <p>Essas palavras foram dirigidas a Israel em um momento importante. O povo estava prestes a entrar na Terra Prometida, onde encontraria uma cultura marcada pela adoração a outros deuses. O grande desafio seria permanecer fiel ao Senhor em meio a tantas influências.</p>
+    <p>A orientação de Moisés começa pelo relacionamento com Deus. A formação espiritual da família não começa com uma agenda de atividades religiosas, mas com o reconhecimento de quem deve ocupar o primeiro lugar.</p>
+    <p>Isso também nos ensina que amar a Deus envolve muito mais do que palavras ou momentos de emoção. Envolve nossas escolhas, prioridades, planos, uso do tempo e maneira de viver.</p>
+    <p>Uma família pode ter boas condições financeiras, oferecer educação de qualidade e proporcionar experiências agradáveis aos filhos. Mas, se Deus não ocupa o lugar central, algo essencial está faltando.</p>
+    <p>Não se trata de abandonar as responsabilidades da vida, mas de organizar todas elas debaixo da direção do Senhor.</p>
+
+    <h3>Minhas observações sobre o texto</h3>
+    <p>Registre suas descobertas, dúvidas, palavras importantes e observações sobre o texto lido.</p>
+    <textarea id="seg-obs" placeholder="Suas observações..." oninput="salvarAuto('seg-obs')"></textarea>
+    <div class="salvo-aviso" id="aviso-seg-obs"></div>
+
+    <h3>Para aprender mais</h3>
+    <p>Leia as passagens e procure observar o que elas ensinam sobre a prioridade que Deus deve ocupar na vida de seu povo.</p>
+    <button class="versiculo-btn" onclick="abrirVersiculo('Êxodo 20.1-6', 'Quais orientações aparecem nos primeiros mandamentos? Que relação existe entre elas?', 'seg-v1')">📖 Êxodo 20:1-6</button>
+    <button class="versiculo-btn" onclick="abrirVersiculo('Josué 24.14-15', 'Que decisão Josué apresenta ao povo? Como ele expressa sua própria posição?', 'seg-v2')">📖 Josué 24:14-15</button>
+    <button class="versiculo-btn" onclick="abrirVersiculo('Mateus 6.19-21', 'Que relação Jesus estabelece entre tesouros e coração?', 'seg-v3')">📖 Mateus 6:19-21</button>
+    <button class="versiculo-btn" onclick="abrirVersiculo('Mateus 22.34-40', 'Como Jesus responde à pergunta sobre o maior mandamento?', 'seg-v4')">📖 Mateus 22:34-40</button>
+    <button class="versiculo-btn" onclick="abrirVersiculo('Colossenses 3.17', 'Que orientação Paulo apresenta sobre as palavras e ações do cristão?', 'seg-v5')">📖 Colossenses 3:17</button>
+
+    <h3>Reflita</h3>
+    <p>Se alguém acompanhasse a rotina de uma família durante uma semana, sem ouvir nenhuma declaração religiosa, conseguiria perceber o lugar que Deus ocupa nela?</p>
+    <p>Talvez essa pessoa observasse os horários, as conversas, as decisões financeiras, os programas escolhidos e a maneira como os familiares tratam uns aos outros.</p>
+    <p>A fé de uma família não é demonstrada apenas pelo que ela declara acreditar, mas também pelas prioridades que suas escolhas revelam.</p>
+    <p>Jesus ensinou que onde está o nosso tesouro, ali também estará o nosso coração. Por isso, vale observar não apenas o que dizemos ser importante, mas aquilo que realmente recebe nossa dedicação.</p>
+
+    <h3>Olhando no espelho</h3>
+    <p>1. Nesta semana, nossas escolhas demonstraram que Deus ocupa um lugar importante na rotina familiar?</p>
+    <textarea id="seg-e1" placeholder="Sua resposta..." oninput="salvarAuto('seg-e1')"></textarea>
+    <div class="salvo-aviso" id="aviso-seg-e1"></div>
+
+    <p>2. Em quais momentos desta semana consegui colocar a vontade de Deus acima da minha própria conveniência?</p>
+    <textarea id="seg-e2" placeholder="Sua resposta..." oninput="salvarAuto('seg-e2')"></textarea>
+    <div class="salvo-aviso" id="aviso-seg-e2"></div>
+
+    <p>3. Que atividade ou compromisso recebeu bastante atenção nesta semana? Como ele se relaciona com minhas prioridades espirituais?</p>
+    <textarea id="seg-e3" placeholder="Sua resposta..." oninput="salvarAuto('seg-e3')"></textarea>
+    <div class="salvo-aviso" id="aviso-seg-e3"></div>
+
+    <p>4. Qual pequena mudança poderia ajudar minha família a demonstrar mais claramente que Deus está no centro?</p>
+    <textarea id="seg-e4" placeholder="Sua resposta..." oninput="salvarAuto('seg-e4')"></textarea>
+    <div class="salvo-aviso" id="aviso-seg-e4"></div>
+
+    <h3>Decida</h3>
+    <div class="check-group">
+      <label class="check-item">
+        <input type="checkbox" id="seg-check-1" onchange="salvarCheck('seg-check-1')">
+        <span>Conversar com minha família sobre a importância de colocar Deus em primeiro lugar.</span>
+      </label>
+      <label class="check-item">
+        <input type="checkbox" id="seg-check-2" onchange="salvarCheck('seg-check-2')">
+        <span>Rever um compromisso da semana para reservar espaço à comunhão com Deus.</span>
+      </label>
+      <label class="check-item">
+        <input type="checkbox" id="seg-check-3" onchange="salvarCheck('seg-check-3')">
+        <span>Escolher uma decisão familiar e procurar orientação na Palavra antes de tomá-la.</span>
+      </label>
+      <label class="check-item">
+        <input type="checkbox" id="seg-check-4" onchange="salvarCheck('seg-check-4')">
+        <span>Separar um momento para agradecer a Deus pelas bênçãos recebidas em família.</span>
+      </label>
+    </div>
+
+    <p>Minha decisão pessoal:</p>
+    <textarea id="seg-dec" placeholder="Escreva sua decisão..." oninput="salvarAuto('seg-dec')"></textarea>
+    <div class="salvo-aviso" id="aviso-seg-dec"></div>
+
+    <h3>Ore</h3>
+    <div class="oracao-box">
+      <strong>Oração</strong>
+      Agradeça a Deus por sua família e peça sabedoria para organizar a vida de modo que ele ocupe o primeiro lugar. Peça que suas escolhas revelem um amor sincero pelo Senhor, e não apenas uma declaração de fé.
+    </div>
+  </div>
+</div>
+
+<!-- ============ TERÇA ============ -->
+<div class="dia" id="dia-1">
+  <div class="card destaque">
+    <h2>Terça-feira – Antes de ensinar a Palavra, permita que ela transforme você</h2>
+
+    <div class="versiculo-chave">
+      <span class="rotulo">Para memorizar · Deuteronômio 6:6</span>
+      “Que estas palavras que hoje lhe ordeno estejam em seu coração.”
+    </div>
+
+    <h3>Entendendo a Palavra</h3>
+    <p>Depois de ensinar que Israel deveria amar a Deus de todo o coração, Moisés apresenta uma orientação importante: aquelas palavras deveriam estar primeiro no coração do próprio povo.</p>
+    <p>Somente depois aparece a ordem de ensiná-las aos filhos.</p>
+    <p>Essa sequência nos mostra que a formação espiritual da família começa com a transformação daqueles que exercem influência dentro dela. Não podemos tratar a Bíblia apenas como um conjunto de regras que desejamos transmitir aos outros. Precisamos permitir que ela oriente nossas próprias decisões.</p>
+    <p>Isso não significa que pais e responsáveis precisam ser pessoas perfeitas. Pelo contrário, uma das lições mais importantes que podem transmitir é mostrar que também precisam aprender, reconhecer erros, pedir perdão e obedecer a Deus.</p>
+    <p>Quando um pai pede perdão ao filho por uma atitude errada, por exemplo, ele demonstra que a Palavra não serve apenas para corrigir os outros. Ela também corrige sua própria vida.</p>
+    <p>A educação espiritual não é simplesmente transferência de conhecimento. É uma vida que influencia outras vidas.</p>
+
+    <h3>Minhas observações sobre o texto</h3>
+    <p>Registre suas descobertas, dúvidas, palavras importantes e observações sobre o texto lido.</p>
+    <textarea id="ter-obs" placeholder="Suas observações..." oninput="salvarAuto('ter-obs')"></textarea>
+    <div class="salvo-aviso" id="aviso-ter-obs"></div>
+
+    <h3>Para aprender mais</h3>
+    <p>Leia as passagens e observe como a Palavra de Deus deve influenciar a vida daqueles que desejam ensiná-la a outros.</p>
+    <button class="versiculo-btn" onclick="abrirVersiculo('Salmo 119.9-16', 'Que atitudes o salmista demonstra em relação à Palavra?', 'ter-v1')">📖 Salmo 119:9-16</button>
+    <button class="versiculo-btn" onclick="abrirVersiculo('Esdras 7.10', 'Quais são as etapas que aparecem na descrição da conduta de Esdras?', 'ter-v2')">📖 Esdras 7:10</button>
+    <button class="versiculo-btn" onclick="abrirVersiculo('1 Timóteo 4.12-16', 'Que orientações Paulo apresenta a Timóteo sobre sua vida e seu ensino?', 'ter-v3')">📖 1 Timóteo 4:12-16</button>
+    <button class="versiculo-btn" onclick="abrirVersiculo('Tiago 1.22-25', 'Que comparação Tiago utiliza para falar sobre ouvir e praticar a Palavra?', 'ter-v4')">📖 Tiago 1:22-25</button>
+    <button class="versiculo-btn" onclick="abrirVersiculo('2 Timóteo 3.14-17', 'Qual é a importância das Escrituras na formação e preparação do cristão?', 'ter-v5')">📖 2 Timóteo 3:14-17</button>
+
+    <h3>Reflita</h3>
+    <p>Em 2 Timóteo 1:5, Paulo recorda a fé que havia habitado primeiro na avó de Timóteo, Lóide, e depois em sua mãe, Eunice. Mais adiante, em 2 Timóteo 3:14–15, ele também lembra que Timóteo conhecia as Escrituras desde a infância.</p>
+    <p>A Bíblia não apresenta todos os detalhes da rotina daquela família, mas destaca a influência espiritual que Timóteo recebeu desde cedo.</p>
+    <p>É interessante perceber que a fé não foi apresentada a ele apenas como um assunto para conhecer. Timóteo teve contato com pessoas cuja vida estava ligada àquilo que ensinavam.</p>
+    <p>Isso nos lembra que nossa influência sobre a família não depende de sermos perfeitos, mas de vivermos uma fé sincera, que também se submete à Palavra.</p>
+
+    <h3>Olhando no espelho</h3>
+    <p>1. Nesta semana, houve alguma situação em que a Palavra de Deus me ajudou a corrigir uma atitude?</p>
+    <textarea id="ter-e1" placeholder="Sua resposta..." oninput="salvarAuto('ter-e1')"></textarea>
+    <div class="salvo-aviso" id="aviso-ter-e1"></div>
+
+    <p>2. Minha família teve oportunidade de perceber algo que Deus está ensinando a mim?</p>
+    <textarea id="ter-e2" placeholder="Sua resposta..." oninput="salvarAuto('ter-e2')"></textarea>
+    <div class="salvo-aviso" id="aviso-ter-e2"></div>
+
+    <p>3. Consegui reconhecer algum erro e pedir perdão quando necessário?</p>
+    <textarea id="ter-e3" placeholder="Sua resposta..." oninput="salvarAuto('ter-e3')"></textarea>
+    <div class="salvo-aviso" id="aviso-ter-e3"></div>
+
+    <p>4. Que ensinamento bíblico tenho recebido e preciso colocar em prática com mais constância?</p>
+    <textarea id="ter-e4" placeholder="Sua resposta..." oninput="salvarAuto('ter-e4')"></textarea>
+    <div class="salvo-aviso" id="aviso-ter-e4"></div>
+
+    <h3>Decida</h3>
+    <div class="check-group">
+      <label class="check-item">
+        <input type="checkbox" id="ter-check-1" onchange="salvarCheck('ter-check-1')">
+        <span>Escolher um livro da Bíblia e ler um capítulo por dia durante esta semana.</span>
+      </label>
+      <label class="check-item">
+        <input type="checkbox" id="ter-check-2" onchange="salvarCheck('ter-check-2')">
+        <span>Compartilhar com alguém da família algo que Deus está me ensinando.</span>
+      </label>
+      <label class="check-item">
+        <input type="checkbox" id="ter-check-3" onchange="salvarCheck('ter-check-3')">
+        <span>Reconhecer uma atitude errada e pedir perdão, se necessário.</span>
+      </label>
+      <label class="check-item">
+        <input type="checkbox" id="ter-check-4" onchange="salvarCheck('ter-check-4')">
+        <span>Reservar um momento para orar e examinar minhas próprias atitudes diante da Palavra.</span>
+      </label>
+    </div>
+
+    <p>Minha decisão pessoal:</p>
+    <textarea id="ter-dec" placeholder="Escreva sua decisão..." oninput="salvarAuto('ter-dec')"></textarea>
+    <div class="salvo-aviso" id="aviso-ter-dec"></div>
+
+    <h3>Ore</h3>
+    <div class="oracao-box">
+      <strong>Oração</strong>
+      Peça a Deus que a Palavra transforme primeiro sua própria vida. Ore para que suas atitudes sejam coerentes com aquilo que você deseja ensinar e para que sua família encontre em você um exemplo de alguém que também aprende, cresce e obedece ao Senhor.
+    </div>
+  </div>
+</div>
+
+<!-- ============ QUARTA ============ -->
+<div class="dia" id="dia-2">
+  <div class="card destaque">
+    <h2>Quarta-feira – As melhores oportunidades de ensinar podem surgir nas conversas mais simples</h2>
+
+    <div class="versiculo-chave">
+      <span class="rotulo">Para memorizar · Deuteronômio 6:7</span>
+      “Ensine-as com persistência a seus filhos. Converse sobre elas quando estiver sentado em casa, quando estiver andando pelo caminho, quando se deitar e quando se levantar.”
+    </div>
+
+    <h3>Entendendo a Palavra</h3>
+    <p>Moisés orienta o povo a ensinar a Palavra aos filhos com persistência. Em seguida, menciona quatro situações comuns: sentado em casa, andando pelo caminho, ao deitar-se e ao levantar-se.</p>
+    <p>Essas situações representam a rotina normal de uma família. O ensino espiritual não deveria ficar restrito a momentos formais ou a ocasiões especiais. Ele deveria fazer parte da convivência.</p>
+    <p>Isso não significa transformar cada conversa em uma pregação. O próprio texto aponta para algo muito mais natural: falar sobre Deus enquanto a vida acontece.</p>
+    <p>Uma criança que pergunta por que precisa perdoar alguém oferece uma oportunidade de conversar sobre o perdão. Um adolescente que enfrenta pressão dos colegas pode ser orientado a partir dos princípios bíblicos. Uma dificuldade enfrentada pela família pode abrir espaço para falar sobre confiança em Deus.</p>
+    <p>O ensino acontece quando os pais estão presentes, escutam, fazem perguntas e ajudam os filhos a enxergar como a Palavra orienta situações reais.</p>
+    <p>A igreja tem um papel indispensável na formação espiritual, mas não substitui a responsabilidade cotidiana da família.</p>
+
+    <h3>Minhas observações sobre o texto</h3>
+    <p>Registre suas descobertas, dúvidas, palavras importantes e observações sobre o texto lido.</p>
+    <textarea id="qua-obs" placeholder="Suas observações..." oninput="salvarAuto('qua-obs')"></textarea>
+    <div class="salvo-aviso" id="aviso-qua-obs"></div>
+
+    <h3>Para aprender mais</h3>
+    <p>Leia as passagens e observe como a Bíblia apresenta oportunidades de ensinar, conversar e transmitir a fé.</p>
+    <button class="versiculo-btn" onclick="abrirVersiculo('Êxodo 12.24-27', 'Que pergunta os filhos poderiam fazer? Como os pais deveriam responder?', 'qua-v1')">📖 Êxodo 12:24-27</button>
+    <button class="versiculo-btn" onclick="abrirVersiculo('Deuteronômio 11.18-21', 'Quais orientações aparecem sobre a presença das palavras de Deus na vida familiar?', 'qua-v2')">📖 Deuteronômio 11:18-21</button>
+    <button class="versiculo-btn" onclick="abrirVersiculo('Salmo 78.1-7', 'O que uma geração deveria transmitir à seguinte? Qual era o propósito dessa transmissão?', 'qua-v3')">📖 Salmo 78:1-7</button>
+    <button class="versiculo-btn" onclick="abrirVersiculo('Provérbios 1.8-9', 'Que orientações são apresentadas sobre o ensino dos pais?', 'qua-v4')">📖 Provérbios 1:8-9</button>
+    <button class="versiculo-btn" onclick="abrirVersiculo('Efésios 6.4', 'Que responsabilidade é atribuída aos pais na criação dos filhos?', 'qua-v5')">📖 Efésios 6:4</button>
+
+    <h3>Reflita</h3>
+    <p>Uma criança chega da escola e conta que um colega foi injusto com ela. O responsável pode simplesmente dizer: “Não ligue para isso, amanhã passa”.</p>
+    <p>Mas também pode aproveitar aquele momento para ouvir melhor, perguntar como a criança se sentiu e conversar sobre como Jesus nos ensina a tratar as pessoas.</p>
+    <p>A diferença está em perceber que situações comuns podem se tornar oportunidades de formação espiritual.</p>
+    <p>Nem sempre os filhos vão procurar os pais com perguntas sobre Deus. Às vezes, vão falar sobre uma briga, uma amizade, uma injustiça ou uma dificuldade. Cabe aos adultos perceber que esses assuntos também podem ser tratados à luz da Palavra.</p>
+
+    <h3>Olhando no espelho</h3>
+    <p>1. Nesta semana, tive alguma conversa com alguém da minha família que abriu espaço para falar sobre Deus?</p>
+    <textarea id="qua-e1" placeholder="Sua resposta..." oninput="salvarAuto('qua-e1')"></textarea>
+    <div class="salvo-aviso" id="aviso-qua-e1"></div>
+
+    <p>2. Tenho conseguido ouvir com atenção as dúvidas e preocupações dos meus filhos ou familiares?</p>
+    <textarea id="qua-e2" placeholder="Sua resposta..." oninput="salvarAuto('qua-e2')"></textarea>
+    <div class="salvo-aviso" id="aviso-qua-e2"></div>
+
+    <p>3. Em alguma situação cotidiana desta semana, consegui relacionar um princípio bíblico com uma decisão prática?</p>
+    <textarea id="qua-e3" placeholder="Sua resposta..." oninput="salvarAuto('qua-e3')"></textarea>
+    <div class="salvo-aviso" id="aviso-qua-e3"></div>
+
+    <p>4. Que assunto presente na rotina familiar poderia se transformar em uma boa oportunidade de conversa espiritual?</p>
+    <textarea id="qua-e4" placeholder="Sua resposta..." oninput="salvarAuto('qua-e4')"></textarea>
+    <div class="salvo-aviso" id="aviso-qua-e4"></div>
+
+    <h3>Decida</h3>
+    <div class="check-group">
+      <label class="check-item">
+        <input type="checkbox" id="qua-check-1" onchange="salvarCheck('qua-check-1')">
+        <span>Reservar um momento para conversar com meus filhos ou familiares sobre como foi a semana.</span>
+      </label>
+      <label class="check-item">
+        <input type="checkbox" id="qua-check-2" onchange="salvarCheck('qua-check-2')">
+        <span>Fazer uma pergunta que incentive uma conversa sobre fé, escolhas ou valores.</span>
+      </label>
+      <label class="check-item">
+        <input type="checkbox" id="qua-check-3" onchange="salvarCheck('qua-check-3')">
+        <span>Compartilhar uma situação em que percebi a ajuda ou a fidelidade de Deus.</span>
+      </label>
+      <label class="check-item">
+        <input type="checkbox" id="qua-check-4" onchange="salvarCheck('qua-check-4')">
+        <span>Ouvir com atenção uma preocupação de alguém da família antes de oferecer uma resposta.</span>
+      </label>
+    </div>
+
+    <p>Minha decisão pessoal:</p>
+    <textarea id="qua-dec" placeholder="Escreva sua decisão..." oninput="salvarAuto('qua-dec')"></textarea>
+    <div class="salvo-aviso" id="aviso-qua-dec"></div>
+
+    <h3>Ore</h3>
+    <div class="oracao-box">
+      <strong>Oração</strong>
+      Peça a Deus sensibilidade para perceber as oportunidades que surgem na rotina. Ore para que suas conversas sejam marcadas por sabedoria, paciência e amor, ajudando sua família a compreender como a Palavra orienta a vida.
+    </div>
+  </div>
+</div>
+
+<!-- ============ QUINTA ============ -->
+<div class="dia" id="dia-3">
+  <div class="card destaque">
+    <h2>Quinta-feira – Pequenos hábitos podem fortalecer a fé de uma família</h2>
+
+    <div class="versiculo-chave">
+      <span class="rotulo">Para memorizar · Deuteronômio 11:18–19</span>
+      “Gravem estas minhas palavras no coração e na mente; amarrem-nas como sinal nas mãos e prendam-nas na testa. Ensinem-nas a seus filhos, conversando acerca delas quando estiverem sentados em casa, andando pelo caminho, quando se deitarem e quando se levantarem.”
+    </div>
+
+    <h3>Entendendo a Palavra</h3>
+    <p>Em Deuteronômio, Moisés retoma a importância de manter as palavras de Deus presentes na vida do povo. Ele fala sobre guardá-las no coração e na mente e ensiná-las aos filhos nas situações comuns do cotidiano.</p>
+    <p>A repetição dessas orientações não é por acaso. A formação espiritual exige continuidade. Uma conversa isolada ou uma atividade especial dificilmente substituirá a influência de uma rotina construída ao longo do tempo.</p>
+    <p>Isso nos ensina a valorizar pequenos hábitos familiares: orar juntos, agradecer a Deus antes das refeições, ler um trecho das Escrituras, conversar sobre o que foi aprendido no culto ou separar alguns minutos antes de dormir para uma oração.</p>
+    <p>Não precisamos começar com um planejamento complicado. O mais importante é escolher práticas que façam sentido para a realidade da família e que possam ser mantidas.</p>
+    <p>Também precisamos lembrar que esses hábitos não são rituais que garantem resultados. Não existe uma fórmula que controle as escolhas futuras dos filhos. Nosso papel é ensinar, viver a fé, orar e perseverar, confiando os resultados ao Senhor.</p>
+
+    <h3>Minhas observações sobre o texto</h3>
+    <p>Registre suas descobertas, dúvidas, palavras importantes e observações sobre o texto lido.</p>
+    <textarea id="qui-obs" placeholder="Suas observações..." oninput="salvarAuto('qui-obs')"></textarea>
+    <div class="salvo-aviso" id="aviso-qui-obs"></div>
+
+    <h3>Para aprender mais</h3>
+    <p>Leia as passagens e procure identificar práticas que ajudavam o povo de Deus a cultivar sua fé e sua comunhão.</p>
+    <button class="versiculo-btn" onclick="abrirVersiculo('Josué 1.8', 'Que orientações são dadas a Josué sobre o livro da Lei?', 'qui-v1')">📖 Josué 1:8</button>
+    <button class="versiculo-btn" onclick="abrirVersiculo('Salmo 92.1-2', 'Quais atitudes são apresentadas como práticas do salmista?', 'qui-v2')">📖 Salmo 92:1-2</button>
+    <button class="versiculo-btn" onclick="abrirVersiculo('Daniel 6.10', 'O que o texto revela sobre a rotina de Daniel?', 'qui-v3')">📖 Daniel 6:10</button>
+    <button class="versiculo-btn" onclick="abrirVersiculo('Lucas 4.16', 'Que costume de Jesus é mencionado nesse versículo?', 'qui-v4')">📖 Lucas 4:16</button>
+    <button class="versiculo-btn" onclick="abrirVersiculo('Atos 2.42-47', 'Quais práticas faziam parte da vida da primeira comunidade cristã?', 'qui-v5')">📖 Atos 2:42-47</button>
+
+    <h3>Reflita</h3>
+    <p>Pense em uma família que decide fazer uma caminhada juntos. No primeiro dia, todos estão animados. Mas, se não houver um momento reservado na rotina, é possível que o compromisso seja deixado de lado diante de outros afazeres.</p>
+    <p>Com a vida espiritual acontece algo semelhante. Muitas famílias desejam orar juntas, ler a Bíblia e conversar sobre Deus, mas acabam esperando o momento ideal: quando todos estiverem disponíveis, quando a casa estiver tranquila ou quando a rotina estiver menos corrida.</p>
+    <p>O problema é que esse momento perfeito nem sempre chega.</p>
+    <p>Talvez seja mais proveitoso começar com cinco minutos antes de dormir do que esperar uma hora inteira que nunca aparece. A constância de pequenas práticas pode ajudar a família a desenvolver uma rotina de comunhão com Deus.</p>
+
+    <h3>Olhando no espelho</h3>
+    <p>1. Nesta semana, tivemos algum momento de oração, leitura bíblica ou agradecimento em família?</p>
+    <textarea id="qui-e1" placeholder="Sua resposta..." oninput="salvarAuto('qui-e1')"></textarea>
+    <div class="salvo-aviso" id="aviso-qui-e1"></div>
+
+    <p>2. Qual hábito espiritual conseguimos praticar com mais facilidade nesta semana?</p>
+    <textarea id="qui-e2" placeholder="Sua resposta..." oninput="salvarAuto('qui-e2')"></textarea>
+    <div class="salvo-aviso" id="aviso-qui-e2"></div>
+
+    <p>3. Houve alguma ocasião em que uma prática simples aproximou os familiares ou fortaleceu nossa fé?</p>
+    <textarea id="qui-e3" placeholder="Sua resposta..." oninput="salvarAuto('qui-e3')"></textarea>
+    <div class="salvo-aviso" id="aviso-qui-e3"></div>
+
+    <p>4. Que pequeno hábito poderíamos começar ou retomar na próxima semana?</p>
+    <textarea id="qui-e4" placeholder="Sua resposta..." oninput="salvarAuto('qui-e4')"></textarea>
+    <div class="salvo-aviso" id="aviso-qui-e4"></div>
+
+    <h3>Decida</h3>
+    <div class="check-group">
+      <label class="check-item">
+        <input type="checkbox" id="qui-check-1" onchange="salvarCheck('qui-check-1')">
+        <span>Escolher um horário simples para orar com a família.</span>
+      </label>
+      <label class="check-item">
+        <input type="checkbox" id="qui-check-2" onchange="salvarCheck('qui-check-2')">
+        <span>Ler um Salmo juntos em algum momento da semana.</span>
+      </label>
+      <label class="check-item">
+        <input type="checkbox" id="qui-check-3" onchange="salvarCheck('qui-check-3')">
+        <span>Fazer uma rodada de agradecimentos antes de uma refeição.</span>
+      </label>
+      <label class="check-item">
+        <input type="checkbox" id="qui-check-4" onchange="salvarCheck('qui-check-4')">
+        <span>Retomar uma prática espiritual familiar que foi deixada de lado.</span>
+      </label>
+    </div>
+
+    <p>Minha decisão pessoal:</p>
+    <textarea id="qui-dec" placeholder="Escreva sua decisão..." oninput="salvarAuto('qui-dec')"></textarea>
+    <div class="salvo-aviso" id="aviso-qui-dec"></div>
+
+    <h3>Ore</h3>
+    <div class="oracao-box">
+      <strong>Oração</strong>
+      Peça a Deus que ajude sua família a desenvolver uma caminhada perseverante com ele. Peça sabedoria para estabelecer hábitos simples e disposição para mantê-los, sem transformar a vida espiritual em uma obrigação vazia.
+    </div>
+  </div>
+</div>
+
+<!-- ============ SEXTA ============ -->
+<div class="dia" id="dia-4">
+  <div class="card destaque">
+    <h2>Sexta-feira – O ambiente da casa também ensina</h2>
+
+    <div class="versiculo-chave">
+      <span class="rotulo">Para memorizar · Deuteronômio 6:8–9</span>
+      “Amarre-as como sinal nas mãos e prenda-as na testa. Escreva-as nos batentes das portas da sua casa e nos seus portões.”
+    </div>
+
+    <h3>Entendendo a Palavra</h3>
+    <p>Nos últimos versículos do texto-base, Moisés orienta o povo a manter as palavras de Deus como sinais nos braços e na testa e a escrevê-las nos batentes das portas e nos portões.</p>
+    <p>Na tradição judaica posterior, essas orientações foram associadas ao uso de objetos como os filactérios e as mezuzot, que serviam como lembretes físicos das palavras da aliança.</p>
+    <p>O princípio importante é que a verdade de Deus deveria permanecer diante dos olhos do povo, influenciando sua memória e suas escolhas.</p>
+    <p>Para nós, isso pode ser aplicado de maneira simples. Um versículo na parede, uma Bíblia acessível, uma lista de motivos de oração ou um momento reservado para agradecer são recursos que podem ajudar a manter a Palavra presente na rotina.</p>
+    <p>Mas precisamos compreender algo: objetos religiosos não são amuletos e não protegem uma casa automaticamente. Um versículo na parede só cumpre seu propósito quando nos lembra de uma verdade que conhecemos, conversamos e procuramos praticar.</p>
+    <p>Além dos lembretes visíveis, o próprio ambiente familiar ensina. A maneira como resolvemos conflitos, tratamos uns aos outros, escolhemos o que assistimos e recebemos as pessoas comunica valores.</p>
+    <p>Uma casa que deseja caminhar com Deus precisa permitir que a Palavra influencie não apenas suas conversas, mas também sua convivência.</p>
+
+    <h3>Minhas observações sobre o texto</h3>
+    <p>Registre suas descobertas, dúvidas, palavras importantes e observações sobre o texto lido.</p>
+    <textarea id="sex-obs" placeholder="Suas observações..." oninput="salvarAuto('sex-obs')"></textarea>
+    <div class="salvo-aviso" id="aviso-sex-obs"></div>
+
+    <h3>Para aprender mais</h3>
+    <p>Leia as passagens e observe como a Bíblia apresenta memoriais, lembranças e sinais que ajudavam o povo a recordar a ação e as orientações de Deus.</p>
+    <button class="versiculo-btn" onclick="abrirVersiculo('Êxodo 13.8-10', 'Que orientações são dadas aos israelitas? Qual é a ocasião mencionada?', 'sex-v1')">📖 Êxodo 13:8-10</button>
+    <button class="versiculo-btn" onclick="abrirVersiculo('Josué 4.1-7', 'O que as pedras deveriam representar? Que pergunta elas ajudariam a responder no futuro?', 'sex-v2')">📖 Josué 4:1-7</button>
+    <button class="versiculo-btn" onclick="abrirVersiculo('1 Samuel 7.12', 'O que Samuel fez depois da vitória sobre os filisteus? Que significado atribuiu àquele gesto?', 'sex-v3')">📖 1 Samuel 7:12</button>
+    <button class="versiculo-btn" onclick="abrirVersiculo('Salmo 78.4-7', 'O que deveria ser contado às gerações seguintes? Com que finalidade?', 'sex-v4')">📖 Salmo 78:4-7</button>
+    <button class="versiculo-btn" onclick="abrirVersiculo('1 Coríntios 11.23-26', 'O que a igreja deveria fazer em memória de Jesus? O que deveria anunciar?', 'sex-v5')">📖 1 Coríntios 11:23-26</button>
+
+    <h3>Reflita</h3>
+    <p>Em Josué 4, depois que o povo atravessou o Jordão, Deus orientou que fossem retiradas doze pedras do leito do rio. Elas deveriam servir como memorial para as gerações seguintes.</p>
+    <p>Quando os filhos perguntassem o significado daquelas pedras, os pais teriam uma oportunidade de contar o que Deus havia feito.</p>
+    <p>Aquelas pedras não tinham poder especial. Seu propósito era lembrar o povo de uma ação de Deus e abrir espaço para que essa história fosse transmitida.</p>
+    <p>Em nossas casas, também podemos criar lembretes que ajudem a família a recordar a fidelidade do Senhor. Uma oração respondida registrada em um caderno, um versículo escolhido em um momento difícil ou uma história sobre a provisão de Deus podem se tornar oportunidades de ensinar.</p>
+    <p>O importante não é o objeto, mas a verdade que ele nos ajuda a recordar e praticar.</p>
+
+    <h3>Olhando no espelho</h3>
+    <p>1. Nesta semana, houve algum momento em que um versículo, uma oração ou uma lembrança da fidelidade de Deus ajudou minha família?</p>
+    <textarea id="sex-e1" placeholder="Sua resposta..." oninput="salvarAuto('sex-e1')"></textarea>
+    <div class="salvo-aviso" id="aviso-sex-e1"></div>
+
+    <p>2. Que atitudes positivas percebi no ambiente de nossa casa durante esta semana?</p>
+    <textarea id="sex-e2" placeholder="Sua resposta..." oninput="salvarAuto('sex-e2')"></textarea>
+    <div class="salvo-aviso" id="aviso-sex-e2"></div>
+
+    <p>3. Nossas conversas e reações diante de conflitos têm refletido os princípios que desejamos transmitir?</p>
+    <textarea id="sex-e3" placeholder="Sua resposta..." oninput="salvarAuto('sex-e3')"></textarea>
+    <div class="salvo-aviso" id="aviso-sex-e3"></div>
+
+    <p>4. Que lembrete ou prática simples poderia ajudar nossa família a manter a Palavra de Deus mais presente na rotina?</p>
+    <textarea id="sex-e4" placeholder="Sua resposta..." oninput="salvarAuto('sex-e4')"></textarea>
+    <div class="salvo-aviso" id="aviso-sex-e4"></div>
+
+    <h3>Decida</h3>
+    <div class="check-group">
+      <label class="check-item">
+        <input type="checkbox" id="sex-check-1" onchange="salvarCheck('sex-check-1')">
+        <span>Escolher um versículo bíblico para colocar em um local visível da casa.</span>
+      </label>
+      <label class="check-item">
+        <input type="checkbox" id="sex-check-2" onchange="salvarCheck('sex-check-2')">
+        <span>Registrar uma oração respondida ou uma experiência da fidelidade de Deus.</span>
+      </label>
+      <label class="check-item">
+        <input type="checkbox" id="sex-check-3" onchange="salvarCheck('sex-check-3')">
+        <span>Conversar com a família sobre uma ocasião em que Deus nos ajudou.</span>
+      </label>
+      <label class="check-item">
+        <input type="checkbox" id="sex-check-4" onchange="salvarCheck('sex-check-4')">
+        <span>Escolher uma atitude que torne o ambiente da casa mais coerente com os valores do evangelho.</span>
+      </label>
+    </div>
+
+    <p>Minha decisão pessoal:</p>
+    <textarea id="sex-dec" placeholder="Escreva sua decisão..." oninput="salvarAuto('sex-dec')"></textarea>
+    <div class="salvo-aviso" id="aviso-sex-dec"></div>
+
+    <h3>Ore</h3>
+    <div class="oracao-box">
+      <strong>Oração</strong>
+      Agradeça a Deus por sua Palavra e por tudo o que ele tem feito em sua família. Peça que seu lar seja um ambiente onde a verdade de Deus seja lembrada, ensinada e vivida. Peça também que suas atitudes ajudem outras pessoas a conhecer o Senhor.
+    </div>
+  </div>
+</div>
+
+<!-- ============ ABA DE DECISÕES / DESAFIO ============ -->
+<div class="dia" id="dia-5">
+  <div class="card">
+    <h2>🌱 Desafio da Semana</h2>
+    <p>Deuteronômio 6 nos ensina que a formação espiritual da família não depende de uma decisão isolada, mas de uma caminhada de fidelidade.</p>
+    <p>Nesta semana, procure colocar em prática pelo menos uma decisão de cada dia:</p>
+    <ul class="lista-decisoes">
+      <li>Coloque Deus no centro das prioridades.</li>
+      <li>Permita que a Palavra transforme primeiro sua própria vida.</li>
+      <li>Aproveite as conversas cotidianas para ensinar.</li>
+      <li>Estabeleça um hábito espiritual simples.</li>
+      <li>Mantenha a verdade de Deus presente no ambiente familiar.</li>
+    </ul>
+    <p>Não se trata de construir uma família perfeita ou encontrar uma fórmula para controlar o futuro dos filhos. Trata-se de viver uma fé sincera, ensinar a Palavra com amor e confiar os resultados ao Senhor.</p>
+    <div class="contexto-box">
+      <strong>Pergunta para encerrar a semana:</strong><br>
+      O que minha família tem aprendido sobre Deus não apenas pelo que eu digo, mas também pela maneira como vivemos?
+    </div>
+    <p>Minha principal decisão para esta semana:</p>
+    <textarea id="desafio-dec" placeholder="Escreva sua principal decisão..." oninput="salvarAuto('desafio-dec')"></textarea>
+    <div class="salvo-aviso" id="aviso-desafio-dec"></div>
+  </div>
+
+  <div class="card">
+    <h2>📋 Minhas Decisões da Semana</h2>
+    <p>Aqui está o resumo de todas as suas decisões e checkboxes marcados. Você pode revisá-las e orar sobre cada uma.</p>
+    <ul class="lista-decisoes" id="lista-decisoes"></ul>
+    <button class="btn btn-ouro" onclick="exportarDecisoes()">📥 Exportar como texto</button>
+    <button class="btn btn-verde" onclick="exportarTudo()">📤 Exportar TUDO (respostas + decisões)</button>
+  </div>
+</div>
+
+<!-- MODAL DE VERSÍCULOS -->
+<div class="modal-overlay" id="modal-overlay" onclick="fecharModal(event)">
+  <div class="modal" onclick="event.stopPropagation()">
+    <h3 id="modal-titulo">Versículo</h3>
+    <div class="ref" id="modal-ref"></div>
+    <div class="texto-nvi" id="modal-texto"></div>
+    <div class="pergunta" id="modal-pergunta" style="display:none;"></div>
+    <div id="modal-resposta-area" style="display:none;">
+      <label style="font-weight:700; color:var(--verde); font-size:16px; text-transform:uppercase; letter-spacing:.5px;">Sua resposta</label>
+      <textarea id="modal-resposta" placeholder="Escreva sua resposta aqui..." oninput="salvarRespostaModal()"></textarea>
+      <div class="salvo-aviso" id="aviso-modal-resposta"></div>
+    </div>
+    <button class="btn btn-fechar" onclick="fecharModal()">Fechar</button>
+  </div>
+</div>
+
+<footer>
+  <p>Nova Igreja Batista · Ministério de Meditação</p>
+  <p>Como Proteger Sua Família em 5 Decisões Espirituais — Construindo uma família que caminha com Deus</p>
+</footer>
+
+<script>
+/* ============ NAVEGAÇÃO ============ */
+function mostrarDia(index, btn) {
+  document.querySelectorAll('.dia').forEach(d => d.classList.remove('ativo'));
+  document.getElementById('dia-' + index).classList.add('ativo');
+  document.querySelectorAll('.aba').forEach(a => a.classList.remove('ativa'));
+  btn.classList.add('ativa');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  if (index === 5) atualizarListaDecisoes();
+}
+
+/* ============ SALVAMENTO ============ */
+function salvarAuto(id) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  localStorage.setItem('familia5_' + id, el.value);
+  const aviso = document.getElementById('aviso-' + id);
+  if (aviso) {
+    aviso.textContent = '✔ Salvo';
+    setTimeout(() => aviso.textContent = '', 1500);
+  }
+}
+
+function salvarCheck(id) {
+  const el = document.getElementById(id);
+  if (el) {
+    localStorage.setItem('familia5_' + id, el.checked ? 'true' : 'false');
+  }
+}
+
+function carregarTudo() {
+  document.querySelectorAll('textarea, input').forEach(el => {
+    if (el.id && el.id !== 'modal-resposta') {
+      const salvo = localStorage.getItem('familia5_' + el.id);
+      if (salvo !== null) {
+        if (el.type === 'checkbox') {
+          el.checked = salvo === 'true';
+        } else {
+          el.value = salvo;
+        }
+      }
+    }
+  });
+}
+
+/* ============ MODAL COM PERGUNTA E RESPOSTA ============ */
+let chaveRespostaAtual = null;
+
+function abrirVersiculo(ref, pergunta, chaveResposta) {
+  const modal = document.getElementById('modal-overlay');
+  document.getElementById('modal-titulo').textContent = '📖 ' + ref;
+  document.getElementById('modal-ref').textContent = 'Nova Versão Internacional (NVI)';
+  document.getElementById('modal-texto').textContent = versiculosNVI[ref] || 'Texto não disponível offline.';
+
+  const areaPergunta = document.getElementById('modal-pergunta');
+  const areaResposta = document.getElementById('modal-resposta-area');
+  const campoResposta = document.getElementById('modal-resposta');
+
+  if (pergunta) {
+    areaPergunta.style.display = 'block';
+    areaPergunta.textContent = '❓ ' + pergunta;
+    areaResposta.style.display = 'block';
+    chaveRespostaAtual = chaveResposta;
+    campoResposta.value = localStorage.getItem('familia5_' + chaveResposta) || '';
+    document.getElementById('aviso-modal-resposta').textContent = '';
+  } else {
+    areaPergunta.style.display = 'none';
+    areaResposta.style.display = 'none';
+    chaveRespostaAtual = null;
+  }
+
+  modal.classList.add('aberto');
+}
+
+function salvarRespostaModal() {
+  if (!chaveRespostaAtual) return;
+  const campo = document.getElementById('modal-resposta');
+  localStorage.setItem('familia5_' + chaveRespostaAtual, campo.value);
+  const aviso = document.getElementById('aviso-modal-resposta');
+  aviso.textContent = '✔ Salvo';
+  setTimeout(() => aviso.textContent = '', 1500);
+}
+
+function fecharModal(event) {
+  if (event && event.target !== event.currentTarget && event.target.className !== 'btn btn-fechar') return;
+  document.getElementById('modal-overlay').classList.remove('aberto');
+}
+
+/* ============ LISTA DE DECISÕES ============ */
+function atualizarListaDecisoes() {
+  const lista = document.getElementById('lista-decisoes');
+  lista.innerHTML = '';
+
+  const decisoesMap = {
+    'seg-dec': 'Segunda - Quem ocupa o primeiro lugar',
+    'ter-dec': 'Terça - Deixe a Palavra transformar você primeiro',
+    'qua-dec': 'Quarta - Ensine nas conversas simples',
+    'qui-dec': 'Quinta - Pequenos hábitos fortalecem a fé',
+    'sex-dec': 'Sexta - O ambiente da casa também ensina',
+    'desafio-dec': 'Desafio da Semana - Minha principal decisão'
+  };
+
+  let temAlgo = false;
+
+  for (const [id, nome] of Object.entries(decisoesMap)) {
+    const valor = localStorage.getItem('familia5_' + id);
+    if (valor && valor.trim() !== '') {
+      temAlgo = true;
+      const li = document.createElement('li');
+      li.innerHTML = `<strong>${nome}:</strong><br>${valor.replace(/\n/g, '<br>')}`;
+      lista.appendChild(li);
+    }
+  }
+
+  const checksMap = {
+    'seg-check-1': 'Segunda - Conversar sobre colocar Deus em primeiro lugar',
+    'seg-check-2': 'Segunda - Rever compromisso para comunhão com Deus',
+    'seg-check-3': 'Segunda - Buscar orientação na Palavra',
+    'seg-check-4': 'Segunda - Agradecer pelas bênçãos em família',
+    'ter-check-1': 'Terça - Ler um capítulo por dia',
+    'ter-check-2': 'Terça - Compartilhar o que Deus está ensinando',
+    'ter-check-3': 'Terça - Pedir perdão se necessário',
+    'ter-check-4': 'Terça - Orar e examinar atitudes',
+    'qua-check-1': 'Quarta - Conversar sobre como foi a semana',
+    'qua-check-2': 'Quarta - Fazer pergunta sobre fé e valores',
+    'qua-check-3': 'Quarta - Compartilhar a fidelidade de Deus',
+    'qua-check-4': 'Quarta - Ouvir com atenção antes de responder',
+    'qui-check-1': 'Quinta - Escolher horário para orar em família',
+    'qui-check-2': 'Quinta - Ler um Salmo juntos',
+    'qui-check-3': 'Quinta - Rodada de agradecimentos na refeição',
+    'qui-check-4': 'Quinta - Retomar prática espiritual familiar',
+    'sex-check-1': 'Sexta - Colocar versículo em local visível',
+    'sex-check-2': 'Sexta - Registrar oração respondida',
+    'sex-check-3': 'Sexta - Conversar sobre quando Deus ajudou',
+    'sex-check-4': 'Sexta - Atitude que torna o lar mais coerente'
+  };
+
+  for (const [id, nome] of Object.entries(checksMap)) {
+    if (localStorage.getItem('familia5_' + id) === 'true') {
+      temAlgo = true;
+      const li = document.createElement('li');
+      li.innerHTML = `✅ <strong>${nome}</strong>`;
+      lista.appendChild(li);
+    }
+  }
+
+  if (!temAlgo) {
+    lista.innerHTML = '<li>Nenhuma decisão registrada ainda. Comece a meditar e suas decisões aparecerão aqui.</li>';
+  }
+}
+
+function exportarDecisoes() {
+  let texto = 'MINHAS DECISÕES – COMO PROTEGER SUA FAMÍLIA EM 5 DECISÕES ESPIRITUAIS\n' + '='.repeat(60) + '\n\n';
+
+  const decisoesMap = {
+    'seg-dec': 'SEGUNDA - Quem ocupa o primeiro lugar',
+    'ter-dec': 'TERÇA - Deixe a Palavra transformar você primeiro',
+    'qua-dec': 'QUARTA - Ensine nas conversas simples',
+    'qui-dec': 'QUINTA - Pequenos hábitos fortalecem a fé',
+    'sex-dec': 'SEXTA - O ambiente da casa também ensina',
+    'desafio-dec': 'DESAFIO DA SEMANA - Minha principal decisão'
+  };
+
+  for (const [id, nome] of Object.entries(decisoesMap)) {
+    const valor = localStorage.getItem('familia5_' + id) || '(sem decisão)';
+    texto += nome + '\n' + '-'.repeat(40) + '\n' + valor + '\n\n';
+  }
+
+  texto += '\nCHECKBOXES MARCADOS:\n' + '-'.repeat(40) + '\n';
+  const checksMap = {
+    'seg-check-1': 'Segunda - Conversar sobre colocar Deus em primeiro lugar',
+    'seg-check-2': 'Segunda - Rever compromisso para comunhão com Deus',
+    'seg-check-3': 'Segunda - Buscar orientação na Palavra',
+    'seg-check-4': 'Segunda - Agradecer pelas bênçãos em família',
+    'ter-check-1': 'Terça - Ler um capítulo por dia',
+    'ter-check-2': 'Terça - Compartilhar o que Deus está ensinando',
+    'ter-check-3': 'Terça - Pedir perdão se necessário',
+    'ter-check-4': 'Terça - Orar e examinar atitudes',
+    'qua-check-1': 'Quarta - Conversar sobre como foi a semana',
+    'qua-check-2': 'Quarta - Fazer pergunta sobre fé e valores',
+    'qua-check-3': 'Quarta - Compartilhar a fidelidade de Deus',
+    'qua-check-4': 'Quarta - Ouvir com atenção antes de responder',
+    'qui-check-1': 'Quinta - Escolher horário para orar em família',
+    'qui-check-2': 'Quinta - Ler um Salmo juntos',
+    'qui-check-3': 'Quinta - Rodada de agradecimentos na refeição',
+    'qui-check-4': 'Quinta - Retomar prática espiritual familiar',
+    'sex-check-1': 'Sexta - Colocar versículo em local visível',
+    'sex-check-2': 'Sexta - Registrar oração respondida',
+    'sex-check-3': 'Sexta - Conversar sobre quando Deus ajudou',
+    'sex-check-4': 'Sexta - Atitude que torna o lar mais coerente'
+  };
+  for (const [id, nome] of Object.entries(checksMap)) {
+    if (localStorage.getItem('familia5_' + id) === 'true') {
+      texto += `[X] ${nome}\n`;
+    }
+  }
+
+  const blob = new Blob([texto], { type: 'text/plain;charset=utf-8' });
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(blob);
+  link.download = 'minhas-decisoes-familia-5-decisoes.txt';
+  link.click();
+}
+
+function exportarTudo() {
+  let texto = 'MINHA MEDITAÇÃO COMPLETA – COMO PROTEGER SUA FAMÍLIA EM 5 DECISÕES ESPIRITUAIS\n' + '='.repeat(70) + '\n\n';
+
+  document.querySelectorAll('textarea, input[type="text"]').forEach(el => {
+    if (el.id) {
+      const valor = localStorage.getItem('familia5_' + el.id);
+      if (valor && valor.trim() !== '') {
+        texto += `[${el.id}]: ${valor}\n`;
+      }
+    }
+  });
+
+  texto += '\nCHECKBOXES:\n' + '-'.repeat(30) + '\n';
+  document.querySelectorAll('input[type="checkbox"]').forEach(el => {
+    if (localStorage.getItem('familia5_' + el.id) === 'true') {
+      const label = el.nextElementSibling ? el.nextElementSibling.textContent : el.id;
+      texto += `[X] ${label}\n`;
+    }
+  });
+
+  const blob = new Blob([texto], { type: 'text/plain;charset=utf-8' });
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(blob);
+  link.download = 'meditacao-completa-familia-5-decisoes.txt';
+  link.click();
+}
+
+/* ============ TEXTOS BÍBLICOS NVI ============ */
+const versiculosNVI = {
+  'Êxodo 20.1-6': 'E Deus falou todas estas palavras: "Eu sou o Senhor, o teu Deus, que te tirou do Egito, da terra da escravidão. Não terás outros deuses diante de mim. Não farás para ti nenhum ídolo, nenhuma imagem de qualquer coisa no céu, na terra, ou nas águas debaixo da terra. Não te prostrarás diante deles nem lhes prestarás culto, porque eu, o Senhor, o teu Deus, sou Deus zeloso, que castigo os filhos pelos pecados de seus pais até a terceira e quarta geração daqueles que me desprezam, mas trato com bondade até mil gerações aos que me amam e obedecem aos meus mandamentos."',
+  'Josué 24.14-15': 'Agora temam o Senhor e sirvam-no com integridade e fidelidade. Joguem fora os deuses que os seus antepassados adoraram além do Eufrates e no Egito, e sirvam ao Senhor. Se, porém, não lhes agrada servir ao Senhor, escolham hoje a quem irão servir, se aos deuses que os seus antepassados serviram além do Eufrates, ou aos deuses dos amorreus, em cuja terra vocês estão vivendo. Mas, eu e a minha família serviremos ao Senhor."',
+  'Mateus 6.19-21': '"Não acumulem para vocês tesouros na terra, onde a traça e a ferrugem destroem, e onde os ladrões arrombam e furtam. Mas acumulem para vocês tesouros nos céus, onde a traça e a ferrugem não destroem, e onde os ladrões não arrombam nem furtam. Pois onde estiver o seu tesouro, ali também estará o seu coração."',
+  'Mateus 22.34-40': 'Ao ouvirem que Jesus havia silenciado os saduceus, os fariseus reuniram-se. Um deles, perito na lei, o pôs à prova com esta pergunta: "Mestre, qual é o maior mandamento da Lei?" Respondeu Jesus: "‘Ame o Senhor, o seu Deus, de todo o seu coração, de toda a sua alma e de todo o seu entendimento’. Este é o primeiro e maior mandamento. E o segundo é semelhante a ele: ‘Ame o seu próximo como a si mesmo’. Destes dois mandamentos dependem toda a Lei e os Profetas".',
+  'Colossenses 3.17': 'Tudo o que fizerem, seja em palavra ou em ação, façam-no em nome do Senhor Jesus, dando por meio dele graças a Deus Pai.',
+  'Salmo 119.9-16': 'Como pode o jovem manter pura a sua conduta? Vivendo de acordo com a tua palavra. Eu te busco de todo o coração; não permitas que eu me desvie dos teus mandamentos. Guardei no coração a tua palavra para não pecar contra ti. Bendito sejas, ó Senhor; ensina-me os teus decretos. Com os lábios recito todos os decretos da tua boca. Regozijo-me no caminho dos teus estatutos como quem encontra grande despojo. Medito nos teus preceitos e considero os teus caminhos. Tenho prazer nos teus decretos; não me esqueço da tua palavra.',
+  'Esdras 7.10': 'Esdras tinha decidido dedicar-se a estudar a Lei do Senhor e a praticá-la, e a ensinar os seus decretos e mandamentos aos israelitas.',
+  '1 Timóteo 4.12-16': 'Ninguém despreze a sua juventude, mas seja um exemplo para os fiéis, na palavra, no comportamento, no amor, na fé e na pureza. Até à minha chegada, dedique-se à leitura pública da Escritura, à exortação e ao ensino. Não negligencie o dom que lhe foi dado por profecia, quando o presbitério impôs as mãos sobre você. Seja diligente nestas coisas; dedique-se inteiramente a elas, para que todos vejam o seu progresso. Persevere na doutrina e na pregação. Assim você salvará tanto a si mesmo como aos que o ouvem.',
+  'Tiago 1.22-25': 'Sejam praticantes da palavra, e não apenas ouvintes, enganando-se a si mesmos. Porque, se alguém é ouvinte da palavra, e não praticante, é como quem contempla ao espelho o seu rosto natural; pois se contempla a si mesmo, vai-se, e logo se esquece de como era. Mas aquele que atenta bem para a lei perfeita, a lei da liberdade, e nela persevera, não sendo ouvinte esquecido, mas praticante da obra, este será bem-aventurado no que fizer.',
+  '2 Timóteo 3.14-17': 'Mas você, permaneça naquilo que aprendeu e em que creu, pois você sabe de quem o aprendeu. Você conhece as sagradas letras desde a infância, as quais podem torná-lo sábio para a salvação mediante a fé em Cristo Jesus. Toda a Escritura é inspirada por Deus e útil para o ensino, para a repreensão, para a correção e para a instrução na justiça, para que o homem de Deus seja apto e plenamente preparado para toda boa obra.',
+  'Êxodo 12.24-27': 'Obedeçam a estas instruções como decreto perpétuo para vocês e para os seus descendentes. Quando entrarem na terra que o Senhor prometeu dar a vocês, como ele disse, celebrem esta cerimônia. Quando os seus filhos perguntarem: ‘O que significa esta cerimônia?’, digam-lhes: ‘É o sacrifício da Páscoa ao Senhor, que passou por cima das casas dos israelitas no Egito, quando matou os egípcios e poupou as nossas casas’. Então o povo se curvou e adorou o Senhor.',
+  'Deuteronômio 11.18-21': 'Gravem estas minhas palavras no coração e na mente; amarrem-nas como sinal nas mãos e prendam-nas na testa. Ensinem-nas a seus filhos, conversando acerca delas quando estiverem sentados em casa, andando pelo caminho, quando se deitarem e quando se levantarem. Escrevam-nas nos batentes das portas das suas casas e nos seus portões, para que, na terra que o Senhor jurou aos seus antepassados que daria a vocês, os seus dias e os dias dos seus filhos sejam muitos, tantos como os dias durante os quais o céu está acima da terra.',
+  'Salmo 78.1-7': 'Povo meu, escute o meu ensino; incline os ouvidos para as palavras da minha boca. Vou abrir a minha boca em parábolas, e declarar enigmas do passado, coisas que ouvimos e aprendemos, coisas que os nossos antepassados nos contaram. Não as esconderemos dos nossos filhos; contaremos à próxima geração os louváveis feitos do Senhor, o seu poder e as maravilhas que ele realizou. Ele estabeleceu um testemunho em Jacó, e instituiu uma lei em Israel, e ordenou aos nossos antepassados que a ensinassem aos seus filhos, para que a geração seguinte a conhecesse, e também os filhos que ainda nasceriam, e eles, por sua vez, contassem aos seus próprios filhos. Então eles porão a confiança em Deus; não esquecerão os seus feitos e obedecerão aos seus mandamentos.',
+  'Provérbios 1.8-9': 'Ouça, meu filho, a instrução de seu pai e não despreze o ensino de sua mãe. Eles serão um enfeite para a sua cabeça e um adorno para o seu pescoço.',
+  'Efésios 6.4': 'Pais, não irritem seus filhos; antes criem-nos segundo a instrução e o conselho do Senhor.',
+  'Josué 1.8': 'Não deixe de falar as palavras deste Livro da Lei e de meditar nelas de dia e de noite, para que você cumpra fielmente tudo o que nele está escrito. Só então os seus caminhos prosperarão e você será bem-sucedido.',
+  'Salmo 92.1-2': 'Como é bom render graças ao Senhor e cantar louvores ao teu nome, ó Altíssimo, anunciar de manhã o teu amor e à noite a tua fidelidade!',
+  'Daniel 6.10': 'Quando Daniel soube que o decreto tinha sido publicado, foi para casa, para o seu quarto, no andar de cima, onde as janelas davam para Jerusalém. Três vezes por dia ele se ajoelhava e orava, agradecendo ao seu Deus, como costumava fazer.',
+  'Lucas 4.16': 'Ele foi a Nazaré, onde havia sido criado, e no dia de sábado entrou na sinagoga, como era seu costume. E levantou-se para ler.',
+  'Atos 2.42-47': 'Eles se dedicavam ao ensino dos apóstolos e à comunhão, ao partir do pão e às orações. Todos estavam cheios de temor, e muitos sinais e maravilhas eram realizados por meio dos apóstolos. Todos os que criam mantinham-se unidos e tinham tudo em comum. Vendendo suas propriedades e bens, distribuíam a cada um conforme a sua necessidade. Todos os dias, continuavam a reunir-se no pátio do templo. Partiam o pão em suas casas e juntos participavam das refeições, com alegria e sinceridade de coração, louvando a Deus e tendo a simpatia de todo o povo. E o Senhor lhes acrescentava diariamente os que iam sendo salvos.',
+  'Êxodo 13.8-10': 'Naquele dia, vocês dirão aos seus filhos: ‘É por causa do que o Senhor fez por mim quando saí do Egito’. Isto lhes será como sinal na mão e como memorial diante dos olhos, para que a lei do Senhor esteja nos seus lábios, pois com mão poderosa o Senhor os tirou do Egito. Vocês devem observar esta ordenança na mesma época, todos os anos.',
+  'Josué 4.1-7': 'Quando toda a nação terminou de atravessar o Jordão, o Senhor disse a Josué: "Escolha doze homens dentre o povo, um de cada tribo, e lhes ordene que tirem do meio do Jordão, do lugar onde os sacerdotes estavam em pé, doze pedras, que levem consigo, e as depositem no lugar onde vocês vão acampar esta noite". Então Josué convocou os doze homens que havia escolhido dentre os israelitas, um de cada tribo, e lhes disse: "Passem para a frente da arca do Senhor, o seu Deus, até o meio do Jordão, e cada um carregue uma pedra nos ombros, segundo o número das tribos dos israelitas. Isso servirá como sinal entre vocês. No futuro, quando os seus filhos perguntarem: ‘O que significam estas pedras?’, vocês lhes dirão: ‘As águas do Jordão foram cortadas diante da arca da aliança do Senhor. Quando ela atravessou o Jordão, as águas foram cortadas. Estas pedras serão para sempre um memorial para os israelitas’".',
+  '1 Samuel 7.12': 'Depois Samuel pegou uma pedra e a colocou entre Mizpá e Sem, e deu-lhe o nome de Ebenézer, dizendo: "Até aqui o Senhor nos ajudou".',
+  'Salmo 78.4-7': 'Não as esconderemos dos nossos filhos; contaremos à próxima geração os louváveis feitos do Senhor, o seu poder e as maravilhas que ele realizou. Ele estabeleceu um testemunho em Jacó, e instituiu uma lei em Israel, e ordenou aos nossos antepassados que a ensinassem aos seus filhos, para que a geração seguinte a conhecesse, e também os filhos que ainda nasceriam, e eles, por sua vez, contassem aos seus próprios filhos. Então eles porão a confiança em Deus; não esquecerão os seus feitos e obedecerão aos seus mandamentos.',
+  '1 Coríntios 11.23-26': 'Pois recebi do Senhor o que também lhes transmiti: que o Senhor Jesus, na noite em que foi traído, tomou o pão e, tendo dado graças, o partiu e disse: "Isto é o meu corpo, que é dado por vocês; façam isto em memória de mim". Da mesma forma, depois da ceia, tomou o cálice e disse: "Este cálice é a nova aliança no meu sangue; façam isto, sempre que o beberem, em memória de mim". Porque, sempre que comerem deste pão e beberem deste cálice, vocês anunciam a morte do Senhor até que ele venha.'
+};
+
+/* ============ MINI-JOGO DE MEMORIZAÇÃO ============ */
+const jogosMemorizacao = {
+  seg: {
+    total: 6,
+    html: `“Ouça, ó Israel: O Senhor, o nosso Deus, é o <b>único</b> Senhor. Ame o Senhor, o seu Deus, de todo o seu <b>coração</b>, de toda a sua <b>alma</b> e de todas as suas <b>forças</b>.”<br><br><span style="font-size:17px; color:var(--grafite-claro);">(Deuteronômio <input class="lacuna curta" data-resp="6" id="lac-seg-5">:<input class="lacuna curta" data-resp="4" id="lac-seg-6">–5)</span>`,
+    lacunas: [
+      { id: 'lac-seg-1', resp: 'único', larga: true },
+      { id: 'lac-seg-2', resp: 'coração', larga: true },
+      { id: 'lac-seg-3', resp: 'alma', larga: true },
+      { id: 'lac-seg-4', resp: 'forças', larga: true },
+      { id: 'lac-seg-5', resp: '6', curta: true },
+      { id: 'lac-seg-6', resp: '4', curta: true }
+    ]
+  },
+  ter: {
+    total: 4,
+    html: `“Que estas <b>palavras</b> que hoje lhe <b>ordeno</b> estejam em seu <b>coração</b>.”<br><br><span style="font-size:17px; color:var(--grafite-claro);">(Deuteronômio <input class="lacuna curta" data-resp="6" id="lac-ter-4">:6)</span>`,
+    lacunas: [
+      { id: 'lac-ter-1', resp: 'palavras', larga: true },
+      { id: 'lac-ter-2', resp: 'ordeno', larga: true },
+      { id: 'lac-ter-3', resp: 'coração', larga: true },
+      { id: 'lac-ter-4', resp: '6', curta: true }
+    ]
+  },
+  qua: {
+    total: 5,
+    html: `“Ensine-as com <b>persistência</b> a seus filhos. Converse sobre elas quando estiver <b>sentado</b> em casa, quando estiver andando pelo caminho, quando se <b>deitar</b> e quando se <b>levantar</b>.”<br><br><span style="font-size:17px; color:var(--grafite-claro);">(Deuteronômio <input class="lacuna curta" data-resp="6" id="lac-qua-5">:7)</span>`,
+    lacunas: [
+      { id: 'lac-qua-1', resp: 'persistência', larga: true },
+      { id: 'lac-qua-2', resp: 'sentado', larga: true },
+      { id: 'lac-qua-3', resp: 'deitar', larga: true },
+      { id: 'lac-qua-4', resp: 'levantar', larga: true },
+      { id: 'lac-qua-5', resp: '6', curta: true }
+    ]
+  },
+  qui: {
+    total: 5,
+    html: `“<b>Gravem</b> estas minhas palavras no coração e na mente; <b>amarrem</b>-nas como sinal nas mãos e <b>prendam</b>-nas na testa. <b>Ensinem</b>-nas a seus filhos, conversando acerca delas quando estiverem sentados em casa, andando pelo caminho, quando se deitarem e quando se levantarem.”<br><br><span style="font-size:17px; color:var(--grafite-claro);">(Deuteronômio <input class="lacuna curta" data-resp="11" id="lac-qui-5">:18–19)</span>`,
+    lacunas: [
+      { id: 'lac-qui-1', resp: 'gravem', larga: true },
+      { id: 'lac-qui-2', resp: 'amarrem', larga: true },
+      { id: 'lac-qui-3', resp: 'prendam', larga: true },
+      { id: 'lac-qui-4', resp: 'ensinem', larga: true },
+      { id: 'lac-qui-5', resp: '11', curta: true }
+    ]
+  },
+  sex: {
+    total: 4,
+    html: `“<b>Amarre</b>-as como sinal nas mãos e <b>prenda</b>-as na testa. <b>Escreva</b>-as nos batentes das portas da sua casa e nos seus <b>portões</b>.”<br><br><span style="font-size:17px; color:var(--grafite-claro);">(Deuteronômio <input class="lacuna curta" data-resp="6" id="lac-sex-4">:8–9)</span>`,
+    lacunas: [
+      { id: 'lac-sex-1', resp: 'amarre', larga: true },
+      { id: 'lac-sex-2', resp: 'prenda', larga: true },
+      { id: 'lac-sex-3', resp: 'escreva', larga: true },
+      { id: 'lac-sex-4', resp: '6', curta: true }
+    ]
+  }
+};
+
+function montarJogo(dia) {
+  const jogo = jogosMemorizacao[dia];
+  const container = document.getElementById('memoriza-' + dia);
+  if (!container) return;
+
+  let html = '<div class="memoriza-frase">' + jogo.html + '</div>';
+  html += '<button class="btn btn-verde" onclick="verificarMemorizacao(\'' + dia + '\', ' + jogo.total + ')">✅ Verificar</button>';
+  html += '<button class="btn btn-limpar" onclick="limparMemorizacao(\'' + dia + '\')">🔄 Limpar</button>';
+  html += '<div class="feedback" id="feedback-' + dia + '"></div>';
+  html += '<div class="placar" id="placar-' + dia + '">Pontos: 0 / ' + jogo.total + '</div>';
+  container.innerHTML = html;
+
+  jogo.lacunas.forEach(lac => {
+    const el = document.getElementById(lac.id);
+    if (!el) return;
+    const salvo = localStorage.getItem('familia5_' + lac.id);
+    if (salvo !== null) el.value = salvo;
+    el.addEventListener('input', () => {
+      localStorage.setItem('familia5_' + lac.id, el.value);
+    });
+  });
+
+  const pontos = localStorage.getItem('familia5_pontos_' + dia);
+  if (pontos) {
+    document.getElementById('placar-' + dia).textContent = 'Pontos: ' + pontos;
+  }
+}
+
+function verificarMemorizacao(dia, total) {
+  const jogo = jogosMemorizacao[dia];
+  let acertos = 0;
+  jogo.lacunas.forEach(lac => {
+    const el = document.getElementById(lac.id);
+    if (!el) return;
+    const resposta = el.value.trim().toLowerCase();
+    const correta = lac.resp.toLowerCase();
+    el.classList.remove('correta', 'errada');
+    if (resposta === correta) {
+      el.classList.add('correta');
+      acertos++;
+    } else if (resposta !== '') {
+      el.classList.add('errada');
+    }
+  });
+  const feedback = document.getElementById('feedback-' + dia);
+  const placar = document.getElementById('placar-' + dia);
+  placar.textContent = 'Pontos: ' + acertos + ' / ' + total;
+  localStorage.setItem('familia5_pontos_' + dia, acertos + ' / ' + total);
+
+  if (acertos === total) {
+    feedback.textContent = '🎉 Parabéns! Você acertou todas as ' + total + ' lacunas!';
+    feedback.className = 'feedback ok';
+  } else if (acertos >= total / 2) {
+    feedback.textContent = '👍 Muito bem! Você acertou ' + acertos + ' de ' + total + '. Continue!';
+    feedback.className = 'feedback ok';
+  } else {
+    feedback.textContent = '💪 Você acertou ' + acertos + ' de ' + total + '. Leia o versículo e tente de novo!';
+    feedback.className = 'feedback erro';
+  }
+}
+
+function limparMemorizacao(dia) {
+  const jogo = jogosMemorizacao[dia];
+  jogo.lacunas.forEach(lac => {
+    const el = document.getElementById(lac.id);
+    if (!el) return;
+    el.value = '';
+    el.classList.remove('correta', 'errada');
+    localStorage.removeItem('familia5_' + lac.id);
+  });
+  document.getElementById('feedback-' + dia).textContent = '';
+  document.getElementById('placar-' + dia).textContent = 'Pontos: 0 / ' + jogo.total;
+  localStorage.removeItem('familia5_pontos_' + dia);
+}
+
+/* ============ INICIALIZAÇÃO ============ */
+window.onload = function() {
+  carregarTudo();
+  ['seg','ter','qua','qui','sex'].forEach(montarJogo);
+};
+
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') {
+    document.getElementById('modal-overlay').classList.remove('aberto');
+  }
+});
+</script>
+
+</body>
+</html>
