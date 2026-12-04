@@ -1,0 +1,1056 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meditação Interativa - Cadeiras Vazias Não Contam Histórias</title>
+<style>
+  :root {
+    --verde: #3d5a4c;
+    --verde-claro: #5b7a68;
+    --verde-suave: #e8efe9;
+    --grafite: #2e3532;
+    --grafite-claro: #55605b;
+    --areia: #f4f1ea;
+    --areia-escura: #e6e0d4;
+    --terracota: #a2674c;
+    --terracota-suave: #f3e6df;
+    --fundo: #faf9f6;
+    --card: #ffffff;
+    --texto: #2e3532;
+    --borda: #d8d3c8;
+    --sombra: rgba(46, 53, 50, .08);
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+    font-size: 20px;
+    line-height: 1.7;
+    background: var(--fundo);
+    color: var(--texto);
+    margin: 0;
+    padding: 0 12px 100px;
+  }
+  header {
+    background: linear-gradient(135deg, #3d5a4c 0%, #2e3532 100%);
+    color: #f4f1ea;
+    padding: 30px 16px 26px;
+    text-align: center;
+    border-radius: 0 0 18px 18px;
+    margin: 0 -12px 24px;
+    box-shadow: 0 3px 14px rgba(46,53,50,.18);
+  }
+  header h1 { margin: 0 0 8px; font-size: 26px; letter-spacing: .4px; font-weight: 600; }
+  header p { margin: 4px 0; font-size: 18px; opacity: .9; font-weight: 300; }
+
+  .abas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    margin-bottom: 22px;
+    position: sticky;
+    top: 0;
+    background: var(--fundo);
+    padding: 10px 0;
+    z-index: 50;
+  }
+  .aba {
+    background: #fff;
+    border: 2px solid var(--borda);
+    color: var(--grafite);
+    padding: 11px 18px;
+    font-size: 16px;
+    font-weight: 600;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: .2s;
+  }
+  .aba:hover { background: var(--verde-suave); border-color: var(--verde-claro); }
+  .aba.ativa { background: var(--verde); color: #fff; border-color: var(--verde); }
+
+  .dia { display: none; animation: fade .3s; }
+  .dia.ativo { display: block; }
+  @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+
+  .card {
+    background: var(--card);
+    border-radius: 14px;
+    padding: 26px;
+    margin-bottom: 22px;
+    box-shadow: 0 1px 6px var(--sombra);
+    border: 1px solid var(--areia-escura);
+    border-top: 4px solid var(--verde);
+  }
+  .card.destaque { border-top-color: var(--verde); }
+  .card h2 {
+    font-size: 22px;
+    color: var(--verde);
+    margin: 0 0 16px;
+    border-bottom: 1px solid var(--areia-escura);
+    padding-bottom: 12px;
+    font-weight: 600;
+  }
+  .card h3 {
+    font-size: 20px;
+    color: var(--grafite);
+    margin-top: 28px;
+    margin-bottom: 10px;
+    font-weight: 600;
+    letter-spacing: .2px;
+  }
+
+  .versiculo-chave {
+    font-style: italic;
+    background: var(--verde-suave);
+    border-left: 4px solid var(--verde-claro);
+    padding: 16px 20px;
+    border-radius: 8px;
+    margin: 14px 0;
+    font-size: 18px;
+    color: var(--grafite);
+    line-height: 1.65;
+  }
+  .versiculo-chave .rotulo {
+    display: block;
+    font-style: normal;
+    font-weight: 700;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--verde-claro);
+    margin-bottom: 6px;
+  }
+
+  .contexto-box { background: var(--areia); border-left: 4px solid var(--terracota); padding: 16px 18px; border-radius: 8px; margin: 16px 0; font-size: 18px; }
+  .contexto-box strong { color: var(--terracota); }
+  .oracao-box { background: var(--verde-suave); border-left: 4px solid var(--verde-claro); padding: 18px 22px; border-radius: 10px; margin: 16px 0; font-size: 18px; color: var(--grafite); }
+  .oracao-box strong { color: var(--verde); display: block; margin-bottom: 8px; font-size: 14px; text-transform: uppercase; letter-spacing: 1px; }
+
+  textarea, input[type="text"] {
+    width: 100%;
+    font-family: inherit;
+    font-size: 18px;
+    padding: 12px;
+    border: 1.5px solid var(--borda);
+    border-radius: 8px;
+    background: #fff;
+    resize: vertical;
+    min-height: 60px;
+    margin-top: 6px;
+    transition: border-color .2s;
+  }
+  textarea:focus, input:focus {
+    outline: none;
+    border-color: var(--verde-claro);
+    box-shadow: 0 0 0 3px rgba(91,122,104,.15);
+  }
+  .salvo-aviso {
+    font-size: 14px;
+    color: var(--verde-claro);
+    margin-top: 4px;
+    height: 18px;
+    font-weight: 600;
+  }
+
+  .versiculo-btn {
+    display: block;
+    width: 100%;
+    background: #fff;
+    color: var(--grafite);
+    border: 1.5px solid var(--borda);
+    padding: 12px 18px;
+    margin: 8px 0;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 17px;
+    font-weight: 600;
+    transition: .2s;
+    text-align: left;
+  }
+  .versiculo-btn:hover { background: var(--verde-suave); border-color: var(--verde-claro); color: var(--verde); }
+
+  .btn {
+    background: var(--verde);
+    color: #fff;
+    border: none;
+    padding: 12px 24px;
+    font-size: 17px;
+    font-weight: 600;
+    border-radius: 10px;
+    cursor: pointer;
+    margin: 8px 8px 8px 0;
+    transition: .2s;
+  }
+  .btn:hover { background: var(--grafite); }
+  .btn-verde { background: var(--verde-claro); }
+  .btn-verde:hover { background: var(--verde); }
+  .btn-limpar { background: #9ca3a0; }
+  .btn-limpar:hover { background: #7a827e; }
+  .btn-ouro { background: var(--terracota); }
+  .btn-ouro:hover { background: #86533c; }
+
+  .feedback { font-size: 17px; font-weight: 600; margin-top: 10px; min-height: 30px; }
+  .feedback.ok { color: var(--verde); }
+  .feedback.erro { color: var(--terracota); }
+
+  .memoriza-area { background: var(--areia); border: 1.5px dashed var(--verde-claro); border-radius: 10px; padding: 20px; margin: 14px 0; }
+  .memoriza-frase { font-size: 19px; line-height: 2.6; margin-bottom: 14px; color: var(--grafite); }
+  .lacuna {
+    display: inline-block;
+    width: 90px;
+    border: none;
+    border-bottom: 2px solid var(--terracota);
+    background: #fff;
+    font-size: 18px;
+    padding: 4px 6px;
+    margin: 0 4px;
+    text-align: center;
+    font-weight: 700;
+    color: var(--verde);
+    border-radius: 4px 4px 0 0;
+  }
+  .lacuna.larga { width: 150px; }
+  .lacuna.curta { width: 55px; }
+  .lacuna:focus { outline: none; background: #fffef9; box-shadow: 0 2px 6px rgba(162,103,76,.2); }
+  .lacuna.correta { border-bottom-color: var(--verde); background: #e3efe6; color: var(--verde); }
+  .lacuna.errada { border-bottom-color: var(--terracota); background: #f7e7e0; color: var(--terracota); }
+  .placar {
+    background: var(--grafite);
+    color: var(--areia);
+    padding: 9px 20px;
+    border-radius: 8px;
+    font-size: 17px;
+    font-weight: 600;
+    display: inline-block;
+    margin: 10px 0;
+    letter-spacing: .3px;
+  }
+
+  .check-group { margin: 12px 0; display: flex; flex-direction: column; gap: 10px; }
+  .check-item { display: flex; align-items: flex-start; gap: 12px; background: #fff; padding: 13px 15px; border-radius: 8px; border: 1.5px solid var(--borda); cursor: pointer; transition: .2s; font-size: 18px; }
+  .check-item:hover { border-color: var(--verde-claro); background: var(--verde-suave); }
+  .check-item input[type="checkbox"] { width: 22px; height: 22px; margin-top: 4px; cursor: pointer; accent-color: var(--verde); flex-shrink: 0; }
+
+  .lista-decisoes { list-style: none; padding: 0; }
+  .lista-decisoes li { background: var(--areia); border-left: 4px solid var(--terracota); padding: 14px 18px; margin-bottom: 12px; border-radius: 8px; font-size: 17px; }
+
+  .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(46,53,50,.7); z-index: 999; justify-content: center; align-items: center; padding: 16px; }
+  .modal-overlay.aberto { display: flex; }
+  .modal { background: #fff; border-radius: 14px; max-width: 720px; width: 100%; max-height: 85vh; overflow-y: auto; padding: 30px; box-shadow: 0 12px 40px rgba(46,53,50,.3); }
+  .modal h3 { margin-top: 0; color: var(--verde); border-bottom: 2px solid var(--areia-escura); padding-bottom: 12px; font-size: 22px; }
+  .modal .texto-nvi { font-size: 20px; line-height: 1.8; color: var(--grafite); }
+  .modal .ref { font-weight: 600; color: var(--terracota); margin-bottom: 14px; font-size: 15px; text-transform: uppercase; letter-spacing: .5px; }
+  .modal .pergunta { background: var(--verde-suave); border-left: 4px solid var(--verde-claro); padding: 14px 18px; border-radius: 8px; margin: 18px 0; font-size: 18px; font-weight: 600; color: var(--verde); }
+  .modal .btn-fechar { background: var(--grafite); margin-top: 18px; }
+  .modal .btn-fechar:hover { background: #1d2320; }
+
+  footer { text-align: center; color: #8a938e; font-size: 14px; margin-top: 30px; padding: 20px; border-top: 1px solid var(--borda); }
+  footer p { margin: 4px 0; }
+
+  @media (max-width: 600px) {
+    body { font-size: 18px; }
+    .aba { font-size: 14px; padding: 10px 12px; }
+    .lacuna { width: 65px; }
+    .lacuna.larga { width: 110px; }
+    .lacuna.curta { width: 45px; }
+    .card h2 { font-size: 20px; }
+    .card { padding: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🪑 Cadeiras Vazias Não Contam Histórias</h1>
+  <p>Uma semana para refletir sobre nosso papel em conduzir pessoas a Cristo</p>
+</header>
+
+<div class="abas">
+  <button class="aba ativa" onclick="mostrarDia(0, this)">Segunda</button>
+  <button class="aba" onclick="mostrarDia(1, this)">Terça</button>
+  <button class="aba" onclick="mostrarDia(2, this)">Quarta</button>
+  <button class="aba" onclick="mostrarDia(3, this)">Quinta</button>
+  <button class="aba" onclick="mostrarDia(4, this)">Sexta</button>
+  <button class="aba" onclick="mostrarDia(5, this)">📋 Decisões</button>
+</div>
+
+<!-- ============ SEGUNDA ============ -->
+<div class="dia ativo" id="dia-0">
+  <div class="card destaque">
+    <h2>Segunda-feira – Existem pessoas que precisam ser alcançadas</h2>
+
+    <div class="versiculo-chave">
+      <span class="rotulo">Para memorizar · Lucas 19:10</span>
+      “Porque o Filho do Homem veio buscar e salvar o perdido.”
+    </div>
+
+    <h3>Entendendo a Palavra</h3>
+    <p>Jesus não veio à Terra apenas para ensinar bons princípios ou realizar milagres. Sua missão tinha um propósito muito claro: buscar e salvar pessoas perdidas.</p>
+    <p>Ao longo dos Evangelhos, vemos Jesus se aproximando de pessoas que eram ignoradas, rejeitadas ou desprezadas pela sociedade. Ele conversava com pecadores, tocava enfermos, recebia crianças e se aproximava daqueles que muitos preferiam manter à distância.</p>
+    <p>Isso nos ensina algo importante: pessoas não são obstáculos à nossa rotina, mas vidas que precisam conhecer o amor de Deus.</p>
+    <p>Às vezes, estamos tão concentrados em nossas próprias atividades que deixamos de perceber quem está ao nosso redor. Temos compromissos, responsabilidades e preocupações, mas será que ainda enxergamos as pessoas como Jesus as enxergava?</p>
+    <p>Uma igreja pode ter uma programação muito bem organizada, mas não pode perder de vista aqueles que ainda precisam conhecer Cristo.</p>
+
+    <h3>Minhas observações sobre o texto</h3>
+    <p>Registre suas descobertas, dúvidas, palavras importantes e observações sobre o texto lido.</p>
+    <textarea id="seg-obs" placeholder="Suas observações..." oninput="salvarAuto('seg-obs')"></textarea>
+    <div class="salvo-aviso" id="aviso-seg-obs"></div>
+
+    <h3>Para aprender mais</h3>
+    <p>Leia os textos abaixo e observe como Jesus se relacionava com diferentes pessoas:</p>
+    <button class="versiculo-btn" onclick="abrirVersiculo('Mateus 9.9-13', 'Como Jesus reagiu à crítica por estar com pecadores?', 'seg-v1')">📖 Mateus 9:9-13</button>
+    <button class="versiculo-btn" onclick="abrirVersiculo('Lucas 7.36-50', 'O que a atitude de Jesus revela sobre o valor daquela mulher?', 'seg-v2')">📖 Lucas 7:36-50</button>
+    <button class="versiculo-btn" onclick="abrirVersiculo('João 4.4-30', 'Como Jesus iniciou uma conversa com alguém que era socialmente rejeitado?', 'seg-v3')">📖 João 4:4-30</button>
+    <button class="versiculo-btn" onclick="abrirVersiculo('Lucas 15.1-7', 'Qual é a atitude do pastor diante de uma ovelha perdida?', 'seg-v4')">📖 Lucas 15:1-7</button>
+    <button class="versiculo-btn" onclick="abrirVersiculo('Mateus 14.13-21', 'Como Jesus reagiu ao perceber a necessidade da multidão?', 'seg-v5')">📖 Mateus 14:13-21</button>
+
+    <h3>Reflita</h3>
+    <p>Certa vez, Jesus estava cercado por uma multidão. Enquanto muitos estavam preocupados em ouvir seus ensinamentos e acompanhar seus milagres, Ele também percebia as necessidades das pessoas.</p>
+    <p>Em Mateus 9:36, lemos que Jesus teve compaixão da multidão, pois aquelas pessoas estavam aflitas e desamparadas, como ovelhas sem pastor.</p>
+    <p>A compaixão de Jesus não era apenas um sentimento. Ela influenciava a maneira como Ele enxergava e tratava as pessoas.</p>
+    <p>Podemos passar por dezenas de pessoas durante uma semana sem realmente perceber suas necessidades. O vizinho que perdeu alguém, o colega que enfrenta problemas em casa, o parente que se afastou de Deus ou aquele amigo que parece estar sempre bem, mas carrega suas próprias lutas.</p>
+    <p><strong>Enxergar pessoas é o primeiro passo para se importar com elas.</strong></p>
+
+    <h3>Olhando no espelho</h3>
+    <p>1. Nesta semana, percebi alguém passando por uma dificuldade que normalmente passaria despercebida?</p>
+    <textarea id="seg-e1" placeholder="Sua resposta..." oninput="salvarAuto('seg-e1')"></textarea>
+    <div class="salvo-aviso" id="aviso-seg-e1"></div>
+
+    <p>2. Tenho demonstrado interesse verdadeiro pelas pessoas ou minhas conversas têm sido sempre superficiais?</p>
+    <textarea id="seg-e2" placeholder="Sua resposta..." oninput="salvarAuto('seg-e2')"></textarea>
+    <div class="salvo-aviso" id="aviso-seg-e2"></div>
+
+    <p>3. Nesta semana, reservei algum momento para ouvir alguém com atenção?</p>
+    <textarea id="seg-e3" placeholder="Sua resposta..." oninput="salvarAuto('seg-e3')"></textarea>
+    <div class="salvo-aviso" id="aviso-seg-e3"></div>
+
+    <p>4. Existe alguém próximo de mim que precisa de cuidado, oração ou de uma oportunidade para conhecer Jesus?</p>
+    <textarea id="seg-e4" placeholder="Sua resposta..." oninput="salvarAuto('seg-e4')"></textarea>
+    <div class="salvo-aviso" id="aviso-seg-e4"></div>
+
+    <h3>Decida</h3>
+    <div class="check-group">
+      <label class="check-item">
+        <input type="checkbox" id="seg-check-1" onchange="salvarCheck('seg-check-1')">
+        <span>Vou prestar mais atenção às pessoas ao meu redor.</span>
+      </label>
+      <label class="check-item">
+        <input type="checkbox" id="seg-check-2" onchange="salvarCheck('seg-check-2')">
+        <span>Vou procurar alguém que esteja passando por um momento difícil.</span>
+      </label>
+      <label class="check-item">
+        <input type="checkbox" id="seg-check-3" onchange="salvarCheck('seg-check-3')">
+        <span>Vou orar por uma pessoa que ainda não conhece Jesus.</span>
+      </label>
+      <label class="check-item">
+        <input type="checkbox" id="seg-check-4" onchange="salvarCheck('seg-check-4')">
+        <span>Vou demonstrar interesse por alguém com quem normalmente não converso.</span>
+      </label>
+    </div>
+
+    <p>Minha decisão pessoal:</p>
+    <textarea id="seg-dec" placeholder="Escreva sua decisão..." oninput="salvarAuto('seg-dec')"></textarea>
+    <div class="salvo-aviso" id="aviso-seg-dec"></div>
+
+    <h3>Ore</h3>
+    <div class="oracao-box">
+      <strong>Oração</strong>
+      Senhor, ajuda-me a enxergar as pessoas como Jesus as enxergava. Não permita que eu fique tão ocupado com minhas próprias atividades a ponto de ignorar quem precisa de atenção, cuidado e salvação. Coloca em meu coração compaixão por aqueles que ainda não conhecem o teu amor. Amém.
+    </div>
+  </div>
+</div>
+
+<!-- ============ TERÇA ============ -->
+<div class="dia" id="dia-1">
+  <div class="card destaque">
+    <h2>Terça-feira – Um convite pode ser o começo de uma transformação</h2>
+
+    <div class="versiculo-chave">
+      <span class="rotulo">Para memorizar · João 1:43</span>
+      “No dia seguinte, Jesus decidiu partir para a Galileia. Quando encontrou Filipe, disse-lhe: ‘Siga-me’.”
+    </div>
+
+    <h3>Entendendo a Palavra</h3>
+    <p>Quando Filipe encontrou Jesus, algo mudou em sua vida. Mas sua experiência não terminou nele mesmo. João 1:45 conta que Filipe procurou Natanael e compartilhou com ele aquilo que havia descoberto: “Achamos aquele sobre quem Moisés escreveu na Lei e a respeito de quem os profetas também escreveram: Jesus de Nazaré”.</p>
+    <p>Filipe poderia ter guardado aquela descoberta para si, mas decidiu procurar outra pessoa.</p>
+    <p>É interessante perceber que ele não tinha um discurso elaborado. Quando Natanael demonstrou resistência, Filipe simplesmente respondeu: “Venha e veja” (João 1:46).</p>
+    <p>Essa atitude nos ensina que nem sempre precisamos ter todas as respostas para convidar alguém a conhecer Jesus. Precisamos estar dispostos a dar o primeiro passo.</p>
+    <p>Um convite não salva ninguém por si só, mas pode criar uma oportunidade para que alguém ouça a mensagem que transforma vidas.</p>
+    <p>Talvez você conheça pessoas que nunca entraram em uma igreja, que estão afastadas ou que simplesmente nunca tiveram uma oportunidade de ouvir o evangelho com atenção. Não espere que elas apareçam espontaneamente. Tome a iniciativa de convidá-las.</p>
+
+    <h3>Minhas observações sobre o texto</h3>
+    <p>Registre suas descobertas, dúvidas, palavras importantes e observações sobre o texto lido.</p>
+    <textarea id="ter-obs" placeholder="Suas observações..." oninput="salvarAuto('ter-obs')"></textarea>
+    <div class="salvo-aviso" id="aviso-ter-obs"></div>
+
+    <h3>Para aprender mais</h3>
+    <p>Leia os textos e observe como pessoas compartilharam com outras aquilo que encontraram em Jesus:</p>
+    <button class="versiculo-btn" onclick="abrirVersiculo('João 1.35-42', 'Como André reagiu depois de conhecer Jesus?', 'ter-v1')">📖 João 1:35-42</button>
+    <button class="versiculo-btn" onclick="abrirVersiculo('Marcos 5.18-20', 'O que Jesus orientou o homem liberto a fazer?', 'ter-v2')">📖 Marcos 5:18-20</button>
+    <button class="versiculo-btn" onclick="abrirVersiculo('Lucas 5.27-29', 'O que Levi fez depois de encontrar Jesus?', 'ter-v3')">📖 Lucas 5:27-29</button>
+    <button class="versiculo-btn" onclick="abrirVersiculo('João 4.28-30', 'Como a mulher samaritana compartilhou sua experiência?', 'ter-v4')">📖 João 4:28-30</button>
+    <button class="versiculo-btn" onclick="abrirVersiculo('Atos 8.26-35', 'Como Filipe ajudou o eunuco a compreender as Escrituras?', 'ter-v5')">📖 Atos 8:26-35</button>
+
+    <h3>Reflita</h3>
+    <p>Pense em uma pessoa que você conhece e que nunca participou de uma programação da igreja.</p>
+    <p>Talvez você já tenha pensado em convidá-la, mas sempre deixou para depois. Talvez tenha imaginado que ela não aceitaria, que estaria ocupada ou que não teria interesse.</p>
+    <p>Mas observe a atitude de Filipe: ele não tentou prever a reação de Natanael. Simplesmente foi até ele e fez o convite.</p>
+    <p>É claro que nem todos aceitarão imediatamente. Alguns poderão recusar, outros talvez precisem de mais tempo. Nossa responsabilidade é testemunhar e criar oportunidades; a transformação pertence a Deus.</p>
+    <p><strong>Não podemos decidir quem aceitará o convite, mas podemos decidir quem teremos coragem de convidar.</strong></p>
+
+    <h3>Olhando no espelho</h3>
+    <p>1. Nesta semana, compartilhei minha fé ou convidei alguém para conhecer a igreja?</p>
+    <textarea id="ter-e1" placeholder="Sua resposta..." oninput="salvarAuto('ter-e1')"></textarea>
+    <div class="salvo-aviso" id="aviso-ter-e1"></div>
+
+    <p>2. Tenho deixado de convidar pessoas por medo de receber uma resposta negativa?</p>
+    <textarea id="ter-e2" placeholder="Sua resposta..." oninput="salvarAuto('ter-e2')"></textarea>
+    <div class="salvo-aviso" id="aviso-ter-e2"></div>
+
+    <p>3. Existe alguém com quem já tenho um relacionamento e que poderia receber um convite meu?</p>
+    <textarea id="ter-e3" placeholder="Sua resposta..." oninput="salvarAuto('ter-e3')"></textarea>
+    <div class="salvo-aviso" id="aviso-ter-e3"></div>
+
+    <p>4. Quando alguém demonstra interesse pelo evangelho, procuro criar oportunidades para essa pessoa se aproximar de Cristo?</p>
+    <textarea id="ter-e4" placeholder="Sua resposta..." oninput="salvarAuto('ter-e4')"></textarea>
+    <div class="salvo-aviso" id="aviso-ter-e4"></div>
+
+    <h3>Decida</h3>
+    <div class="check-group">
+      <label class="check-item">
+        <input type="checkbox" id="ter-check-1" onchange="salvarCheck('ter-check-1')">
+        <span>Vou escolher uma pessoa para convidar para uma programação da igreja.</span>
+      </label>
+      <label class="check-item">
+        <input type="checkbox" id="ter-check-2" onchange="salvarCheck('ter-check-2')">
+        <span>Vou conversar com alguém sobre minha fé.</span>
+      </label>
+      <label class="check-item">
+        <input type="checkbox" id="ter-check-3" onchange="salvarCheck('ter-check-3')">
+        <span>Vou enviar um convite pessoal, em vez de apenas compartilhar uma divulgação.</span>
+      </label>
+      <label class="check-item">
+        <input type="checkbox" id="ter-check-4" onchange="salvarCheck('ter-check-4')">
+        <span>Vou continuar orando por alguém que já convidei.</span>
+      </label>
+    </div>
+
+    <p>Minha decisão pessoal:</p>
+    <textarea id="ter-dec" placeholder="Escreva sua decisão..." oninput="salvarAuto('ter-dec')"></textarea>
+    <div class="salvo-aviso" id="aviso-ter-dec"></div>
+
+    <h3>Ore</h3>
+    <div class="oracao-box">
+      <strong>Oração</strong>
+      Senhor, obrigado porque alguém se importou comigo e me apresentou o evangelho. Dá-me coragem para fazer o mesmo por outras pessoas. Tira de mim o medo da rejeição e ajuda-me a convidar com sinceridade, amor e humildade. Que eu seja um instrumento para que outros também conheçam Jesus. Amém.
+    </div>
+  </div>
+</div>
+
+<!-- ============ QUARTA ============ -->
+<div class="dia" id="dia-2">
+  <div class="card destaque">
+    <h2>Quarta-feira – O amor precisa ser percebido antes de ser explicado</h2>
+
+    <div class="versiculo-chave">
+      <span class="rotulo">Para memorizar · Romanos 15:7</span>
+      “Portanto, acolham-se uns aos outros, como também Cristo acolheu vocês, para a glória de Deus.”
+    </div>
+
+    <h3>Entendendo a Palavra</h3>
+    <p>Paulo orienta os cristãos a acolherem uns aos outros da mesma maneira como Cristo os acolheu.</p>
+    <p>Essa orientação está ligada ao contexto de Romanos 14 e 15, em que o apóstolo trata das diferenças entre os cristãos e da necessidade de não desprezar ou julgar uns aos outros por questões secundárias.</p>
+    <p>O acolhimento cristão não é apenas uma questão de educação ou simpatia. É uma expressão do evangelho.</p>
+    <p>Cristo nos recebeu quando não tínhamos méritos para exigir sua aceitação. Ele nos tratou com graça, misericórdia e amor. Por isso, não podemos oferecer às pessoas uma recepção fria, indiferente ou marcada por julgamentos.</p>
+    <p>Isso também se aplica a quem chega pela primeira vez à igreja.</p>
+    <p>Uma pessoa pode entrar em um culto sem conhecer ninguém, sem saber onde sentar, sem entender como funciona a programação e até com receio de ser julgada. Nesse momento, nossas atitudes podem ajudá-la a se sentir à vontade.</p>
+    <p>Não precisamos esperar que ela venha até nós. Podemos tomar a iniciativa de cumprimentar, conversar, perguntar seu nome e demonstrar interesse verdadeiro.</p>
+    <p>A mensagem será anunciada no púlpito, mas o amor de Cristo também precisa ser percebido nos corredores, na recepção e nos relacionamentos.</p>
+
+    <h3>Minhas observações sobre o texto</h3>
+    <p>Registre suas descobertas, dúvidas, palavras importantes e observações sobre o texto lido.</p>
+    <textarea id="qua-obs" placeholder="Suas observações..." oninput="salvarAuto('qua-obs')"></textarea>
+    <div class="salvo-aviso" id="aviso-qua-obs"></div>
+
+    <h3>Para aprender mais</h3>
+    <p>Leia os textos e observe o que a Bíblia ensina sobre receber e tratar as pessoas:</p>
+    <button class="versiculo-btn" onclick="abrirVersiculo('Lucas 15.11-24', 'Como o pai recebeu o filho que voltou para casa?', 'qua-v1')">📖 Lucas 15:11-24</button>
+    <button class="versiculo-btn" onclick="abrirVersiculo('Tiago 2.1-9', 'Que tipo de tratamento a igreja não deve oferecer às pessoas?', 'qua-v2')">📖 Tiago 2:1-9</button>
+    <button class="versiculo-btn" onclick="abrirVersiculo('Hebreus 13.1-2', 'Qual é a orientação sobre hospitalidade?', 'qua-v3')">📖 Hebreus 13:1-2</button>
+    <button class="versiculo-btn" onclick="abrirVersiculo('Colossenses 3.12-14', 'Quais atitudes devem caracterizar os relacionamentos cristãos?', 'qua-v4')">📖 Colossenses 3:12-14</button>
+    <button class="versiculo-btn" onclick="abrirVersiculo('1 Pedro 4.8-10', 'Como o amor deve se manifestar na convivência?', 'qua-v5')">📖 1 Pedro 4:8-10</button>
+
+    <h3>Reflita</h3>
+    <p>Imagine chegar sozinho a um lugar onde todos parecem se conhecer. As pessoas conversam entre si, cumprimentam os amigos e demonstram alegria, mas ninguém percebe que você está ali pela primeira vez.</p>
+    <p>Talvez ninguém tenha sido grosseiro. Ninguém disse algo ofensivo. Mesmo assim, você pode sair com a sensação de que não fez falta.</p>
+    <p>Agora pense no contrário: alguém percebe sua chegada, sorri, pergunta seu nome, apresenta outras pessoas e ajuda você a se localizar. A programação pode até ser a mesma, mas a experiência é completamente diferente.</p>
+    <p>O acolhimento não exige grandes recursos. Muitas vezes, começa com uma atitude simples de alguém que decidiu não ficar indiferente.</p>
+    <p>A igreja não deve ser apenas um lugar onde as pessoas assistem a uma programação, mas uma comunidade em que encontram irmãos dispostos a recebê-las com amor.</p>
+
+    <h3>Olhando no espelho</h3>
+    <p>1. Nesta semana, percebi alguém que estava sozinho ou deslocado e procurei me aproximar?</p>
+    <textarea id="qua-e1" placeholder="Sua resposta..." oninput="salvarAuto('qua-e1')"></textarea>
+    <div class="salvo-aviso" id="aviso-qua-e1"></div>
+
+    <p>2. Tenho demonstrado interesse por pessoas novas ou converso sempre com o mesmo grupo?</p>
+    <textarea id="qua-e2" placeholder="Sua resposta..." oninput="salvarAuto('qua-e2')"></textarea>
+    <div class="salvo-aviso" id="aviso-qua-e2"></div>
+
+    <p>3. Quando alguém me procura, demonstro atenção ou transmito pressa e desinteresse?</p>
+    <textarea id="qua-e3" placeholder="Sua resposta..." oninput="salvarAuto('qua-e3')"></textarea>
+    <div class="salvo-aviso" id="aviso-qua-e3"></div>
+
+    <p>4. Há alguma atitude simples que posso mudar para tornar nossa igreja mais acolhedora?</p>
+    <textarea id="qua-e4" placeholder="Sua resposta..." oninput="salvarAuto('qua-e4')"></textarea>
+    <div class="salvo-aviso" id="aviso-qua-e4"></div>
+
+    <h3>Decida</h3>
+    <div class="check-group">
+      <label class="check-item">
+        <input type="checkbox" id="qua-check-1" onchange="salvarCheck('qua-check-1')">
+        <span>Vou conversar com alguém com quem ainda não tenho proximidade.</span>
+      </label>
+      <label class="check-item">
+        <input type="checkbox" id="qua-check-2" onchange="salvarCheck('qua-check-2')">
+        <span>Vou procurar uma pessoa nova nas próximas programações.</span>
+      </label>
+      <label class="check-item">
+        <input type="checkbox" id="qua-check-3" onchange="salvarCheck('qua-check-3')">
+        <span>Vou me esforçar para lembrar o nome das pessoas que conhecer.</span>
+      </label>
+      <label class="check-item">
+        <input type="checkbox" id="qua-check-4" onchange="salvarCheck('qua-check-4')">
+        <span>Vou ajudar alguém a se sentir parte da nossa comunidade.</span>
+      </label>
+    </div>
+
+    <p>Minha decisão pessoal:</p>
+    <textarea id="qua-dec" placeholder="Escreva sua decisão..." oninput="salvarAuto('qua-dec')"></textarea>
+    <div class="salvo-aviso" id="aviso-qua-dec"></div>
+
+    <h3>Ore</h3>
+    <div class="oracao-box">
+      <strong>Oração</strong>
+      Senhor, obrigado porque fui recebido por Cristo mesmo sem merecer. Ensina-me a tratar as pessoas com a mesma graça que recebi. Livra-me da indiferença, do favoritismo e da tendência de me aproximar apenas de quem já conheço. Que nossa igreja seja um lugar onde as pessoas encontrem o amor de Jesus. Amém.
+    </div>
+  </div>
+</div>
+
+<!-- ============ QUINTA ============ -->
+<div class="dia" id="dia-3">
+  <div class="card destaque">
+    <h2>Quinta-feira – Não desista quando encontrar dificuldades</h2>
+
+    <div class="versiculo-chave">
+      <span class="rotulo">Para memorizar · Gálatas 6:9</span>
+      “E não nos cansemos de fazer o bem, porque no tempo certo faremos a colheita, se não desanimarmos.”
+    </div>
+
+    <h3>Entendendo a Palavra</h3>
+    <p>Fazer o bem nem sempre é fácil. Às vezes, os resultados demoram, as pessoas não respondem como esperávamos e o cansaço começa a aparecer.</p>
+    <p>Em Gálatas 6, Paulo apresenta orientações sobre a vida cristã em comunidade. Ele fala sobre carregar os fardos uns dos outros, examinar as próprias atitudes e fazer o bem a todos, especialmente aos que pertencem à família da fé.</p>
+    <p>Nesse contexto, o apóstolo incentiva os cristãos a não desistirem de fazer o bem.</p>
+    <p>Essa orientação também se aplica à missão de alcançar pessoas. Nem todo convite será aceito. Nem toda conversa produzirá uma resposta imediata. Nem todo esforço será reconhecido.</p>
+    <p>Mas não devemos medir a importância do nosso serviço apenas pelos resultados que conseguimos enxergar.</p>
+    <p>Em Marcos 2:1-5, os quatro amigos do paralítico encontraram um obstáculo: a multidão impedia a entrada. Mesmo assim, não desistiram. Procuraram outro caminho e levaram o amigo até Jesus.</p>
+    <p>A fé daqueles homens foi demonstrada por atitudes concretas e perseverantes.</p>
+    <p>Nosso serviço também exige disposição para continuar, mesmo quando surgem imprevistos, dificuldades e cansaço.</p>
+
+    <h3>Minhas observações sobre o texto</h3>
+    <p>Registre suas descobertas, dúvidas, palavras importantes e observações sobre o texto lido.</p>
+    <textarea id="qui-obs" placeholder="Suas observações..." oninput="salvarAuto('qui-obs')"></textarea>
+    <div class="salvo-aviso" id="aviso-qui-obs"></div>
+
+    <h3>Para aprender mais</h3>
+    <p>Leia os textos e observe o que a Palavra ensina sobre perseverança no serviço cristão:</p>
+    <button class="versiculo-btn" onclick="abrirVersiculo('Marcos 2.1-12', 'Quais obstáculos os amigos enfrentaram para chegar até Jesus?', 'qui-v1')">📖 Marcos 2:1-12</button>
+    <button class="versiculo-btn" onclick="abrirVersiculo('1 Coríntios 15.58', 'Como Paulo descreve o trabalho realizado para o Senhor?', 'qui-v2')">📖 1 Coríntios 15:58</button>
+    <button class="versiculo-btn" onclick="abrirVersiculo('Hebreus 12.1-3', 'O que ajuda o cristão a não desanimar?', 'qui-v3')">📖 Hebreus 12:1-3</button>
+    <button class="versiculo-btn" onclick="abrirVersiculo('Colossenses 3.23-24', 'Como devemos realizar nosso trabalho?', 'qui-v4')">📖 Colossenses 3:23-24</button>
+    <button class="versiculo-btn" onclick="abrirVersiculo('2 Tessalonicenses 3.13', 'Qual orientação Paulo repete aos irmãos?', 'qui-v5')">📖 2 Tessalonicenses 3:13</button>
+
+    <h3>Reflita</h3>
+    <p>Na reta final de uma corrida, as pernas ficam pesadas e a vontade de diminuir o ritmo aumenta. O corredor pode até olhar para a distância que ainda falta e pensar em desistir.</p>
+    <p>Mas é justamente nesse momento que ele precisa se lembrar do motivo pelo qual começou e continuar avançando.</p>
+    <p>Em uma programação da igreja, algo semelhante pode acontecer. Os ensaios se acumulam, surgem problemas com equipamentos, alguém falta, uma tarefa precisa ser refeita e o cansaço aparece.</p>
+    <p>Nessas horas, é importante lembrar que nosso trabalho não termina na apresentação de uma peça, na execução de uma música ou na organização de um evento. Estamos servindo para que pessoas tenham a oportunidade de ouvir a mensagem de Cristo.</p>
+    <p>Isso não significa ignorar os limites do corpo ou da família, mas não permitir que o desânimo transforme nosso serviço em descuido ou abandono.</p>
+    <p><strong>A perseverança mantém nossos olhos no propósito, mesmo quando o caminho fica difícil.</strong></p>
+
+    <h3>Olhando no espelho</h3>
+    <p>1. Nesta semana, mantive meu compromisso com aquilo que assumi servir?</p>
+    <textarea id="qui-e1" placeholder="Sua resposta..." oninput="salvarAuto('qui-e1')"></textarea>
+    <div class="salvo-aviso" id="aviso-qui-e1"></div>
+
+    <p>2. Quando surgiu algum imprevisto, procurei colaborar ou apenas reclamei?</p>
+    <textarea id="qui-e2" placeholder="Sua resposta..." oninput="salvarAuto('qui-e2')"></textarea>
+    <div class="salvo-aviso" id="aviso-qui-e2"></div>
+
+    <p>3. Tenho servido com dedicação ou estou fazendo as coisas de qualquer maneira?</p>
+    <textarea id="qui-e3" placeholder="Sua resposta..." oninput="salvarAuto('qui-e3')"></textarea>
+    <div class="salvo-aviso" id="aviso-qui-e3"></div>
+
+    <p>4. Existe alguma responsabilidade que estou pensando em abandonar por causa do cansaço, mas que precisa ser tratada com diálogo e compromisso?</p>
+    <textarea id="qui-e4" placeholder="Sua resposta..." oninput="salvarAuto('qui-e4')"></textarea>
+    <div class="salvo-aviso" id="aviso-qui-e4"></div>
+
+    <h3>Decida</h3>
+    <div class="check-group">
+      <label class="check-item">
+        <input type="checkbox" id="qui-check-1" onchange="salvarCheck('qui-check-1')">
+        <span>Vou concluir com dedicação uma tarefa que assumi.</span>
+      </label>
+      <label class="check-item">
+        <input type="checkbox" id="qui-check-2" onchange="salvarCheck('qui-check-2')">
+        <span>Vou ajudar alguém que esteja sobrecarregado.</span>
+      </label>
+      <label class="check-item">
+        <input type="checkbox" id="qui-check-3" onchange="salvarCheck('qui-check-3')">
+        <span>Vou me preparar melhor para minhas responsabilidades.</span>
+      </label>
+      <label class="check-item">
+        <input type="checkbox" id="qui-check-4" onchange="salvarCheck('qui-check-4')">
+        <span>Vou conversar com alguém caso esteja enfrentando dificuldades para continuar servindo.</span>
+      </label>
+    </div>
+
+    <p>Minha decisão pessoal:</p>
+    <textarea id="qui-dec" placeholder="Escreva sua decisão..." oninput="salvarAuto('qui-dec')"></textarea>
+    <div class="salvo-aviso" id="aviso-qui-dec"></div>
+
+    <h3>Ore</h3>
+    <div class="oracao-box">
+      <strong>Oração</strong>
+      Senhor, fortalece-me quando o cansaço aparecer. Ajuda-me a não perder de vista o propósito do meu serviço. Ensina-me a trabalhar com dedicação, a apoiar meus irmãos e a perseverar sem murmuração. Que meu esforço seja uma expressão de amor por ti e pelas pessoas que desejas alcançar. Amém.
+    </div>
+  </div>
+</div>
+
+<!-- ============ SEXTA ============ -->
+<div class="dia" id="dia-4">
+  <div class="card destaque">
+    <h2>Sexta-feira – Nunca se esqueça de quem é o protagonista</h2>
+
+    <div class="versiculo-chave">
+      <span class="rotulo">Para memorizar · João 3:16</span>
+      “Porque Deus amou ao mundo de tal maneira que deu o seu Filho unigênito, para que todo o que nele crê não pereça, mas tenha a vida eterna.”
+    </div>
+
+    <h3>Entendendo a Palavra</h3>
+    <p>Ao longo desta semana, refletimos sobre a importância de enxergar as pessoas, convidá-las, acolhê-las e perseverar na missão de apresentá-las a Cristo.</p>
+    <p>Mas precisamos lembrar de algo fundamental: o centro dessa missão não somos nós. É Jesus.</p>
+    <p>Podemos organizar uma programação excelente, preparar uma apresentação bonita, ensaiar durante semanas e trabalhar com dedicação. Tudo isso tem seu valor. Porém, nenhuma dessas coisas pode substituir o evangelho.</p>
+    <p>João 3:16 nos lembra que a iniciativa da salvação partiu de Deus. Foi Ele quem amou o mundo e entregou seu Filho para que todo aquele que nele crê tenha a vida eterna.</p>
+    <p>Nós não somos os salvadores das pessoas. Somos testemunhas daquele que salva.</p>
+    <p>Isso também nos livra de dois perigos: o orgulho, quando começamos a achar que os resultados dependem exclusivamente da nossa capacidade; e o desânimo, quando não vemos os resultados que esperávamos.</p>
+    <p>Nosso papel é servir com fidelidade, apresentar Cristo com clareza e amar as pessoas. A salvação é obra de Deus.</p>
+    <p>Que todo o nosso esforço, dentro e fora da igreja, tenha esse propósito: que as pessoas não saiam apenas impressionadas com uma programação, mas tenham a oportunidade de conhecer Jesus.</p>
+
+    <h3>Minhas observações sobre o texto</h3>
+    <p>Registre suas descobertas, dúvidas, palavras importantes e observações sobre o texto lido.</p>
+    <textarea id="sex-obs" placeholder="Suas observações..." oninput="salvarAuto('sex-obs')"></textarea>
+    <div class="salvo-aviso" id="aviso-sex-obs"></div>
+
+    <h3>Para aprender mais</h3>
+    <p>Leia os textos e observe o lugar de Jesus na missão da igreja:</p>
+    <button class="versiculo-btn" onclick="abrirVersiculo('João 14.6', 'O que Jesus afirma sobre si mesmo?', 'sex-v1')">📖 João 14:6</button>
+    <button class="versiculo-btn" onclick="abrirVersiculo('Atos 4.8-12', 'O que os apóstolos anunciam sobre a salvação?', 'sex-v2')">📖 Atos 4:8-12</button>
+    <button class="versiculo-btn" onclick="abrirVersiculo('1 Coríntios 3.5-9', 'Como Paulo explica o papel de quem planta e de quem rega?', 'sex-v3')">📖 1 Coríntios 3:5-9</button>
+    <button class="versiculo-btn" onclick="abrirVersiculo('2 Coríntios 5.17-20', 'Que responsabilidade Deus confiou aos que estão em Cristo?', 'sex-v4')">📖 2 Coríntios 5:17-20</button>
+    <button class="versiculo-btn" onclick="abrirVersiculo('Efésios 2.1-10', 'O que esse texto ensina sobre a origem e o propósito da salvação?', 'sex-v5')">📖 Efésios 2:1-10</button>
+
+    <h3>Reflita</h3>
+    <p>Em uma apresentação teatral, os bastidores são importantes. Há pessoas responsáveis pelo cenário, iluminação, figurino, som, organização e muitas outras tarefas.</p>
+    <p>Mas, quando as cortinas se abrem, o público não deveria sair falando apenas da qualidade da iluminação ou da beleza do cenário. Tudo aquilo existe para servir à história que está sendo apresentada.</p>
+    <p>Na igreja, existe uma diferença importante: não estamos apresentando uma história inventada, mas anunciando a maior notícia que alguém pode ouvir: Jesus Cristo veio ao mundo para salvar pecadores.</p>
+    <p>O palco, a música, a recepção, a organização e cada detalhe de uma programação são ferramentas. Nenhum deles é o objetivo final.</p>
+    <p>Por isso, precisamos tomar cuidado para que nosso envolvimento com as atividades da igreja não nos faça esquecer das pessoas que queremos alcançar e, principalmente, daquele que estamos anunciando.</p>
+    <p><strong>O sucesso de uma programação não está apenas no que acontece no palco, mas em sua fidelidade ao propósito de apresentar Cristo.</strong></p>
+
+    <h3>Olhando no espelho</h3>
+    <p>1. Nesta semana, minhas atitudes demonstraram que Jesus é mais importante do que minha função ou reconhecimento?</p>
+    <textarea id="sex-e1" placeholder="Sua resposta..." oninput="salvarAuto('sex-e1')"></textarea>
+    <div class="salvo-aviso" id="aviso-sex-e1"></div>
+
+    <p>2. Tenho realizado minhas tarefas para servir a Deus e às pessoas ou tenho me preocupado mais em receber elogios?</p>
+    <textarea id="sex-e2" placeholder="Sua resposta..." oninput="salvarAuto('sex-e2')"></textarea>
+    <div class="salvo-aviso" id="aviso-sex-e2"></div>
+
+    <p>3. Quando participo de uma programação, lembro que existem pessoas ali que precisam conhecer o evangelho?</p>
+    <textarea id="sex-e3" placeholder="Sua resposta..." oninput="salvarAuto('sex-e3')"></textarea>
+    <div class="salvo-aviso" id="aviso-sex-e3"></div>
+
+    <p>4. O que preciso ajustar para que meu serviço aponte mais claramente para Jesus?</p>
+    <textarea id="sex-e4" placeholder="Sua resposta..." oninput="salvarAuto('sex-e4')"></textarea>
+    <div class="salvo-aviso" id="aviso-sex-e4"></div>
+
+    <h3>Decida</h3>
+    <div class="check-group">
+      <label class="check-item">
+        <input type="checkbox" id="sex-check-1" onchange="salvarCheck('sex-check-1')">
+        <span>Vou colocar Jesus no centro de tudo o que fizer na igreja.</span>
+      </label>
+      <label class="check-item">
+        <input type="checkbox" id="sex-check-2" onchange="salvarCheck('sex-check-2')">
+        <span>Vou servir sem buscar reconhecimento pessoal.</span>
+      </label>
+      <label class="check-item">
+        <input type="checkbox" id="sex-check-3" onchange="salvarCheck('sex-check-3')">
+        <span>Vou me lembrar de orar pelas pessoas que participarão da programação.</span>
+      </label>
+      <label class="check-item">
+        <input type="checkbox" id="sex-check-4" onchange="salvarCheck('sex-check-4')">
+        <span>Vou procurar uma oportunidade de conversar com alguém sobre o evangelho.</span>
+      </label>
+    </div>
+
+    <p>Minha decisão pessoal:</p>
+    <textarea id="sex-dec" placeholder="Escreva sua decisão..." oninput="salvarAuto('sex-dec')"></textarea>
+    <div class="salvo-aviso" id="aviso-sex-dec"></div>
+
+    <h3>Ore</h3>
+    <div class="oracao-box">
+      <strong>Oração</strong>
+      Senhor Jesus, obrigado porque me alcançaste quando eu estava perdido. Obrigado por teu amor e pelo sacrifício na cruz. Não permita que eu me preocupe tanto com as atividades que me esqueça do propósito delas. Que minha vida, meu serviço e minhas palavras apontem para ti. Usa-me para que outras pessoas também conheçam a salvação que há em teu nome. Amém.
+    </div>
+  </div>
+</div>
+
+<!-- ============ ABA DE DECISÕES / DESAFIO ============ -->
+<div class="dia" id="dia-5">
+  <div class="card">
+    <h2>🌱 Desafio da Semana</h2>
+    <p>Uma cadeira vazia pode representar uma oportunidade que ainda não aproveitamos.</p>
+    <p>Nesta semana, escolha uma pessoa que ainda não conhece Jesus ou que esteja afastada da igreja. Ore por ela, aproxime-se, demonstre interesse verdadeiro e faça um convite pessoal para participar de uma programação.</p>
+    <p>Não se preocupe em controlar a resposta. Faça sua parte com amor e fidelidade.</p>
+
+    <div class="contexto-box">
+      <strong>Pergunta para encerrar a semana:</strong><br>
+      O que minha família tem aprendido sobre Deus não apenas pelo que eu digo, mas também pela maneira como vivemos?
+    </div>
+
+    <p>Nome da pessoa por quem vou orar e que desejo convidar:</p>
+    <textarea id="desafio-pessoa" placeholder="Nome da pessoa..." oninput="salvarAuto('desafio-pessoa')"></textarea>
+    <div class="salvo-aviso" id="aviso-desafio-pessoa"></div>
+
+    <p>Quando pretendo fazer esse convite:</p>
+    <textarea id="desafio-quando" placeholder="Data ou ocasião..." oninput="salvarAuto('desafio-quando')"></textarea>
+    <div class="salvo-aviso" id="aviso-desafio-quando"></div>
+
+    <p>Minha oração por essa pessoa:</p>
+    <textarea id="desafio-oracao" placeholder="Escreva sua oração..." oninput="salvarAuto('desafio-oracao')"></textarea>
+    <div class="salvo-aviso" id="aviso-desafio-oracao"></div>
+
+    <p>Minha principal decisão para esta semana:</p>
+    <textarea id="desafio-dec" placeholder="Escreva sua principal decisão..." oninput="salvarAuto('desafio-dec')"></textarea>
+    <div class="salvo-aviso" id="aviso-desafio-dec"></div>
+  </div>
+
+  <div class="card">
+    <h2>📋 Minhas Decisões da Semana</h2>
+    <p>Aqui está o resumo de todas as suas decisões e checkboxes marcados. Você pode revisá-las e orar sobre cada uma.</p>
+    <ul class="lista-decisoes" id="lista-decisoes"></ul>
+    <button class="btn btn-ouro" onclick="exportarDecisoes()">📥 Exportar como texto</button>
+    <button class="btn btn-verde" onclick="exportarTudo()">📤 Exportar TUDO (respostas + decisões)</button>
+  </div>
+</div>
+
+<!-- MODAL DE VERSÍCULOS -->
+<div class="modal-overlay" id="modal-overlay" onclick="fecharModal(event)">
+  <div class="modal" onclick="event.stopPropagation()">
+    <h3 id="modal-titulo">Versículo</h3>
+    <div class="ref" id="modal-ref"></div>
+    <div class="texto-nvi" id="modal-texto"></div>
+    <div class="pergunta" id="modal-pergunta" style="display:none;"></div>
+    <div id="modal-resposta-area" style="display:none;">
+      <label style="font-weight:700; color:var(--verde); font-size:16px; text-transform:uppercase; letter-spacing:.5px;">Sua resposta</label>
+      <textarea id="modal-resposta" placeholder="Escreva sua resposta aqui..." oninput="salvarRespostaModal()"></textarea>
+      <div class="salvo-aviso" id="aviso-modal-resposta"></div>
+    </div>
+    <button class="btn btn-fechar" onclick="fecharModal()">Fechar</button>
+  </div>
+</div>
+
+<footer>
+  <p>Nova Igreja Batista · Ministério de Meditação</p>
+  <p>Cadeiras Vazias Não Contam Histórias — Uma semana para refletir sobre nosso papel em conduzir pessoas a Cristo</p>
+</footer>
+
+<script>
+/* ============ NAVEGAÇÃO ============ */
+function mostrarDia(index, btn) {
+  document.querySelectorAll('.dia').forEach(d => d.classList.remove('ativo'));
+  document.getElementById('dia-' + index).classList.add('ativo');
+  document.querySelectorAll('.aba').forEach(a => a.classList.remove('ativa'));
+  btn.classList.add('ativa');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  if (index === 5) atualizarListaDecisoes();
+}
+
+/* ============ SALVAMENTO ============ */
+function salvarAuto(id) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  localStorage.setItem('cadeiras5_' + id, el.value);
+  const aviso = document.getElementById('aviso-' + id);
+  if (aviso) {
+    aviso.textContent = '✔ Salvo';
+    setTimeout(() => aviso.textContent = '', 1500);
+  }
+}
+
+function salvarCheck(id) {
+  const el = document.getElementById(id);
+  if (el) {
+    localStorage.setItem('cadeiras5_' + id, el.checked ? 'true' : 'false');
+  }
+}
+
+function carregarTudo() {
+  document.querySelectorAll('textarea, input').forEach(el => {
+    if (el.id && el.id !== 'modal-resposta') {
+      const salvo = localStorage.getItem('cadeiras5_' + el.id);
+      if (salvo !== null) {
+        if (el.type === 'checkbox') {
+          el.checked = salvo === 'true';
+        } else {
+          el.value = salvo;
+        }
+      }
+    }
+  });
+}
+
+/* ============ MODAL COM PERGUNTA E RESPOSTA ============ */
+let chaveRespostaAtual = null;
+
+function abrirVersiculo(ref, pergunta, chaveResposta) {
+  const modal = document.getElementById('modal-overlay');
+  document.getElementById('modal-titulo').textContent = '📖 ' + ref;
+  document.getElementById('modal-ref').textContent = 'Nova Versão Internacional (NVI)';
+  document.getElementById('modal-texto').textContent = versiculosNVI[ref] || 'Texto não disponível offline.';
+
+  const areaPergunta = document.getElementById('modal-pergunta');
+  const areaResposta = document.getElementById('modal-resposta-area');
+  const campoResposta = document.getElementById('modal-resposta');
+
+  if (pergunta) {
+    areaPergunta.style.display = 'block';
+    areaPergunta.textContent = '❓ ' + pergunta;
+    areaResposta.style.display = 'block';
+    chaveRespostaAtual = chaveResposta;
+    campoResposta.value = localStorage.getItem('cadeiras5_' + chaveResposta) || '';
+    document.getElementById('aviso-modal-resposta').textContent = '';
+  } else {
+    areaPergunta.style.display = 'none';
+    areaResposta.style.display = 'none';
+    chaveRespostaAtual = null;
+  }
+
+  modal.classList.add('aberto');
+}
+
+function salvarRespostaModal() {
+  if (!chaveRespostaAtual) return;
+  const campo = document.getElementById('modal-resposta');
+  localStorage.setItem('cadeiras5_' + chaveRespostaAtual, campo.value);
+  const aviso = document.getElementById('aviso-modal-resposta');
+  aviso.textContent = '✔ Salvo';
+  setTimeout(() => aviso.textContent = '', 1500);
+}
+
+function fecharModal(event) {
+  if (event && event.target !== event.currentTarget && event.target.className !== 'btn btn-fechar') return;
+  document.getElementById('modal-overlay').classList.remove('aberto');
+}
+
+/* ============ LISTA DE DECISÕES ============ */
+function atualizarListaDecisoes() {
+  const lista = document.getElementById('lista-decisoes');
+  lista.innerHTML = '';
+
+  const decisoesMap = {
+    'seg-dec': 'Segunda - Existem pessoas que precisam ser alcançadas',
+    'ter-dec': 'Terça - Um convite pode ser o começo de uma transformação',
+    'qua-dec': 'Quarta - O amor precisa ser percebido antes de ser explicado',
+    'qui-dec': 'Quinta - Não desista quando encontrar dificuldades',
+    'sex-dec': 'Sexta - Nunca se esqueça de quem é o protagonista',
+    'desafio-dec': 'Desafio da Semana - Minha principal decisão'
+  };
+
+  let temAlgo = false;
+
+  for (const [id, nome] of Object.entries(decisoesMap)) {
+    const valor = localStorage.getItem('cadeiras5_' + id);
+    if (valor && valor.trim() !== '') {
+      temAlgo = true;
+      const li = document.createElement('li');
+      li.innerHTML = `<strong>${nome}:</strong><br>${valor.replace(/\n/g, '<br>')}`;
+      lista.appendChild(li);
+    }
+  }
+
+  const checksMap = {
+    'seg-check-1': 'Segunda - Prestar mais atenção às pessoas ao meu redor',
+    'seg-check-2': 'Segunda - Procurar alguém que esteja passando por um momento difícil',
+    'seg-check-3': 'Segunda - Orar por uma pessoa que ainda não conhece Jesus',
+    'seg-check-4': 'Segunda - Demonstrar interesse por alguém com quem não converso',
+    'ter-check-1': 'Terça - Escolher uma pessoa para convidar para a programação',
+    'ter-check-2': 'Terça - Conversar com alguém sobre minha fé',
+    'ter-check-3': 'Terça - Enviar um convite pessoal',
+    'ter-check-4': 'Terça - Continuar orando por alguém que já convidei',
+    'qua-check-1': 'Quarta - Conversar com alguém com quem ainda não tenho proximidade',
+    'qua-check-2': 'Quarta - Procurar uma pessoa nova nas próximas programações',
+    'qua-check-3': 'Quarta - Esforçar-me para lembrar o nome das pessoas',
+    'qua-check-4': 'Quarta - Ajudar alguém a se sentir parte da comunidade',
+    'qui-check-1': 'Quinta - Concluir com dedicação uma tarefa que assumi',
+    'qui-check-2': 'Quinta - Ajudar alguém que esteja sobrecarregado',
+    'qui-check-3': 'Quinta - Preparar-me melhor para minhas responsabilidades',
+    'qui-check-4': 'Quinta - Conversar com alguém caso esteja enfrentando dificuldades',
+    'sex-check-1': 'Sexta - Colocar Jesus no centro de tudo o que fizer na igreja',
+    'sex-check-2': 'Sexta - Servir sem buscar reconhecimento pessoal',
+    'sex-check-3': 'Sexta - Orar pelas pessoas que participarão da programação',
+    'sex-check-4': 'Sexta - Procurar uma oportunidade de conversar sobre o evangelho'
+  };
+
+  for (const [id, nome] of Object.entries(checksMap)) {
+    if (localStorage.getItem('cadeiras5_' + id) === 'true') {
+      temAlgo = true;
+      const li = document.createElement('li');
+      li.innerHTML = `✅ <strong>${nome}</strong>`;
+      lista.appendChild(li);
+    }
+  }
+
+  if (!temAlgo) {
+    lista.innerHTML = '<li>Nenhuma decisão registrada ainda. Comece a meditar e suas decisões aparecerão aqui.</li>';
+  }
+}
+
+function exportarDecisoes() {
+  let texto = 'MINHAS DECISÕES – CADEIRAS VAZIAS NÃO CONTAM HISTÓRIAS\n' + '='.repeat(60) + '\n\n';
+
+  const decisoesMap = {
+    'seg-dec': 'SEGUNDA - Existem pessoas que precisam ser alcançadas',
+    'ter-dec': 'TERÇA - Um convite pode ser o começo de uma transformação',
+    'qua-dec': 'QUARTA - O amor precisa ser percebido antes de ser explicado',
+    'qui-dec': 'QUINTA - Não desista quando encontrar dificuldades',
+    'sex-dec': 'SEXTA - Nunca se esqueça de quem é o protagonista',
+    'desafio-dec': 'DESAFIO DA SEMANA - Minha principal decisão',
+    'desafio-pessoa': 'DESAFIO - Nome da pessoa por quem vou orar e convidar',
+    'desafio-quando': 'DESAFIO - Quando pretendo fazer o convite',
+    'desafio-oracao': 'DESAFIO - Minha oração por essa pessoa'
+  };
+
+  for (const [id, nome] of Object.entries(decisoesMap)) {
+    const valor = localStorage.getItem('cadeiras5_' + id) || '(sem decisão)';
+    texto += nome + '\n' + '-'.repeat(40) + '\n' + valor + '\n\n';
+  }
+
+  texto += '\nCHECKBOXES MARCADOS:\n' + '-'.repeat(40) + '\n';
+  const checksMap = {
+    'seg-check-1': 'Segunda - Prestar mais atenção às pessoas ao meu redor',
+    'seg-check-2': 'Segunda - Procurar alguém que esteja passando por um momento difícil',
+    'seg-check-3': 'Segunda - Orar por uma pessoa que ainda não conhece Jesus',
+    'seg-check-4': 'Segunda - Demonstrar interesse por alguém com quem não converso',
+    'ter-check-1': 'Terça - Escolher uma pessoa para convidar para a programação',
+    'ter-check-2': 'Terça - Conversar com alguém sobre minha fé',
+    'ter-check-3': 'Terça - Enviar um convite pessoal',
+    'ter-check-4': 'Terça - Continuar orando por alguém que já convidei',
+    'qua-check-1': 'Quarta - Conversar com alguém com quem ainda não tenho proximidade',
+    'qua-check-2': 'Quarta - Procurar uma pessoa nova nas próximas programações',
+    'qua-check-3': 'Quarta - Esforçar-me para lembrar o nome das pessoas',
+    'qua-check-4': 'Quarta - Ajudar alguém a se sentir parte da comunidade',
+    'qui-check-1': 'Quinta - Concluir com dedicação uma tarefa que assumi',
+    'qui-check-2': 'Quinta - Ajudar alguém que esteja sobrecarregado',
+    'qui-check-3': 'Quinta - Preparar-me melhor para minhas responsabilidades',
+    'qui-check-4': 'Quinta - Conversar com alguém caso esteja enfrentando dificuldades',
+    'sex-check-1': 'Sexta - Colocar Jesus no centro de tudo o que fizer na igreja',
+    'sex-check-2': 'Sexta - Servir sem buscar reconhecimento pessoal',
+    'sex-check-3': 'Sexta - Orar pelas pessoas que participarão da programação',
+    'sex-check-4': 'Sexta - Procurar uma oportunidade de conversar sobre o evangelho'
+  };
+  for (const [id, nome] of Object.entries(checksMap)) {
+    if (localStorage.getItem('cadeiras5_' + id) === 'true') {
+      texto += `[X] ${nome}\n`;
+    }
+  }
+
+  const blob = new Blob([texto], { type: 'text/plain;charset=utf-8' });
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(blob);
+  link.download = 'minhas-decisoes-cadeiras-vazias.txt';
+  link.click();
+}
+
+function exportarTudo() {
+  let texto = 'MINHA MEDITAÇÃO COMPLETA – CADEIRAS VAZIAS NÃO CONTAM HISTÓRIAS\n' + '='.repeat(70) + '\n\n';
+
+  document.querySelectorAll('textarea, input[type="text"]').forEach(el => {
+    if (el.id) {
+      const valor = localStorage.getItem('cadeiras5_' + el.id);
+      if (valor && valor.trim() !== '') {
+        texto += `[${el.id}]: ${valor}\n`;
+      }
+    }
+  });
+
+  texto += '\nCHECKBOXES:\n' + '-'.repeat(30) + '\n';
+  document.querySelectorAll('input[type="checkbox"]').forEach(el => {
+    if (localStorage.getItem('cadeiras5_' + el.id) === 'true') {
+      const label = el.nextElementSibling ? el.nextElementSibling.textContent : el.id;
+      texto += `[X] ${label}\n`;
+    }
+  });
+
+  const blob = new Blob([texto], { type: 'text/plain;charset=utf-8' });
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(blob);
+  link.download = 'meditacao-completa-cadeiras-vazias.txt';
+  link.click();
+}
+
+/* ============ TEXTOS BÍBLICOS NVI ============ */
+const versiculosNVI = {
+  'Mateus 9.9-13': 'Passando Jesus adiante, viu um homem chamado Mateus, sentado na coletoria, e disse-lhe: "Siga-me". Mateus levantou-se e o seguiu. E aconteceu que, estando ele em casa à mesa, muitos publicanos e pecadores vieram e assentaram-se com Jesus e seus discípulos. Quando os fariseus viram isso, perguntaram aos discípulos: "Por que o seu mestre come com os publicanos e pecadores?" Jesus, porém, ouvindo, disse: "Não são os que têm saúde que precisam de médico, mas sim os doentes. Ide e aprendei o que significa: Misericórdia quero, e não sacrifício. Porque eu não vim chamar justos, mas pecadores".',
+  'Lucas 7.36-50': 'Convidou-o um dos fariseus para que fosse jantar com ele. Jesus, entrando na casa do fariseu, tomou lugar à mesa. E eis que uma mulher da cidade, pecadora, sabendo que ele estava à mesa na casa do fariseu, levou um vaso de alabastro com perfume; e, estando por detrás, aos seus pés, chorando, regava-os com suas lágrimas e os enxugava com os cabelos; e beijava-lhe os pés e os ungia com o perfume. Ao ver isso, o fariseu que o convidara disse consigo mesmo: "Se este fosse profeta, saberia quem e que tipo de mulher é esta que o toca, pois é pecadora". Jesus, tomando a palavra, disse-lhe: "Simão, tenho algo para te dizer". Ele respondeu: "Dize, Mestre". "Um credor tinha dois devedores: um devia-lhe quinhentos denários, e outro, cinquenta. Não tendo eles com que pagar, perdoou a ambos. Qual deles, portanto, o amará mais?" Respondeu Simão: "Suponho que aquele a quem mais perdoou". Jesus lhe disse: "Julgaste bem". E, voltando-se para a mulher, disse a Simão: "Vês esta mulher? Entrei em tua casa, e não me deste água para os pés; mas esta regou-me os pés com lágrimas e os enxugou com os cabelos. Não me deste ósculo; ela, porém, desde que entrou, não tem cessado de beijar-me os pés. Não me ungiste a cabeça com óleo, mas esta ungiu-me os pés com perfume. Por isso te digo: Perdoados lhe são os seus muitos pecados, porque ela amou muito. Mas aquele a quem pouco se perdoa, pouco ama". Então disse à mulher: "Os teus pecados estão perdoados". Os que estavam à mesa começaram a dizer entre si: "Quem é este que até perdoa pecados?" Mas Jesus disse à mulher: "A tua fé te salvou; vai-te em paz".',
+  'João 4.4-30': 'E era-lhe necessário passar por Samaria. Foi, pois, a uma cidade de Samaria, chamada Sicar, junto da herdade que Jacó tinha dado a seu filho José. Estava ali a fonte de Jacó. Cansado da viagem, Jesus assentou-se assim junto à fonte; era cerca da hora sexta. Veio uma mulher de Samaria tirar água. Disse-lhe Jesus: "Dá-me de beber". (Pois seus discípulos tinham ido à cidade comprar alimento.) A mulher samaritana, pois, lhe disse: "Como tu, sendo judeu, pedes de beber a mim, que sou mulher samaritana?" (Porque os judeus não se comunicavam com os samaritanos.) Respondeu-lhe Jesus: "Se tu conheceras o dom de Deus e quem é o que te diz: Dá-me de beber, tu lhe pedirias, e ele te daria água viva". A mulher lhe disse: "Senhor, tu não tens com que tirá-la, e o poço é fundo; donde, pois, tens essa água viva? És tu maior do que nosso pai Jacó, que nos deu o poço, e ele mesmo dele bebeu, como também seus filhos e seus animais?" Respondeu-lhe Jesus: "Todo aquele que beber desta água tornará a ter sede; mas quem beber da água que eu lhe der nunca terá sede, porque a água que eu lhe der se fará nele uma fonte de água que salte para a vida eterna". Disse-lhe a mulher: "Senhor, dá-me dessa água, para que não mais tenha sede, nem venha aqui tirá-la". Disse-lhe Jesus: "Vai, chama teu marido e vem aqui". Respondeu a mulher: "Não tenho marido". Disse-lhe Jesus: "Bem disseste: Não tenho marido; porque cinco maridos tiveste, e o que agora tens não é teu marido; isso disseste com verdade". Disse-lhe a mulher: "Senhor, vejo que és profeta. Nossos pais adoraram neste monte, e vós dizeis que em Jerusalém é o lugar onde se deve adorar". Disse-lhe Jesus: "Mulher, crê-me que a hora vem em que nem neste monte nem em Jerusalém adorareis o Pai. Vós adorais o que não conheceis; nós adoramos o que conhecemos, porque a salvação vem dos judeus. Mas a hora vem, e agora é, em que os verdadeiros adoradores adorarão o Pai em espírito e em verdade; porque o Pai procura a tais que assim o adorem. Deus é Espírito, e importa que os que o adoram o adorem em espírito e em verdade". A mulher lhe disse: "Eu sei que o Messias (que se chama Cristo) vem; quando ele vier, nos anunciará tudo". Disse-lhe Jesus: "Eu o sou, eu que falo contigo". Nisto vieram seus discípulos e se admiraram de que estivesse falando com uma mulher; todavia, nenhum lhe disse: "Que perguntas?" ou "Por que falas com ela?" Então a mulher deixou o seu cântaro, foi à cidade e disse àqueles homens: "Vinde comigo e vede um homem que me disse tudo quanto tenho feito. Será este, porventura, o Cristo?" Saíram, pois, da cidade e vieram ter com ele.',
+  'Lucas 15.1-7': 'Aproximavam-se dele todos os publicanos e pecadores para o ouvir. E os fariseus e escribas murmuravam, dizendo: "Este recebe pecadores e come com eles". Então ele lhes propôs esta parábola: "Qual dentre vós é o homem que, possuindo cem ovelhas e perdendo uma delas, não deixa as noventa e nove no deserto e vai após a perdida até que a encontre? E, achando-a, a põe sobre os ombros, cheio de júbilo; e, chegando a casa, convoca os amigos e vizinhos, dizendo-lhes: Alegrai-vos comigo, porque já achei a minha ovelha perdida. Digo-vos que assim haverá alegria no céu por um pecador que se arrepende, mais do que por noventa e nove justos que não necessitam de arrependimento".',
+  'Mateus 14.13-21': 'Ouvindo isto, Jesus retirou-se dali num barco para um lugar deserto, à parte. Sabendo-o as multidões, seguiram-no a pé desde as cidades. E, saindo Jesus, viu uma grande multidão, compadeceu-se deles e curou os seus enfermos. Ao entardecer, aproximaram-se dele seus discípulos, dizendo: "O lugar é deserto e a hora já passou; despede a multidão para que vá pelas aldeias e compre comida". Jesus, porém, lhes disse: "Não precisam ir; dai-lhes vós de comer". Responderam-lhe: "Não temos aqui senão cinco pães e dois peixes". Ele disse: "Trazei-mos aqui". E, ordenando que a multidão se assentasse sobre a relva, tomou os cinco pães e os dois peixes e, erguendo os olhos ao céu, abençoou-os, partiu-os e deu-os aos discípulos, e os discípulos à multidão. E todos comeram e se fartaram; e dos pedaços que sobejaram levantaram doze cestos cheios. Ora, os que comeram foram cerca de cinco mil homens, além de mulheres e crianças.',
+  'João 1.35-42': 'No dia seguinte, João estava outra vez ali com dois dos seus discípulos. E, olhando para Jesus, que passava, disse: "Eis o Cordeiro de Deus!" Aqueles dois discípulos ouviram-no dizer isso e seguiram a Jesus. Voltando-se Jesus e vendo que o seguiam, perguntou-lhes: "Que buscais?" Disseram-lhe: "Rabi (que quer dizer Mestre), onde moras?" Ele lhes respondeu: "Vinde e vede". Foram, pois, e viram onde morava e ficaram com ele aquele dia; era cerca da hora décima. André, irmão de Simão Pedro, era um dos dois que ouviram João e seguiram a Jesus. Este achou primeiro a seu irmão Simão e lhe disse: "Achamos o Messias (que quer dizer Cristo)". E o levou a Jesus. Jesus, olhando para ele, disse: "Tu és Simão, filho de João; tu serás chamado Cefas (que quer dizer Pedro)".',
+  'Marcos 5.18-20': 'E, entrando ele no barco, o que fora endemoninhado pediu-lhe que o deixasse estar com ele. Jesus, porém, não lho permitiu, mas disse-lhe: "Vai para tua casa, para os teus, e anuncia-lhes quão grandes coisas o Senhor te fez e como se compadeceu de ti". Ele foi e começou a anunciar em Decápolis quão grandes coisas Jesus lhe fizera; e todos se maravilhavam.',
+  'Lucas 5.27-29': 'Depois destas coisas, saiu e viu um publicano chamado Levi, sentado na coletoria, e disse-lhe: "Siga-me". Ele, deixando tudo, levantou-se e o seguiu. E Levi lhe fez grande banquete em sua casa; e havia ali grande multidão de publicanos e outros que estavam com eles à mesa.',
+  'João 4.28-30': 'Então a mulher deixou o seu cântaro, foi à cidade e disse àqueles homens: "Vinde comigo e vede um homem que me disse tudo quanto tenho feito. Será este, porventura, o Cristo?" Saíram, pois, da cidade e vieram ter com ele.',
+  'Atos 8.26-35': 'Um anjo do Senhor falou a Filipe, dizendo: "Levanta-te e vai para o sul, pelo caminho que desce de Jerusalém a Gaza; este é deserto". Ele se levantou e foi. E eis que um eunuco etíope, alto oficial de Candace, rainha dos etíopes, o qual era superintendente de todos os seus tesouros e tinha ido a Jerusalém para adorar, regressava e, sentado no seu carro, lia o profeta Isaías. Disse o Espírito a Filipe: "Aproxima-te e ajunta-te a esse carro". Correndo Filipe, ouviu que ele lia o profeta Isaías e perguntou: "Entendes tu o que lês?" Ele respondeu: "Como poderei entender, se alguém não me explicar?" E pediu a Filipe que subisse e se assentasse com ele. A passagem da Escritura que ele lia era esta: "Como ovelha foi levado ao matadouro; e, como cordeiro mudo diante do que o tosquia, não abriu a sua boca. Na sua humilhação, foi tirado o seu julgamento; e quem contará a sua geração? Porque a sua vida é tirada da terra." O eunuco perguntou a Filipe: "Dize-me: de quem fala o profeta? De si mesmo ou de outro?" Então Filipe, começando por esta Escritura, anunciou-lhe a Jesus.',
+  'Lucas 15.11-24': 'Disse Jesus: "Certo homem tinha dois filhos. O mais moço deles disse ao pai: Pai, dá-me a parte dos bens que me cabe. E ele repartiu os seus haveres entre eles. Poucos dias depois, o filho mais moço, ajuntando tudo, partiu para uma terra distante e lá dissipou todos os seus bens, vivendo dissolutamente. Depois de ter consumido tudo, sobreveio àquela terra uma grande fome, e ele começou a passar necessidade. Então foi e uniu-se a um dos cidadãos daquela terra, o qual o mandou para os seus campos a apascentar porcos. Ele desejava encher o estômago com as alfarrobas que os porcos comiam; e ninguém lhe dava nada. Cayendo em si, disse: Quantos empregados de meu pai têm abundância de pão, e eu aqui pereço de fome! Levantar-me-ei, irei a meu pai e dir-lhe-ei: Pai, pequei contra o céu e diante de ti; já não sou digno de ser chamado teu filho; faze-me como um dos teus empregados. Levantou-se, pois, e foi a seu pai. Mas, quando ainda estava longe, viu-o seu pai, moveu-se de íntima compaixão, correu, lançou-se-lhe ao pescoço e o beijou. O filho lhe disse: Pai, pequei contra o céu e diante de ti; já não sou digno de ser chamado teu filho. Mas o pai disse aos seus servos: Trazei depressa a melhor roupa, vesti-o, ponde-lhe um anel na mão e sandálias nos pés; trazei o bezerro cevado, matai-o; comamos e regozijemo-nos, porque este meu filho estava morto e reviveu, estava perdido e foi achado. E começaram a regozijar-se".',
+  'Tiago 2.1-9': 'Meus irmãos, não tenhais a fé em nosso Senhor Jesus Cristo, Senhor da glória, em acepção de pessoas. Porque, se na vossa sinagoga entrar algum homem com anéis de ouro, com vestes de luxo, e entrar também algum pobre com vestes andrajosas, e atentardes para o que traz a veste de luxo e lhe disserdes: Assenta-te tu aqui num lugar de honra, e disserdes ao pobre: Tu, fica aí em pé, ou assenta-te abaixo do meu estrado, não fazeis, porventura, distinção entre vós mesmos e não vos tornais juízes com pensamentos malignos? Ouvi, meus amados irmãos: não escolheu Deus os que são pobres aos olhos do mundo para serem ricos em fé e herdeiros do reino que ele prometeu aos que o amam? Mas vós desonrastes o pobre. Não são os ricos que vos oprimem e vos arrastam aos tribunais? Não blasfemam eles o bom nome que sobre vós foi invocado? Se, todavia, cumpris a lei real, conforme a Escritura: Amarás o teu próximo como a ti mesmo, fazeis bem. Mas, se fazeis acepção de pessoas, cometeis pecado e sois convencidos pela lei como transgressores.',
+  'Hebreus 13.1-2': 'Permaneça o amor fraternal. Não vos esqueçais da hospitalidade, porque por ela alguns, sem o saberem, hospedaram anjos.',
+  'Colossenses 3.12-14': 'Revesti-vos, pois, como eleitos de Deus, santos e amados, de coração compassivo, de benignidade, humildade, mansidão, longanimidade, suportando-vos uns aos outros e perdoando-vos uns aos outros, se alguém tiver queixa contra outro; assim como o Senhor vos perdoou, assim também fazei vós. E, sobre tudo isto, revesti-vos do amor, que é o vínculo da perfeição.',
+  '1 Pedro 4.8-10': 'Tende, antes de tudo, ardente amor uns para com os outros, porque o amor cobre uma multidão de pecados. Sede hospitaleiros uns para com os outros, sem murmuração. Cada um administre aos outros o dom como o recebeu, como bons despenseiros da multiforme graça de Deus.',
+  'Marcos 2.1-12': 'Alguns dias depois, entrou Jesus outra vez em Cafarnaum, e soube-se que estava em casa. Logo se ajuntaram tantos, que nem ainda nos lugares junto à porta cabiam; e anunciava-lhes a palavra. Vieram ter com ele uns que lhe traziam um paralítico, carregado por quatro homens. Como não pudessem chegar até ele por causa da multidão, descobriram o telhado onde estava e, fazendo uma abertura, desceram o leito em que jazia o paralítico. Jesus, vendo-lhes a fé, disse ao paralítico: "Filho, os teus pecados estão perdoados". Estavam ali alguns escribas, assentados, e arrazoavam em seus corações: "Por que fala este assim? Blasfema! Quem pode perdoar pecados, senão Deus?" Jesus, conhecendo logo em seu espírito que assim arrazoavam entre si, disse-lhes: "Por que arrazoais sobre estas coisas em vossos corações? Qual é mais fácil? Dizer ao paralítico: Os teus pecados estão perdoados; ou dizer: Levanta-te, toma o teu leito e anda? Ora, para que saibais que o Filho do Homem tem sobre a terra autoridade para perdoar pecados, disse ao paralítico: Eu te digo: Levanta-te, toma o teu leito e vai para tua casa". E levantou-se e, tomando logo o leito, saiu à vista de todos; de modo que todos se admiravam e glorificavam a Deus, dizendo: "Nunca vimos coisa assim!"',
+  '1 Coríntios 15.58': 'Portanto, meus amados irmãos, sede firmes, inabaláveis e sempre abundantes na obra do Senhor, sabendo que, no Senhor, o vosso trabalho não é vão.',
+  'Hebreus 12.1-3': 'Portanto, também nós, pois que estamos rodeados de tão grande nuvem de testemunhas, desembaraçando-nos de todo peso e do pecado que tenazmente nos assedia, corramos com paciência a carreira que nos está proposta, olhando para Jesus, autor e consumador da fé, o qual, pelo gozo que lhe estava proposto, suportou a cruz, desprezando a afronta, e assentou-se à destra do trono de Deus. Considerai, pois, aquele que suportou tal contradição dos pecadores contra si mesmo, para que não vos fatiguéis e desfaleçais em vossas almas.',
+  'Colossenses 3.23-24': 'E tudo quanto fizerdes, fazei-o de coração, como ao Senhor e não aos homens, sabendo que do Senhor recebereis como recompensa a herança; porque servis ao Senhor Cristo.',
+  '2 Tessalonicenses 3.13': 'E vós, irmãos, não vos canseis de fazer o bem.',
+  'João 14.6': 'Respondeu-lhe Jesus: "Eu sou o caminho, e a verdade, e a vida; ninguém vem ao Pai senão por mim".',
+  'Atos 4.8-12': 'Então Pedro, cheio do Espírito Santo, disse-lhes: "Autoridades do povo e anciãos de Israel, visto que hoje somos interrogados acerca do benefício feito a um homem enfermo e de como foi ele curado, seja conhecido de todos vós e de todo o povo de Israel que em o nome de Jesus Cristo, o Nazareno, a quem vós crucificastes e a quem Deus ressuscitou dentre os mortos, sim, nesse nome este homem está aqui são diante de vós. Este é a pedra que foi rejeitada por vós, os construtores, a qual foi posta por cabeça de esquina. E em nenhum outro há salvação, porque também debaixo do céu nenhum outro nome há, dado entre os homens, pelo qual devamos ser salvos".',
+  '1 Coríntios 3.5-9': 'Quem é Apolo? E quem é Paulo? Servos por meio de quem crestes, e conforme o Senhor deu a cada um. Eu plantei, Apolo regou; mas Deus deu o crescimento. Pelo que nem o que planta é alguma coisa, nem o que rega, mas Deus, que dá o crescimento. Ora, o que planta e o que rega são um; mas cada um receberá o seu galardão segundo o seu trabalho. Porque nós somos cooperadores de Deus; vós sois lavoura de Deus e edifício de Deus.',
+  '2 Coríntios 5.17-20': 'Assim que, se alguém está em Cristo, nova criatura é; as coisas velhas já passaram; eis que tudo se fez novo. E tudo isto provém de Deus, que nos reconciliou consigo mesmo por Jesus Cristo e nos deu o ministério da reconciliação; isto é, Deus estava em Cristo reconciliando consigo o mundo, não lhes imputando os seus pecados, e pôs em nós a palavra da reconciliação. De sorte que somos embaixadores por Cristo, como se Deus por nós exortasse; rogamo-vos, pois, da parte de Cristo, que vos reconcilieis com Deus.',
+  'Efésios 2.1-10': 'E vos vivificou, estando vós mortos em ofensas e pecados, em que noutro tempo andastes segundo o curso deste mundo, segundo o príncipe das potestades do ar, do espírito que agora opera nos filhos da desobediência; entre os quais todos nós também antes andávamos nos desejos da nossa carne, fazendo a vontade da carne e dos pensamentos; e éramos por natureza filhos da ira, como os outros também. Mas Deus, que é riquíssimo em misericórdia, pelo seu muito amor com que nos amou, estando nós ainda mortos em nossos delitos, nos vivificou juntamente com Cristo (pela graça sois salvos), e nos ressuscitou juntamente com ele, e nos fez assentar nos lugares celestiais em Cristo Jesus; para mostrar nos séculos vindouros as abundantes riquezas da sua graça, pela sua benignidade para conosco em Cristo Jesus. Porque pela graça sois salvos, por meio da fé; e isso não vem de vós; é dom de Deus. Não vem das obras, para que ninguém se glorie. Porque somos feitura sua, criados em Cristo Jesus para boas obras, as quais Deus preparou para que andássemos nelas.'
+};
+
+/* ============ INICIALIZAÇÃO ============ */
+window.onload = function() {
+  carregarTudo();
+};
+
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') {
+    document.getElementById('modal-overlay').classList.remove('aberto');
+  }
+});
+</script>
+
+</body>
+</html>
