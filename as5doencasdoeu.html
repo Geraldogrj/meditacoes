@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meditação Interativa - As Cinco Doenças do Eu</title>
+<style>
+  :root {
+    --verde: #3d5a4c;
+    --verde-claro: #5b7a68;
+    --verde-suave: #e8efe9;
+    --grafite: #2e3532;
+    --grafite-claro: #55605b;
+    --areia: #f4f1ea;
+    --areia-escura: #e6e0d4;
+    --terracota: #a2674c;
+    --terracota-suave: #f3e6df;
+    --fundo: #faf9f6;
+    --card: #ffffff;
+    --texto: #2e3532;
+    --borda: #d8d3c8;
+    --sombra: rgba(46, 53, 50, .08);
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+    font-size: 20px;
+    line-height: 1.7;
+    background: var(--fundo);
+    color: var(--texto);
+    margin: 0;
+    padding: 0 12px 100px;
+  }
+  header {
+    background: linear-gradient(135deg, #3d5a4c 0%, #2e3532 100%);
+    color: #f4f1ea;
+    padding: 30px 16px 26px;
+    text-align: center;
+    border-radius: 0 0 18px 18px;
+    margin: 0 -12px 24px;
+    box-shadow: 0 3px 14px rgba(46,53,50,.18);
+  }
+  header h1 { margin: 0 0 8px; font-size: 26px; letter-spacing: .4px; font-weight: 600; }
+  header p { margin: 4px 0; font-size: 18px; opacity: .9; font-weight: 300; }
+
+  .abas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    margin-bottom: 22px;
+    position: sticky;
+    top: 0;
+    background: var(--fundo);
+    padding: 10px 0;
+    z-index: 50;
+  }
+  .aba {
+    background: #fff;
+    border: 2px solid var(--borda);
+    color: var(--grafite);
+    padding: 11px 18px;
+    font-size: 16px;
+    font-weight: 600;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: .2s;
+  }
+  .aba:hover { background: var(--verde-suave); border-color: var(--verde-claro); }
+  .aba.ativa { background: var(--verde); color: #fff; border-color: var(--verde); }
+
+  .dia { display: none; animation: fade .3s; }
+  .dia.ativo { display: block; }
+  @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+
+  .card {
+    background: var(--card);
+    border-radius: 14px;
+    padding: 26px;
+    margin-bottom: 22px;
+    box-shadow: 0 1px 6px var(--sombra);
+    border: 1px solid var(--areia-escura);
+    border-top: 4px solid var(--verde);
+  }
+  .card.destaque { border-top-color: var(--verde); }
+  .card h2 {
+    font-size: 22px;
+    color: var(--verde);
+    margin: 0 0 16px;
+    border-bottom: 1px solid var(--areia-escura);
+    padding-bottom: 12px;
+    font-weight: 600;
+  }
+  .card h3 {
+    font-size: 20px;
+    color: var(--grafite);
+    margin-top: 28px;
+    margin-bottom: 10px;
+    font-weight: 600;
+    letter-spacing: .2px;
+  }
+
+  .versiculo-chave {
+    font-style: italic;
+    background: var(--verde-suave);
+    border-left: 4px solid var(--verde-claro);
+    padding: 16px 20px;
+    border-radius: 8px;
+    margin: 14px 0;
+    font-size: 18px;
+    color: var(--grafite);
+    line-height: 1.65;
+  }
+  .versiculo-chave .rotulo {
+    display: block;
+    font-style: normal;
+    font-weight: 700;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--verde-claro);
+    margin-bottom: 6px;
+  }
+
+  .contexto-box { background: var(--areia); border-left: 4px solid var(--terracota); padding: 16px 18px; border-radius: 8px; margin: 16px 0; font-size: 18px; }
+  .contexto-box strong { color: var(--terracota); }
+  .oracao-box { background: var(--verde-suave); border-left: 4px solid var(--verde-claro); padding: 18px 22px; border-radius: 10px; margin: 16px 0; font-size: 18px; color: var(--grafite); }
+  .oracao-box strong { color: var(--verde); display: block; margin-bottom: 8px; font-size: 14px; text-transform: uppercase; letter-spacing: 1px; }
+
+  textarea, input[type="text"] {
+    width: 100%;
+    font-family: inherit;
+    font-size: 18px;
+    padding: 12px;
+    border: 1.5px solid var(--borda);
+    border-radius: 8px;
+    background: #fff;
+    resize: vertical;
+    min-height: 60px;
+    margin-top: 6px;
+    transition: border-color .2s;
+  }
+  textarea:focus, input:focus {
+    outline: none;
+    border-color: var(--verde-claro);
+    box-shadow: 0 0 0 3px rgba(91,122,104,.15);
+  }
+  .salvo-aviso {
+    font-size: 14px;
+    color: var(--verde-claro);
+    margin-top: 4px;
+    height: 18px;
+    font-weight: 600;
+  }
+
+  .versiculo-btn {
+    display: block;
+    width: 100%;
+    background: #fff;
+    color: var(--grafite);
+    border: 1.5px solid var(--borda);
+    padding: 12px 18px;
+    margin: 8px 0;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 17px;
+    font-weight: 600;
+    transition: .2s;
+    text-align: left;
+  }
+  .versiculo-btn:hover { background: var(--verde-suave); border-color: var(--verde-claro); color: var(--verde); }
+
+  .btn {
+    background: var(--verde);
+    color: #fff;
+    border: none;
+    padding: 12px 24px;
+    font-size: 17px;
+    font-weight: 600;
+    border-radius: 10px;
+    cursor: pointer;
+    margin: 8px 8px 8px 0;
+    transition: .2s;
+  }
+  .btn:hover { background: var(--grafite); }
+  .btn-verde { background: var(--verde-claro); }
+  .btn-verde:hover { background: var(--verde); }
+  .btn-limpar { background: #9ca3a0; }
+  .btn-limpar:hover { background: #7a827e; }
+  .btn-ouro { background: var(--terracota); }
+  .btn-ouro:hover { background: #86533c; }
+
+  .feedback { font-size: 17px; font-weight: 600; margin-top: 10px; min-height: 30px; }
+  .feedback.ok { color: var(--verde); }
+  .feedback.erro { color: var(--terracota); }
+
+  .memoriza-area { background: var(--areia); border: 1.5px dashed var(--verde-claro); border-radius: 10px; padding: 20px; margin: 14px 0; }
+  .memoriza-frase { font-size: 19px; line-height: 2.6; margin-bottom: 14px; color: var(--grafite); }
+  .lacuna {
+    display: inline-block;
+    width: 90px;
+    border: none;
+    border-bottom: 2px solid var(--terracota);
+    background: #fff;
+    font-size: 18px;
+    padding: 4px 6px;
+    margin: 0 4px;
+    text-align: center;
+    font-weight: 700;
+    color: var(--verde);
+    border-radius: 4px 4px 0 0;
+  }
+  .lacuna.larga { width: 150px; }
+  .lacuna.curta { width: 55px; }
+  .lacuna:focus { outline: none; background: #fffef9; box-shadow: 0 2px 6px rgba(162,103,76,.2); }
+  .lacuna.correta { border-bottom-color: var(--verde); background: #e3efe6; color: var(--verde); }
+  .lacuna.errada { border-bottom-color: var(--terracota); background: #f7e7e0; color: var(--terracota); }
+  .placar {
+    background: var(--grafite);
+    color: var(--areia);
+    padding: 9px 20px;
+    border-radius: 8px;
+    font-size: 17px;
+    font-weight: 600;
+    display: inline-block;
+    margin: 10px 0;
+    letter-spacing: .3px;
+  }
+
+  .check-group { margin: 12px 0; display: flex; flex-direction: column; gap: 10px; }
+  .check-item { display: flex; align-items: flex-start; gap: 12px; background: #fff; padding: 13px 15px; border-radius: 8px; border: 1.5px solid var(--borda); cursor: pointer; transition: .2s; font-size: 18px; }
+  .check-item:hover { border-color: var(--verde-claro); background: var(--verde-suave); }
+  .check-item input[type="checkbox"] { width: 22px; height: 22px; margin-top: 4px; cursor: pointer; accent-color: var(--verde); flex-shrink: 0; }
+
+  .lista-decisoes { list-style: none; padding: 0; }
+  .lista-decisoes li { background: var(--areia); border-left: 4px solid var(--terracota); padding: 14px 18px; margin-bottom: 12px; border-radius: 8px; font-size: 17px; }
+
+  .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(46,53,50,.7); z-index: 999; justify-content: center; align-items: center; padding: 16px; }
+  .modal-overlay.aberto { display: flex; }
+  .modal { background: #fff; border-radius: 14px; max-width: 720px; width: 100%; max-height: 85vh; overflow-y: auto; padding: 30px; box-shadow: 0 12px 40px rgba(46,53,50,.3); }
+  .modal h3 { margin-top: 0; color: var(--verde); border-bottom: 2px solid var(--areia-escura); padding-bottom: 12px; font-size: 22px; }
+  .modal .texto-nvi { font-size: 20px; line-height: 1.8; color: var(--grafite); }
+  .modal .ref { font-weight: 600; color: var(--terracota); margin-bottom: 14px; font-size: 15px; text-transform: uppercase; letter-spacing: .5px; }
+  .modal .pergunta { background: var(--verde-suave); border-left: 4px solid var(--verde-claro); padding: 14px 18px; border-radius: 8px; margin: 18px 0; font-size: 18px; font-weight: 600; color: var(--verde); }
+  .modal .btn-fechar { background: var(--grafite); margin-top: 18px; }
+  .modal .btn-fechar:hover { background: #1d2320; }
+
+  footer { text-align: center; color: #8a938e; font-size: 14px; margin-top: 30px; padding: 20px; border-top: 1px solid var(--borda); }
+  footer p { margin: 4px 0; }
+
+  @media (max-width: 600px) {
+    body { font-size: 18px; }
+    .aba { font-size: 14px; padding: 10px 12px; }
+    .lacuna { width: 65px; }
+    .lacuna.larga { width: 110px; }
+    .lacuna.curta { width: 45px; }
+    .card h2 { font-size: 20px; }
+    .card { padding: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>💊 As Cinco Doenças do Eu</h1>
+  <p>Uma semana de meditação e cura interior</p>
+</header>
+
+<div class="abas">
+  <button class="aba ativa" onclick="mostrarDia(0, this)">Segunda</button>
+  <button class="aba" onclick="mostrarDia(1, this)">Terça</button>
+  <button class="aba" onclick="mostrarDia(2, this)">Quarta</button>
+  <button class="aba" onclick="mostrarDia(3, this)">Quinta</button>
+  <button class="aba" onclick="mostrarDia(4, this)">Sexta</button>
+  <button class="aba" onclick="mostrarDia(5, this)">📋 Decisões</button>
+</div>
+
+<!-- ============ SEGUNDA ============ -->
+<div class="dia ativo" id="dia-0">
+  <div class="card destaque">
+    <h2>Segunda-feira – Egoísmo</h2>
+
+    <div class="versiculo-chave">
+      <span class="rotulo">Para memorizar · João 3:30</span>
+      “É necessário que ele cresça e que eu diminua.”
+    </div>
+
+    <h3>Entendendo a Palavra</h3>
+    <p>O dicionário descreve o egoísmo como sendo o amor exclusivo a si próprio, ou seja, viver em função de suas opiniões, seus desejos, sua felicidade. Jesus, ao ser questionado sobre qual o mandamento mais importante, responde que é amar a Deus de todo o coração e de toda a alma, de todo o seu entendimento e de todas as suas forças, e o segundo é amar ao próximo como a si mesmo.</p>
+    <p>Portanto, o egoísmo vem de encontro com os dois principais mandamentos dados por Jesus. Não é errado procurar o próprio bem, o errado é colocar isso acima de Deus e do bem do próximo. Para esta primeira doença do EU, o egoísmo, o diagnóstico é falta de amor a Deus e ao próximo. Não se esqueça de que tudo o que fica no lugar de Deus em nossas vidas é idolatria, e Deus odeia a idolatria a ponto de não haver lugar para os idólatras no seu reino.</p>
+
+    <h3>Minhas observações sobre o texto</h3>
+    <p>Registre suas descobertas, dúvidas, palavras importantes e observações sobre o texto lido.</p>
+    <textarea id="seg-obs" placeholder="Suas observações..." oninput="salvarAuto('seg-obs')"></textarea>
+    <div class="salvo-aviso" id="aviso-seg-obs"></div>
+
+    <h3>Para aprender mais</h3>
+    <p>Leia as passagens e observe o que Jesus espera de você:</p>
+    <button class="versiculo-btn" onclick="abrirVersiculo('João 14.21', 'O que Jesus promete àquele que o ama e guarda os seus mandamentos?', 'seg-v1')">📖 João 14:21</button>
+    <button class="versiculo-btn" onclick="abrirVersiculo('1 Coríntios 10.33', 'O que Paulo procura agradar? Qual é o seu objetivo?', 'seg-v2')">📖 1 Coríntios 10:33</button>
+    <button class="versiculo-btn" onclick="abrirVersiculo('Efésios 5.2', 'Como devemos viver? Que exemplo Cristo nos deu?', 'seg-v3')">📖 Efésios 5:2</button>
+    <button class="versiculo-btn" onclick="abrirVersiculo('Filipenses 2.4', 'O que devemos cuidar além dos nossos próprios interesses?', 'seg-v4')">📖 Filipenses 2:4</button>
+    <button class="versiculo-btn" onclick="abrirVersiculo('Filipenses 2.5-8', 'Qual deve ser a atitude de Cristo em nós? O que Ele fez?', 'seg-v5')">📖 Filipenses 2:5-8</button>
+    <button class="versiculo-btn" onclick="abrirVersiculo('Lucas 6.27-38', 'Que atitudes Jesus espera de nós? Faça uma lista e dê uma nota de 0 a 10 para cada uma.', 'seg-v6')">📖 Lucas 6:27-38</button>
+
+    <h3>Reflita</h3>
+    <p>Se o egoísmo é o contrário do amor, responda: o amor é o cumprimento da lei, então o que é o egoísmo? O amor cobre uma multidão de pecados, e o egoísmo, o que faz? O amor manifesta Deus, e o egoísmo manifesta quem?</p>
+    <p>Observe alguns sintomas do egoísmo: inveja, ciúme, impaciência, vaidade, irritação, mágoa, orgulho, grosserias, irritações. Você sente algum desses sintomas na sua vida?</p>
+    <p><strong>Pensando nos outros:</strong> “Ninguém olhe cada um somente para o que é seu, mas cada qual também para o que é dos outros” (Filipenses 2:4).</p>
+    <p>Um jovem artista submeteu um de seus trabalhos a fim de que fosse colocado em uma Exposição de Arte de grande prestígio, porém, o comitê selecionador o rejeitou. Um dos membros do referido comitê, o renomado pintor Joseph Turner, insistiu que aceitassem a obra do jovem pintor, mas os demais continuaram negando com a desculpa de que não havia sala para colocá-lo. Turner não disse mais nada, mas sem nenhum alarde retirou um de seus quadros substituindo-o pelo do jovem artista iniciante.</p>
+    <p>O que mais temos visto entre nós é o egoísmo. Sempre queremos levar vantagem e nossas atitudes demonstram o quanto somos ambiciosos e o quanto batalhamos pela satisfação de nossos interesses sem levar em conta aqueles que estão ao nosso redor. Se temos tempo ou bens que nos sobram, então até pensamos nos demais, mas é muito difícil que renunciemos aos nossos próprios interesses em favor de outros. Quantos de nós seríamos capazes de agir como Abraão que, num momento em que era necessário separar-se de seu sobrinho Ló, deixou que este escolhesse a parte da terra que mais lhe agradasse, contentando-se em ficar com a parte restante? “Porventura não está toda a terra diante de ti? Rogo-te que te apartes de mim. Se tu escolheres a esquerda, irei para a direita; e se a direita escolheres, irei eu para a esquerda” (Gênesis 13:9).</p>
+    <p>Você se alegra quando seus amigos são abençoados?</p>
+
+    <h3>Olhando no espelho</h3>
+    <p>1. Quanto tempo você tem gasto consigo mesmo e quanto tempo tem dedicado a Deus e ao próximo?</p>
+    <textarea id="seg-e1" placeholder="Sua resposta..." oninput="salvarAuto('seg-e1')"></textarea>
+    <div class="salvo-aviso" id="aviso-seg-e1"></div>
+
+    <p>2. Você tem colocado corretamente as prioridades na sua vida? O que motiva você: o seu próprio prazer?</p>
+    <textarea id="seg-e2" placeholder="Sua resposta..." oninput="salvarAuto('seg-e2')"></textarea>
+    <div class="salvo-aviso" id="aviso-seg-e2"></div>
+
+    <p>3. Olhando a lista de Lucas 6:27-38, quanto você tem sido egoísta com as pessoas ao seu redor? Em que você precisa melhorar?</p>
+    <textarea id="seg-e3" placeholder="Sua resposta..." oninput="salvarAuto('seg-e3')"></textarea>
+    <div class="salvo-aviso" id="aviso-seg-e3"></div>
+
+    <p>4. E quanto ao evangelismo, como tem sido?</p>
+    <textarea id="seg-e4" placeholder="Sua resposta..." oninput="salvarAuto('seg-e4')"></textarea>
+    <div class="salvo-aviso" id="aviso-seg-e4"></div>
+
+    <h3>Decida</h3>
+    <div class="check-group">
+      <label class="check-item">
+        <input type="checkbox" id="seg-check-1" onchange="salvarCheck('seg-check-1')">
+        <span>Vou escolher a atitude em que tirei a menor nota e fazer uma decisão para esta semana.</span>
+      </label>
+      <label class="check-item">
+        <input type="checkbox" id="seg-check-2" onchange="salvarCheck('seg-check-2')">
+        <span>Vou orar pedindo oportunidades para não ser egoísta.</span>
+      </label>
+      <label class="check-item">
+        <input type="checkbox" id="seg-check-3" onchange="salvarCheck('seg-check-3')">
+        <span>Vou decorar João 3:30.</span>
+      </label>
+      <label class="check-item">
+        <input type="checkbox" id="seg-check-4" onchange="salvarCheck('seg-check-4')">
+        <span>Vou alegrar-me quando meus amigos forem abençoados.</span>
+      </label>
+    </div>
+
+    <p>Minha decisão pessoal:</p>
+    <textarea id="seg-dec" placeholder="Escreva sua decisão..." oninput="salvarAuto('seg-dec')"></textarea>
+    <div class="salvo-aviso" id="aviso-seg-dec"></div>
+
+    <h3>Ore</h3>
+    <div class="oracao-box">
+      <strong>Oração</strong>
+      Senhor, pede que trabalhes dentro de mim para que cada vez mais eu diminua e Jesus cresça, a tal ponto de não saber mais quem é quem. Que o Senhor me ajude a não ser egoísta e a colocar as prioridades corretamente. Amém.
+    </div>
+  </div>
+</div>
+
+<!-- ============ TERÇA ============ -->
+<div class="dia" id="dia-1">
+  <div class="card destaque">
+    <h2>Terça-feira – Orgulho</h2>
+
+    <div class="versiculo-chave">
+      <span class="rotulo">Para memorizar · 1 Coríntios 4:7</span>
+      “Quem é que fez você superior aos outros? Por acaso não foi Deus quem lhe deu tudo o que você tem? Então por que é que você fica todo orgulhoso como se o que você tem não fosse dado por Deus?”
+    </div>
+
+    <h3>Entendendo a Palavra</h3>
+    <p>Da mesma maneira que o egoísmo, o orgulho ocupa o lugar de Deus em nossas vidas, pois faz com que tomemos para nós mesmos o mérito pelo que somos e pelo que temos, quando na realidade o mérito é todo de Deus, que foi quem nos deu nossos talentos e qualidades e é quem nos sustenta a cada momento.</p>
+    <p>O orgulhoso não gosta de receber conselhos, não ora antes de tomar decisões (Pv 3:5), se elogia (Pv 27:2), não agradece a Deus o bem que recebe, fica enumerando seus bens (2 Sm 24:2), toma para si o mérito que é de Deus (At 12:23), se acha muito sábio (Pv 3:7), gosta de mandar nos outros, é egoísta (Fp 2:21), gosta de aparecer (Mt 23:5/Pv 18:13), gosta de bajulação (Mt 23:6), gosta de ocupar posição de destaque (Mt 23:7), fica se comparando com os outros (Gl 6:4). Quem tem uma ou mais destas características pode se considerar um orgulhoso. O diagnóstico do orgulhoso é a inflamação do ego, é o EU melhor do que deveria. E o remédio é para o assédio.</p>
+
+    <h3>Minhas observações sobre o texto</h3>
+    <p>Registre suas descobertas, dúvidas, palavras importantes e observações sobre o texto lido.</p>
+    <textarea id="ter-obs" placeholder="Suas observações..." oninput="salvarAuto('ter-obs')"></textarea>
+    <div class="salvo-aviso" id="aviso-ter-obs"></div>
+
+    <h3>Para aprender mais</h3>
+    <p>Relacione os versículos às atitudes humildes que combatem o orgulho:</p>
+    <button class="versiculo-btn" onclick="abrirVersiculo('Marcos 10.43', 'O que Jesus ensina sobre quem quer ser importante?', 'ter-v1')">📖 Marcos 10:43</button>
+    <button class="versiculo-btn" onclick="abrirVersiculo('Provérbios 13.10', 'O que o orgulho gera? Com quem está a sabedoria?', 'ter-v2')">📖 Provérbios 13:10</button>
+    <button class="versiculo-btn" onclick="abrirVersiculo('Provérbios 3.5', 'O que devemos fazer em vez de confiar em nosso próprio entendimento?', 'ter-v3')">📖 Provérbios 3:5</button>
+    <button class="versiculo-btn" onclick="abrirVersiculo('Provérbios 3.6', 'O que acontece quando reconhecemos o Senhor em todos os nossos caminhos?', 'ter-v4')">📖 Provérbios 3:6</button>
+    <button class="versiculo-btn" onclick="abrirVersiculo('Provérbios 3.7', 'O que significa não ser sábio aos próprios olhos?', 'ter-v5')">📖 Provérbios 3:7</button>
+    <button class="versiculo-btn" onclick="abrirVersiculo('Provérbios 30.32', 'O que devemos fazer se agimos como tolos e nos exaltamos?', 'ter-v6')">📖 Provérbios 30:32</button>
+    <button class="versiculo-btn" onclick="abrirVersiculo('1 Pedro 4.10', 'Como devemos exercer os dons que recebemos?', 'ter-v7')">📖 1 Pedro 4:10</button>
+    <button class="versiculo-btn" onclick="abrirVersiculo('Mateus 5.3-11', 'Quais são as bem-aventuranças? Compare com as qualidades de Cristo.', 'ter-v8')">📖 Mateus 5:3-11</button>
+
+    <h3>Reflita</h3>
+    <p>O grande problema do orgulhoso é o foco errado. A pessoa orgulhosa se compara com as pessoas ao redor, quando na verdade o certo é estarmos nos comparando com Jesus e tentando nos conformar à imagem dEle. Se o orgulho é um problema para você, pense naquilo de que você se orgulha e compare com as qualidades de Cristo (Mt 5:3-11) e com tudo o que Ele falou e pregou e perceba que na realidade não há muito do que você se orgulhar.</p>
+    <p><strong>Reflita:</strong> Certa vez um lobo muito grande e forte nasceu entre os de sua raça, se destacando entre seus companheiros em força, tamanho e velocidade. Logo ele foi chamado unanimemente por todos de “leão”. O lobo, achando que seus companheiros falavam sério quando o chamavam de leão, deixou seu grupo e foi andar com os leões. Uma velha e astuta raposa, vendo o modo como agia, disse-lhe: “Que eu jamais me torne ridícula como você em seu orgulho e vaidade; apesar de ter o tamanho de um leão entre os lobos, no meio dos leões você é definitivamente um lobo.”</p>
+    <p>Os cristãos precisam compreender que todos os seus dons e talentos vêm de seu Salvador, e que, sem Ele, são insignificantes e nada podem fazer. Quanto mal tem feito a nós a presunção de que somos melhores e mais importantes do que aqueles que nos cercam. Perdemos amigos, vemo-nos cada vez mais isolados e tristes, e, o que é pior, nada construímos de positivo para nosso crescimento pessoal ou do grupo ao qual estamos filiados. Na obra de Deus o orgulho e a vaidade ainda são mais destruidores. Perdemos a unção e a graça do Senhor, deixamos de manter comunhão com os irmãos e ainda atrapalhamos o crescimento espiritual da igreja.</p>
+    <p>O nosso valor diante de Deus não é medido pela maior capacidade intelectual que possuímos ou pela facilidade que temos de cantar, tocar um instrumento ou falar da Palavra de Deus. Ele se encontra na disposição de nos colocarmos diante do altar do Senhor para que Ele nos use, quando e da maneira que achar mais adequada. Nada somos sem o Senhor, pois é Ele quem opera tanto em nós como através de nós. Não se deixe dominar pelo orgulho, humilhe-se diante de Deus e você terá muito mais valor!</p>
+
+    <h3>Olhando no espelho</h3>
+    <p>1. Em algum momento desta meditação o Espírito Santo tocou você? Existe algo que você faz que o torna uma pessoa orgulhosa?</p>
+    <textarea id="ter-e1" placeholder="Sua resposta..." oninput="salvarAuto('ter-e1')"></textarea>
+    <div class="salvo-aviso" id="aviso-ter-e1"></div>
+
+    <p>2. Escolha uma das atitudes citadas em Mateus 5 para você se aprimorar e trabalhar durante esta semana.</p>
+    <textarea id="ter-e2" placeholder="Sua resposta..." oninput="salvarAuto('ter-e2')"></textarea>
+    <div class="salvo-aviso" id="aviso-ter-e2"></div>
+
+    <p>3. Você tem buscado o reconhecimento dos homens ou a aprovação de Deus?</p>
+    <textarea id="ter-e3" placeholder="Sua resposta..." oninput="salvarAuto('ter-e3')"></textarea>
+    <div class="salvo-aviso" id="aviso-ter-e3"></div>
+
+    <p>4. Você reconhece que tudo o que tem vem de Deus?</p>
+    <textarea id="ter-e4" placeholder="Sua resposta..." oninput="salvarAuto('ter-e4')"></textarea>
+    <div class="salvo-aviso" id="aviso-ter-e4"></div>
+
+    <h3>Decida</h3>
+    <div class="check-group">
+      <label class="check-item">
+        <input type="checkbox" id="ter-check-1" onchange="salvarCheck('ter-check-1')">
+        <span>Vou orar pedindo um espírito humilde.</span>
+      </label>
+      <label class="check-item">
+        <input type="checkbox" id="ter-check-2" onchange="salvarCheck('ter-check-2')">
+        <span>Vou decorar 1 Coríntios 4:7.</span>
+      </label>
+      <label class="check-item">
+        <input type="checkbox" id="ter-check-3" onchange="salvarCheck('ter-check-3')">
+        <span>Vou trabalhar uma atitude de humildade durante esta semana.</span>
+      </label>
+      <label class="check-item">
+        <input type="checkbox" id="ter-check-4" onchange="salvarCheck('ter-check-4')">
+        <span>Vou reconhecer diante de Deus que tudo o que tenho vem dEle.</span>
+      </label>
+    </div>
+
+    <p>Minha decisão pessoal:</p>
+    <textarea id="ter-dec" placeholder="Escreva sua decisão..." oninput="salvarAuto('ter-dec')"></textarea>
+    <div class="salvo-aviso" id="aviso-ter-dec"></div>
+
+    <h3>Ore</h3>
+    <div class="oracao-box">
+      <strong>Oração</strong>
+      Senhor, pede um espírito humilde. Ajuda-me a reconhecer que tudo o que sou e tenho vem de ti. Livra-me do orgulho e da vaidade, para que eu possa ser usado por ti. Amém.
+    </div>
+  </div>
+</div>
+
+<!-- ============ QUARTA ============ -->
+<div class="dia" id="dia-2">
+  <div class="card destaque">
+    <h2>Quarta-feira – Rebeldia</h2>
+
+    <div class="versiculo-chave">
+      <span class="rotulo">Para memorizar · Romanos 13:1</span>
+      “Todo homem esteja sujeito às autoridades superiores; porque não há autoridade que não proceda de Deus; e as autoridades que existem foram por ele instituídas.”
+    </div>
+
+    <h3>Entendendo a Palavra</h3>
+    <p>A rebeldia nasce de um coração que não confia em Deus (Sl 78:8) e que ainda não entregou sua vontade ao Senhor (Mt 26:39), e ela se manifesta contra a vontade de Deus e contra as autoridades por Ele colocadas. Quando tomamos uma decisão por Cristo, Ele não se torna somente nosso Salvador, mas nosso Senhor, e a partir desse momento quem manda em nossa vida é Ele.</p>
+    <p>Portanto, se algo acontece em nossa vida que não nos agrada e ficamos reclamando, constantemente descontentes, aproveitando cada oportunidade que temos para expressar nosso desgosto, estamos sendo rebeldes. Deus usa as pessoas e as situações ao nosso redor para trabalhar em nossas vidas, e se não confiamos nisso corremos o risco de sermos rebeldes. As autoridades sobre nós são colocadas por Deus, e o crente que não dá a devida honra a elas está pecando diretamente contra Deus (leia Rm 13:2).</p>
+
+    <h3>Minhas observações sobre o texto</h3>
+    <p>Registre suas descobertas, dúvidas, palavras importantes e observações sobre o texto lido.</p>
+    <textarea id="qua-obs" placeholder="Suas observações..." oninput="salvarAuto('qua-obs')"></textarea>
+    <div class="salvo-aviso" id="aviso-qua-obs"></div>
+
+    <h3>Para aprender mais</h3>
+    <p>Faça uma lista com todas as autoridades a quem você é sujeito e leia o que a Bíblia diz sobre elas:</p>
+    <button class="versiculo-btn" onclick="abrirVersiculo('Colossenses 3.20', 'O que a Bíblia diz sobre a obediência dos filhos aos pais?', 'qua-v1')">📖 Colossenses 3:20</button>
+    <button class="versiculo-btn" onclick="abrirVersiculo('Efésios 5.24', 'O que a Bíblia diz sobre a sujeição da igreja a Cristo e das mulheres aos maridos?', 'qua-v2')">📖 Efésios 5:24</button>
+    <button class="versiculo-btn" onclick="abrirVersiculo('Levítico 19.32', 'O que a Bíblia diz sobre honrar os idosos?', 'qua-v3')">📖 Levítico 19:32</button>
+    <button class="versiculo-btn" onclick="abrirVersiculo('1 Tessalonicenses 5.12-13', 'O que a Bíblia diz sobre os líderes da igreja?', 'qua-v4')">📖 1 Tessalonicenses 5:12-13</button>
+    <button class="versiculo-btn" onclick="abrirVersiculo('Colossenses 3.22-24', 'O que a Bíblia diz sobre a obediência aos senhores terrenos?', 'qua-v5')">📖 Colossenses 3:22-24</button>
+    <button class="versiculo-btn" onclick="abrirVersiculo('1 Pedro 2.13-14', 'O que a Bíblia diz sobre a sujeição às autoridades governamentais?', 'qua-v6')">📖 1 Pedro 2:13-14</button>
+    <button class="versiculo-btn" onclick="abrirVersiculo('Romanos 13.6-7', 'O que a Bíblia diz sobre pagar impostos e honrar as autoridades?', 'qua-v7')">📖 Romanos 13:6-7</button>
+
+    <h3>Reflita</h3>
+    <p>O que fazer se uma autoridade me manda fazer algo errado? Atos 5:29 nos dá a direção de que a obediência a Deus é um princípio maior do que a da obediência às autoridades, então se tiver que escolher, escolha obedecer a Deus, e ore muito pela sua autoridade, pois Provérbios 21:1 mostra que o coração da sua autoridade está nas mãos de Deus.</p>
+    <p><strong>Reflita:</strong> Era uma vez um reino muito lindo, onde uma bela rainha viúva reinava. Sozinha, tinha um grande fardo para carregar e logo pensou em casar-se com um bom homem no reino para que lhe fosse marido e um bom rei para seus súditos. Mas para que se fizesse um bom teste, mandou chamar um de seus primos de um reino distante e anunciou que em ele ia se casar, para tentar verificar a reação de seu povo. Quase todos os homens da cidade protestaram, pois se a rainha ia se casar deveria ser com algum deles. Apenas um disse em assembleia: “Homens deste reino, a rainha é nossa soberana, ela tem o direito de se casar com quem quiser, até mesmo eu desejaria ter esta honra, mas já que não fui considerado digno, apenas me alegro, na certeza de estar obedecendo a uma ordem real.” Antes de alguns homens bárbaros levantarem qualquer discussão, a rainha surgiu e convidou o homem que lhe defendeu para adentrar ao castelo e um ano depois houve um grande casamento. A rainha tinha intentado casar-se com o homem mais humilde do reino e alegrou-se por encontrar um que lhe defendeu e demonstrou verdadeira humildade.</p>
+
+    <h3>Olhando no espelho</h3>
+    <p>1. Você anda reclamando muito de algo? Anda amargurado com Deus? Depois desta meditação, você crê que isso é rebeldia à vontade de Deus na sua vida?</p>
+    <textarea id="qua-e1" placeholder="Sua resposta..." oninput="salvarAuto('qua-e1')"></textarea>
+    <div class="salvo-aviso" id="aviso-qua-e1"></div>
+
+    <p>2. E quanto às autoridades, você as tem obedecido e respeitado?</p>
+    <textarea id="qua-e2" placeholder="Sua resposta..." oninput="salvarAuto('qua-e2')"></textarea>
+    <div class="salvo-aviso" id="aviso-qua-e2"></div>
+
+    <p>3. Você tem orado por elas, como manda em 1 Timóteo 2:2?</p>
+    <textarea id="qua-e3" placeholder="Sua resposta..." oninput="salvarAuto('qua-e3')"></textarea>
+    <div class="salvo-aviso" id="aviso-qua-e3"></div>
+
+    <p>4. Faça uma lista das autoridades a quem você é sujeito e reflita sobre sua atitude em relação a cada uma.</p>
+    <textarea id="qua-e4" placeholder="Sua resposta..." oninput="salvarAuto('qua-e4')"></textarea>
+    <div class="salvo-aviso" id="aviso-qua-e4"></div>
+
+    <h3>Decida</h3>
+    <div class="check-group">
+      <label class="check-item">
+        <input type="checkbox" id="qua-check-1" onchange="salvarCheck('qua-check-1')">
+        <span>Eu decido parar de reclamar e confiar na vontade de Deus.</span>
+      </label>
+      <label class="check-item">
+        <input type="checkbox" id="qua-check-2" onchange="salvarCheck('qua-check-2')">
+        <span>Vou obedecer e respeitar as autoridades colocadas por Deus.</span>
+      </label>
+      <label class="check-item">
+        <input type="checkbox" id="qua-check-3" onchange="salvarCheck('qua-check-3')">
+        <span>Vou orar pelas autoridades.</span>
+      </label>
+      <label class="check-item">
+        <input type="checkbox" id="qua-check-4" onchange="salvarCheck('qua-check-4')">
+        <span>Vou decorar Romanos 13:1.</span>
+      </label>
+    </div>
+
+    <p>Minha decisão pessoal:</p>
+    <textarea id="qua-dec" placeholder="Escreva sua decisão..." oninput="salvarAuto('qua-dec')"></textarea>
+    <div class="salvo-aviso" id="aviso-qua-dec"></div>
+
+    <h3>Ore</h3>
+    <div class="oracao-box">
+      <strong>Oração</strong>
+      Senhor, perdoa-me se tenho sido rebelde à tua vontade. Ajuda-me a confiar em ti e a obedecer às autoridades que tu colocaste sobre mim. Ensina-me a orar por elas e a respeitá-las. Amém.
+    </div>
+  </div>
+</div>
+
+<!-- ============ QUINTA ============ -->
+<div class="dia" id="dia-3">
+  <div class="card destaque">
+    <h2>Quinta-feira – Mágoa</h2>
+
+    <div class="versiculo-chave">
+      <span class="rotulo">Para memorizar · 1 Coríntios 6:7</span>
+      “Só o fato de existirem questões entre vocês já mostra que vocês estão falhando completamente. Não seria melhor agüentar a injustiça? Não seria melhor ficar com o prejuízo?”
+    </div>
+
+    <h3>Entendendo a Palavra</h3>
+    <p>O maior problema da mágoa é que ela tira o foco correto das nossas vidas. Quando estamos magoados passamos muito tempo pensando nisso, sofrendo, planejando meios de ferirmos a pessoa que nos magoou, e isso tira completamente Cristo da nossa mente. E é exatamente por isso que o Diabo gosta de alimentar nossa mágoa, pois quanto mais magoados estamos, tanto mais estaremos longe de Deus.</p>
+    <p>A mágoa imediatamente ataca duas bases importantes da nossa vida espiritual, que é a consciência, pois quando não perdoamos não somos perdoados (Mt 6:15) e nosso relacionamento de amor com Deus, pois quando não estamos amando o próximo não temos capacidade de amá-lo corretamente (1 Jo 4:20-21). A mágoa também faz mal aos nossos corpos (Pv 17:22) e contamina as pessoas ao nosso redor (Hb 12:15). Por causa da mágoa ficamos mais suscetíveis ao pecado, pois temos o mal constantemente na cabeça (Lc 6:45). O que não nos lembramos é que devemos perdoar não por causa da pessoa, mas por causa de Cristo (Cl 3:13), por Ele ter perdoado TODAS as nossas ofensas e ainda assim ter aceitado o sofrimento injusto a que foi exposto.</p>
+
+    <h3>Minhas observações sobre o texto</h3>
+    <p>Registre suas descobertas, dúvidas, palavras importantes e observações sobre o texto lido.</p>
+    <textarea id="qui-obs" placeholder="Suas observações..." oninput="salvarAuto('qui-obs')"></textarea>
+    <div class="salvo-aviso" id="aviso-qui-obs"></div>
+
+    <h3>Para aprender mais</h3>
+    <p>Leia as passagens e observe o que a Bíblia ensina sobre o perdão e a mágoa:</p>
+    <button class="versiculo-btn" onclick="abrirVersiculo('1 Pedro 3.9', 'Como devemos reagir ao mal e aos insultos?', 'qui-v1')">📖 1 Pedro 3:9</button>
+    <button class="versiculo-btn" onclick="abrirVersiculo('Romanos 12.19-21', 'O que devemos fazer em vez de nos vingar?', 'qui-v2')">📖 Romanos 12:19-21</button>
+    <button class="versiculo-btn" onclick="abrirVersiculo('Lucas 6.35', 'O que Jesus ensina sobre amar os inimigos e fazer o bem?', 'qui-v3')">📖 Lucas 6:35</button>
+    <button class="versiculo-btn" onclick="abrirVersiculo('Tiago 4.1', 'De onde vêm as guerras e contendas?', 'qui-v4')">📖 Tiago 4:1</button>
+    <button class="versiculo-btn" onclick="abrirVersiculo('Filipenses 4.8', 'O que devemos pensar?', 'qui-v5')">📖 Filipenses 4:8</button>
+    <button class="versiculo-btn" onclick="abrirVersiculo('Provérbios 24.17-18', 'O que não devemos fazer quando o inimigo cai?', 'qui-v6')">📖 Provérbios 24:17-18</button>
+    <button class="versiculo-btn" onclick="abrirVersiculo('Mateus 5.44', 'O que Jesus ensina sobre orar pelos que nos perseguem?', 'qui-v7')">📖 Mateus 5:44</button>
+    <button class="versiculo-btn" onclick="abrirVersiculo('2 Samuel 16.11-12', 'Como Davi reagiu à maldição de Simei?', 'qui-v8')">📖 2 Samuel 16:11-12</button>
+    <button class="versiculo-btn" onclick="abrirVersiculo('1 Pedro 2.19-21', 'O que é louvável diante de Deus?', 'qui-v9')">📖 1 Pedro 2:19-21</button>
+
+    <h3>Reflita</h3>
+    <p>Não se engane: a mágoa não é um sentimento de justiça, a Bíblia diz que a mágoa vem dos maus desejos que ainda moram no nosso coração (Tg 4:1), e como tal deve ser eliminada. Como primeiramente não pensando mais na ofensa. Se você for verificar, os pensamentos relacionados à mágoa não passam pelas peneiras de Fp 4:8. Segundo, como vimos acima, fazendo o bem à pessoa que nos fez o mal. Terceiro, não desejando a ela o mal (Pv 24:17-18) e quarto, orando por ela (Mt 5:44).</p>
+    <p>Em último lugar, em 2 Sm 16:11-12 e 1 Pe 2:19-21 vemos que se sofremos por algo que merecemos, nem podemos questionar, o sofrimento vem para que aprendamos uma lição, mas se o sofrimento vem injustamente, nossa confiança deve estar em Deus que tudo vê e que nos compensará por termos sofrido mas mantido nossa retidão.</p>
+    <p><strong>Testemunho:</strong> Há alguns anos atrás tínhamos uma empresa própria, com um sócio cristão, mas de outra igreja. Num dado momento surgiu uma oportunidade de negócio para a empresa, aparentemente ótima, mas que confrontava com um princípio bíblico. Nós tomamos uma posição diferente da do nosso sócio que não aceitou nossos argumentos e colocou o dinheiro acima da amizade e até de sua própria cristandade. Sofremos muito, desfizemos a sociedade e uma grande amizade se rompeu, tivemos enormes prejuízos a tal ponto da empresa não agüentar e falir. Nosso sócio montou uma empresa concorrente e aparentemente se deu bem. Durante um bom tempo eu queria saber notícias dele para ver como Deus o castigaria, e até mesmo desejaria isso. Percebendo através do Espírito que isso não estava certo comecei a orar por ele e pouco a pouco Deus foi transformando meu sentimento que foi mudando de mágoa para amor. Hoje meu desejo não é mais de vingança, mas de que Deus o abençoe e tenha misericórdia dele e de nós.</p>
+
+    <h3>Olhando no espelho</h3>
+    <p>1. Existe alguém de quem você guarda mágoa? O que você precisa fazer para perdoar?</p>
+    <textarea id="qui-e1" placeholder="Sua resposta..." oninput="salvarAuto('qui-e1')"></textarea>
+    <div class="salvo-aviso" id="aviso-qui-e1"></div>
+
+    <p>2. Você tem desejado o mal a alguém que lhe fez mal?</p>
+    <textarea id="qui-e2" placeholder="Sua resposta..." oninput="salvarAuto('qui-e2')"></textarea>
+    <div class="salvo-aviso" id="aviso-qui-e2"></div>
+
+    <p>3. Você tem orado por aqueles que o magoaram?</p>
+    <textarea id="qui-e3" placeholder="Sua resposta..." oninput="salvarAuto('qui-e3')"></textarea>
+    <div class="salvo-aviso" id="aviso-qui-e3"></div>
+
+    <p>4. Se hoje o Espírito Santo te tocou, não resista, largue hoje mesmo a mágoa que te acompanha e tome as decisões que te livrarão deste fardo que não foi feito para você carregar.</p>
+    <textarea id="qui-e4" placeholder="Sua resposta..." oninput="salvarAuto('qui-e4')"></textarea>
+    <div class="salvo-aviso" id="aviso-qui-e4"></div>
+
+    <h3>Decida</h3>
+    <div class="check-group">
+      <label class="check-item">
+        <input type="checkbox" id="qui-check-1" onchange="salvarCheck('qui-check-1')">
+        <span>Vou perdoar aqueles que me magoaram.</span>
+      </label>
+      <label class="check-item">
+        <input type="checkbox" id="qui-check-2" onchange="salvarCheck('qui-check-2')">
+        <span>Vou parar de pensar nas ofensas e pensar no que é verdadeiro, nobre e puro (Fp 4:8).</span>
+      </label>
+      <label class="check-item">
+        <input type="checkbox" id="qui-check-3" onchange="salvarCheck('qui-check-3')">
+        <span>Vou fazer o bem a quem me fez o mal.</span>
+      </label>
+      <label class="check-item">
+        <input type="checkbox" id="qui-check-4" onchange="salvarCheck('qui-check-4')">
+        <span>Vou orar por aqueles que me perseguem.</span>
+      </label>
+    </div>
+
+    <p>Minha decisão pessoal:</p>
+    <textarea id="qui-dec" placeholder="Escreva sua decisão..." oninput="salvarAuto('qui-dec')"></textarea>
+    <div class="salvo-aviso" id="aviso-qui-dec"></div>
+
+    <h3>Ore</h3>
+    <div class="oracao-box">
+      <strong>Oração</strong>
+      Senhor, entrego-te toda mágoa e todo ressentimento que tenho guardado. Ajuda-me a perdoar como tu me perdoaste. Transforma meu coração de mágoa para amor. Amém.
+    </div>
+  </div>
+</div>
+
+<!-- ============ SEXTA ============ -->
+<div class="dia" id="dia-4">
+  <div class="card destaque">
+    <h2>Sexta-feira – Ansiedade</h2>
+
+    <div class="versiculo-chave">
+      <span class="rotulo">Para memorizar · Filipenses 4:6</span>
+      “Não andem ansiosos por coisa alguma, mas em tudo, pela oração e súplicas, e com ações de graças, apresentem seus pedidos a Deus.”
+    </div>
+
+    <h3>Entendendo a Palavra</h3>
+    <p>A ansiedade apesar de ser uma reação natural do nosso corpo diante de uma situação difícil, não nos traz benefício nenhum, só atrapalha. Ela pode ocasionar tensão muscular, aumento da pressão sanguínea, dificuldade de concentração, insônia, cansaço, aumento de apetite (e peso) entre outras coisas.</p>
+    <p>Lucas 12:25 diz: “Qual de vocês pode acrescentar uma hora que seja à sua vida, por mais que se preocupe com isso?” Em Mateus 14:31, quando Pedro está indo ao encontro de Jesus caminhando sobre as águas, no momento em que ele começa a ficar ansioso e duvidar, ele começa a afundar. E é assim que acontece conosco, quando ficamos ansiosos afundamos mais ainda nos nossos problemas. O ansioso não acredita na própria capacidade, se preocupa com coisas que muitas vezes nem estão ao seu alcance, mas o grande pecado do ansioso é não confiar em Deus (Hb 11:6), é tomar para si toda a responsabilidade dos resultados e conseqüências tirando Deus da jogada, ignorando que Ele sempre está no controle da situação, que Ele é o Senhor do presente, do passado e do futuro.</p>
+    <p><strong>Existem 3 origens para a ansiedade:</strong></p>
+    <p>1) Falta de confiança em Deus: 1 Pe 5:7 => antídoto: Mc 12:24;</p>
+    <p>2) Armadilha do Diabo para tirá-lo do foco: 1 Pe 5:8-9 => antídoto: Hb 12:1-2;</p>
+    <p>3) Não ter Cristo como o Senhor da sua vida: Is 48:22 => antídoto: Mt 11:28.</p>
+    <p><strong>Os 3 passos para controlar a ansiedade:</strong></p>
+    <p>1) Oração (conversar com Deus): 1 Ts 5:17; 1 Tm 2:8;</p>
+    <p>2) Súplica (pedir ajuda a Deus): Sl 121:1-2;</p>
+    <p>3) Louvor (reconhecer Deus em tudo): 1 Ts 5:18; Rm 1:21.</p>
+
+    <h3>Minhas observações sobre o texto</h3>
+    <p>Registre suas descobertas, dúvidas, palavras importantes e observações sobre o texto lido.</p>
+    <textarea id="sex-obs" placeholder="Suas observações..." oninput="salvarAuto('sex-obs')"></textarea>
+    <div class="salvo-aviso" id="aviso-sex-obs"></div>
+
+    <h3>Para aprender mais</h3>
+    <p>Leia as passagens e observe o que a Bíblia ensina sobre a ansiedade:</p>
+    <button class="versiculo-btn" onclick="abrirVersiculo('Filipenses 4.6', 'O que devemos fazer em vez de ficar ansiosos?', 'sex-v1')">📖 Filipenses 4:6</button>
+    <button class="versiculo-btn" onclick="abrirVersiculo('Lucas 12.25', 'O que a preocupação pode acrescentar à nossa vida?', 'sex-v2')">📖 Lucas 12:25</button>
+    <button class="versiculo-btn" onclick="abrirVersiculo('Mateus 14.31', 'O que aconteceu com Pedro quando duvidou?', 'sex-v3')">📖 Mateus 14:31</button>
+    <button class="versiculo-btn" onclick="abrirVersiculo('Hebreus 11.6', 'O que é impossível sem fé?', 'sex-v4')">📖 Hebreus 11:6</button>
+    <button class="versiculo-btn" onclick="abrirVersiculo('1 Pedro 5.7', 'O que devemos fazer com a nossa ansiedade?', 'sex-v5')">📖 1 Pedro 5:7</button>
+    <button class="versiculo-btn" onclick="abrirVersiculo('1 Pedro 5.8-9', 'O que o diabo procura? Como devemos resistir?', 'sex-v6')">📖 1 Pedro 5:8-9</button>
+    <button class="versiculo-btn" onclick="abrirVersiculo('Isaías 48.22', 'O que o Senhor diz sobre a paz dos ímpios?', 'sex-v7')">📖 Isaías 48:22</button>
+    <button class="versiculo-btn" onclick="abrirVersiculo('Mateus 11.28', 'O que Jesus promete aos cansados e sobrecarregados?', 'sex-v8')">📖 Mateus 11:28</button>
+    <button class="versiculo-btn" onclick="abrirVersiculo('1 Tessalonicenses 5.17', 'O que devemos fazer continuamente?', 'sex-v9')">📖 1 Tessalonicenses 5:17</button>
+    <button class="versiculo-btn" onclick="abrirVersiculo('Salmos 121.1-2', 'De onde vem o nosso socorro?', 'sex-v10')">📖 Salmos 121:1-2</button>
+    <button class="versiculo-btn" onclick="abrirVersiculo('1 Tessalonicenses 5.18', 'O que devemos fazer em todas as circunstâncias?', 'sex-v11')">📖 1 Tessalonicenses 5:18</button>
+    <button class="versiculo-btn" onclick="abrirVersiculo('Romanos 1.21', 'O que acontece quando não glorificamos a Deus?', 'sex-v12')">📖 Romanos 1:21</button>
+
+    <h3>Reflita</h3>
+    <p><strong>Lançando sobre Ele toda a vossa ansiedade, porque Ele tem cuidado de vós</strong> (1 Pe 5:7). A seguinte anedota pode ser fictícia, mas ilustra um fato. De acordo com a história, quando um montanhês completou seu septuagésimo quinto aniversário, um piloto de avião ofereceu-se para levá-lo a um passeio aéreo e sobrevoar as terras onde ele havia vivido. Apreensivo a princípio, o idoso senhor finalmente aceitou o convite. Depois que ele retornou à terra firme, um de seus amigos perguntou:</p>
+    <p>– E aí, o senhor não ficou com medo, Tio Dudley?</p>
+    <p>– Não, não cheguei a ter medo. Sabe, eu não larguei todo o meu peso no banco do avião!</p>
+    <p>Nós sorrimos, mas não é assim que acontece com a gente muitas vezes? Não confiamos completamente em Deus e podemos ser comparados ao homem que se arrastava ao longo de uma estradinha carregando um pesado fardo às costas. Um fazendeiro passou por ele de carroça e ofereceu-lhe carona. O andarilho aceitou. Depois de algum tempo, o fazendeiro observou que o homem havia erguido o seu fardo. Quando o fazendeiro insistiu para que ele o colocasse no chão da carroça, o homem teria respondido: “Não creio que o pobre cavalo agüente sozinho.”</p>
+    <p>Se você tem estado ansioso, observe as 3 origens da ansiedade e veja onde você se enquadra. O que é necessário para resolver esse problema? Quando está ansioso você conversa com Deus sobre o problema como com um amigo? Ou só faz pedir, pedir, pedir? Você consegue louvar a Deus de coração por tudo o que tem passado? Pelo menos tenta? Veja o que é preciso você fazer para entregar ao Senhor suas preocupações e faça!</p>
+    <p><strong>Algumas dicas práticas para evitar a ansiedade:</strong> Vá para a cama na mesma hora todos os dias; Antes de ir para a cama procure relaxar; Se necessário, tome um banho quente; Ore pelas bênçãos de Deus durante o sono; Confesse seus pecados e entregue seus problemas nas mãos de Deus; exercite-se a ponto de transpirar (exercitar-se e preocupar-se geralmente são contrários um ao outro); Use anotações noturnas se necessário (deixe papel e lápis ao seu alcance e escreva pensamentos vitais de modo que você se sinta mais aliviado e livre ao ir dormir); Não estimule sua mente imediatamente antes de ir dormir; Pense a respeito da bondade de Deus, suas promessas, etc; Pense no que é relaxante; Assegure-se que você tenha um colchão confortável, evite estimulantes de qualquer tipo; Não coma antes de ir para a cama; Procure dormir de sete a oito horas de sono toda noite; Anote quantas horas você dorme toda noite; Faça um exercício diário de listar as coisas pelas quais você está agradecido; Faça uma lista de coisas boas as quais você pode meditar e coisas boas que pode fazer quando tentado a ficar ansioso; Ponha em ação sua lista de pensamentos e ações a qualquer momento que for tentado a ficar ansioso ou deprimido; Continue a adicionar itens a essa lista; Mantenha um registro diário das ocasiões em que você foi tentado a ficar ansioso; Separe um tempo todos os dias em que você vai falar com um cristão maduro e frutífero que seria benéfica mutuamente; Faça pelo menos duas coisas divertidas essa semana.</p>
+
+    <h3>Olhando no espelho</h3>
+    <p>1. Você tem estado ansioso? Onde você se enquadra nas 3 origens da ansiedade?</p>
+    <textarea id="sex-e1" placeholder="Sua resposta..." oninput="salvarAuto('sex-e1')"></textarea>
+    <div class="salvo-aviso" id="aviso-sex-e1"></div>
+
+    <p>2. Quando está ansioso você conversa com Deus sobre o problema como com um amigo? Ou só faz pedir, pedir, pedir?</p>
+    <textarea id="sex-e2" placeholder="Sua resposta..." oninput="salvarAuto('sex-e2')"></textarea>
+    <div class="salvo-aviso" id="aviso-sex-e2"></div>
+
+    <p>3. Você consegue louvar a Deus de coração por tudo o que tem passado? Pelo menos tenta?</p>
+    <textarea id="sex-e3" placeholder="Sua resposta..." oninput="salvarAuto('sex-e3')"></textarea>
+    <div class="salvo-aviso" id="aviso-sex-e3"></div>
+
+    <p>4. O que é preciso você fazer para entregar ao Senhor suas preocupações?</p>
+    <textarea id="sex-e4" placeholder="Sua resposta..." oninput="salvarAuto('sex-e4')"></textarea>
+    <div class="salvo-aviso" id="aviso-sex-e4"></div>
+
+    <h3>Decida</h3>
+    <div class="check-group">
+      <label class="check-item">
+        <input type="checkbox" id="sex-check-1" onchange="salvarCheck('sex-check-1')">
+        <span>Vou entregar ao Senhor toda a minha ansiedade.</span>
+      </label>
+      <label class="check-item">
+        <input type="checkbox" id="sex-check-2" onchange="salvarCheck('sex-check-2')">
+        <span>Vou praticar os 3 passos: oração, súplica e louvor.</span>
+      </label>
+      <label class="check-item">
+        <input type="checkbox" id="sex-check-3" onchange="salvarCheck('sex-check-3')">
+        <span>Vou colocar em prática as dicas para evitar a ansiedade.</span>
+      </label>
+      <label class="check-item">
+        <input type="checkbox" id="sex-check-4" onchange="salvarCheck('sex-check-4')">
+        <span>Vou decorar Filipenses 4:6.</span>
+      </label>
+    </div>
+
+    <p>Minha decisão pessoal:</p>
+    <textarea id="sex-dec" placeholder="Escreva sua decisão..." oninput="salvarAuto('sex-dec')"></textarea>
+    <div class="salvo-aviso" id="aviso-sex-dec"></div>
+
+    <h3>Ore</h3>
+    <div class="oracao-box">
+      <strong>Oração</strong>
+      Senhor, entrego-te toda a minha ansiedade. Ajuda-me a confiar em ti e a não tomar para mim a responsabilidade que só pertence a ti. Ensina-me a orar, suplicar e louvar em todas as circunstâncias. Amém.
+    </div>
+  </div>
+</div>
+
+<!-- ============ ABA DE DECISÕES / DESAFIO ============ -->
+<div class="dia" id="dia-5">
+  <div class="card">
+    <h2>🌟 Desafio da Semana</h2>
+    <p>As cinco doenças do EU — egoísmo, orgulho, rebeldia, mágoa e ansiedade — são males que afastam o ser humano de Deus e do próximo. O antídoto para todas elas é uma vida rendida a Cristo, em que Ele cresce e nós diminuímos.</p>
+    <p>Nesta semana, procure colocar em prática pelo menos uma decisão de cada dia:</p>
+    <ul class="lista-decisoes">
+      <li>Vença o egoísmo amando a Deus e ao próximo.</li>
+      <li>Vença o orgulho reconhecendo que tudo vem de Deus.</li>
+      <li>Vença a rebeldia confiando na vontade de Deus e obedecendo às autoridades.</li>
+      <li>Vença a mágoa perdoando como Cristo nos perdoou.</li>
+      <li>Vença a ansiedade entregando todas as preocupações ao Senhor.</li>
+    </ul>
+    <p>Que o Senhor nos ajude a todos! Termine a semana orando ao Senhor, pedindo que Ele trabalhe dentro de você para que cada vez mais você diminua e Jesus cresça, a tal ponto de não saber mais quem é quem.</p>
+
+    <div class="contexto-box">
+      <strong>Pergunta para encerrar a semana:</strong><br>
+      Qual das cinco doenças do EU tem sido mais forte em minha vida? O que preciso fazer para vencê-la com a ajuda de Deus?
+    </div>
+
+    <p>Minha principal decisão para esta semana:</p>
+    <textarea id="desafio-dec" placeholder="Escreva sua principal decisão..." oninput="salvarAuto('desafio-dec')"></textarea>
+    <div class="salvo-aviso" id="aviso-desafio-dec"></div>
+
+    <p>Qual doença do EU preciso combater com mais urgência?</p>
+    <textarea id="desafio-doenca" placeholder="Escreva a doença e seu plano de combate..." oninput="salvarAuto('desafio-doenca')"></textarea>
+    <div class="salvo-aviso" id="aviso-desafio-doenca"></div>
+  </div>
+
+  <div class="card">
+    <h2>📋 Minhas Decisões da Semana</h2>
+    <p>Aqui está o resumo de todas as suas decisões e checkboxes marcados. Você pode revisá-las e orar sobre cada uma.</p>
+    <ul class="lista-decisoes" id="lista-decisoes"></ul>
+    <button class="btn btn-ouro" onclick="exportarDecisoes()">📥 Exportar como texto</button>
+    <button class="btn btn-verde" onclick="exportarTudo()">📤 Exportar TUDO (respostas + decisões)</button>
+  </div>
+</div>
+
+<!-- MODAL DE VERSÍCULOS -->
+<div class="modal-overlay" id="modal-overlay" onclick="fecharModal(event)">
+  <div class="modal" onclick="event.stopPropagation()">
+    <h3 id="modal-titulo">Versículo</h3>
+    <div class="ref" id="modal-ref"></div>
+    <div class="texto-nvi" id="modal-texto"></div>
+    <div class="pergunta" id="modal-pergunta" style="display:none;"></div>
+    <div id="modal-resposta-area" style="display:none;">
+      <label style="font-weight:700; color:var(--verde); font-size:16px; text-transform:uppercase; letter-spacing:.5px;">Sua resposta</label>
+      <textarea id="modal-resposta" placeholder="Escreva sua resposta aqui..." oninput="salvarRespostaModal()"></textarea>
+      <div class="salvo-aviso" id="aviso-modal-resposta"></div>
+    </div>
+    <button class="btn btn-fechar" onclick="fecharModal()">Fechar</button>
+  </div>
+</div>
+
+<footer>
+  <p>Nova Igreja Batista · Ministério de Meditação</p>
+  <p>As Cinco Doenças do Eu — Uma semana de meditação e cura interior</p>
+</footer>
+
+<script>
+/* ============ NAVEGAÇÃO ============ */
+function mostrarDia(index, btn) {
+  document.querySelectorAll('.dia').forEach(d => d.classList.remove('ativo'));
+  document.getElementById('dia-' + index).classList.add('ativo');
+  document.querySelectorAll('.aba').forEach(a => a.classList.remove('ativa'));
+  btn.classList.add('ativa');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  if (index === 5) atualizarListaDecisoes();
+}
+
+/* ============ SALVAMENTO ============ */
+function salvarAuto(id) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  localStorage.setItem('doencas_' + id, el.value);
+  const aviso = document.getElementById('aviso-' + id);
+  if (aviso) {
+    aviso.textContent = '✔ Salvo';
+    setTimeout(() => aviso.textContent = '', 1500);
+  }
+}
+
+function salvarCheck(id) {
+  const el = document.getElementById(id);
+  if (el) {
+    localStorage.setItem('doencas_' + id, el.checked ? 'true' : 'false');
+  }
+}
+
+function carregarTudo() {
+  document.querySelectorAll('textarea, input').forEach(el => {
+    if (el.id && el.id !== 'modal-resposta') {
+      const salvo = localStorage.getItem('doencas_' + el.id);
+      if (salvo !== null) {
+        if (el.type === 'checkbox') {
+          el.checked = salvo === 'true';
+        } else {
+          el.value = salvo;
+        }
+      }
+    }
+  });
+}
+
+/* ============ MODAL COM PERGUNTA E RESPOSTA ============ */
+let chaveRespostaAtual = null;
+
+function abrirVersiculo(ref, pergunta, chaveResposta) {
+  const modal = document.getElementById('modal-overlay');
+  document.getElementById('modal-titulo').textContent = '📖 ' + ref;
+  document.getElementById('modal-ref').textContent = 'Nova Versão Internacional (NVI)';
+  document.getElementById('modal-texto').textContent = versiculosNVI[ref] || 'Texto não disponível offline.';
+
+  const areaPergunta = document.getElementById('modal-pergunta');
+  const areaResposta = document.getElementById('modal-resposta-area');
+  const campoResposta = document.getElementById('modal-resposta');
+
+  if (pergunta) {
+    areaPergunta.style.display = 'block';
+    areaPergunta.textContent = '❓ ' + pergunta;
+    areaResposta.style.display = 'block';
+    chaveRespostaAtual = chaveResposta;
+    campoResposta.value = localStorage.getItem('doencas_' + chaveResposta) || '';
+    document.getElementById('aviso-modal-resposta').textContent = '';
+  } else {
+    areaPergunta.style.display = 'none';
+    areaResposta.style.display = 'none';
+    chaveRespostaAtual = null;
+  }
+
+  modal.classList.add('aberto');
+}
+
+function salvarRespostaModal() {
+  if (!chaveRespostaAtual) return;
+  const campo = document.getElementById('modal-resposta');
+  localStorage.setItem('doencas_' + chaveRespostaAtual, campo.value);
+  const aviso = document.getElementById('aviso-modal-resposta');
+  aviso.textContent = '✔ Salvo';
+  setTimeout(() => aviso.textContent = '', 1500);
+}
+
+function fecharModal(event) {
+  if (event && event.target !== event.currentTarget && event.target.className !== 'btn btn-fechar') return;
+  document.getElementById('modal-overlay').classList.remove('aberto');
+}
+
+/* ============ LISTA DE DECISÕES ============ */
+function atualizarListaDecisoes() {
+  const lista = document.getElementById('lista-decisoes');
+  lista.innerHTML = '';
+
+  const decisoesMap = {
+    'seg-dec': 'Segunda - Egoísmo',
+    'ter-dec': 'Terça - Orgulho',
+    'qua-dec': 'Quarta - Rebeldia',
+    'qui-dec': 'Quinta - Mágoa',
+    'sex-dec': 'Sexta - Ansiedade',
+    'desafio-dec': 'Desafio da Semana - Minha principal decisão',
+    'desafio-doenca': 'Desafio - Doença do EU a combater'
+  };
+
+  let temAlgo = false;
+
+  for (const [id, nome] of Object.entries(decisoesMap)) {
+    const valor = localStorage.getItem('doencas_' + id);
+    if (valor && valor.trim() !== '') {
+      temAlgo = true;
+      const li = document.createElement('li');
+      li.innerHTML = `<strong>${nome}:</strong><br>${valor.replace(/\n/g, '<br>')}`;
+      lista.appendChild(li);
+    }
+  }
+
+  const checksMap = {
+    'seg-check-1': 'Segunda - Escolher atitude de menor nota e decidir',
+    'seg-check-2': 'Segunda - Orar por oportunidades para não ser egoísta',
+    'seg-check-3': 'Segunda - Decorar João 3:30',
+    'seg-check-4': 'Segunda - Alegrar-me quando amigos forem abençoados',
+    'ter-check-1': 'Terça - Orar pedindo espírito humilde',
+    'ter-check-2': 'Terça - Decorar 1 Coríntios 4:7',
+    'ter-check-3': 'Terça - Trabalhar uma atitude de humildade',
+    'ter-check-4': 'Terça - Reconhecer que tudo vem de Deus',
+    'qua-check-1': 'Quarta - Parar de reclamar e confiar na vontade de Deus',
+    'qua-check-2': 'Quarta - Obedecer e respeitar as autoridades',
+    'qua-check-3': 'Quarta - Orar pelas autoridades',
+    'qua-check-4': 'Quarta - Decorar Romanos 13:1',
+    'qui-check-1': 'Quinta - Perdoar aqueles que me magoaram',
+    'qui-check-2': 'Quinta - Pensar no que é verdadeiro, nobre e puro',
+    'qui-check-3': 'Quinta - Fazer o bem a quem me fez o mal',
+    'qui-check-4': 'Quinta - Orar por aqueles que me perseguem',
+    'sex-check-1': 'Sexta - Entregar ao Senhor toda a ansiedade',
+    'sex-check-2': 'Sexta - Praticar os 3 passos: oração, súplica e louvor',
+    'sex-check-3': 'Sexta - Colocar em prática as dicas contra a ansiedade',
+    'sex-check-4': 'Sexta - Decorar Filipenses 4:6'
+  };
+
+  for (const [id, nome] of Object.entries(checksMap)) {
+    if (localStorage.getItem('doencas_' + id) === 'true') {
+      temAlgo = true;
+      const li = document.createElement('li');
+      li.innerHTML = `✅ <strong>${nome}</strong>`;
+      lista.appendChild(li);
+    }
+  }
+
+  if (!temAlgo) {
+    lista.innerHTML = '<li>Nenhuma decisão registrada ainda. Comece a meditar e suas decisões aparecerão aqui.</li>';
+  }
+}
+
+function exportarDecisoes() {
+  let texto = 'MINHAS DECISÕES – AS CINCO DOENÇAS DO EU\n' + '='.repeat(60) + '\n\n';
+
+  const decisoesMap = {
+    'seg-dec': 'SEGUNDA - Egoísmo',
+    'ter-dec': 'TERÇA - Orgulho',
+    'qua-dec': 'QUARTA - Rebeldia',
+    'qui-dec': 'QUINTA - Mágoa',
+    'sex-dec': 'SEXTA - Ansiedade',
+    'desafio-dec': 'DESAFIO DA SEMANA - Minha principal decisão',
+    'desafio-doenca': 'DESAFIO - Doença do EU a combater'
+  };
+
+  for (const [id, nome] of Object.entries(decisoesMap)) {
+    const valor = localStorage.getItem('doencas_' + id) || '(sem decisão)';
+    texto += nome + '\n' + '-'.repeat(40) + '\n' + valor + '\n\n';
+  }
+
+  texto += '\nCHECKBOXES MARCADOS:\n' + '-'.repeat(40) + '\n';
+  const checksMap = {
+    'seg-check-1': 'Segunda - Escolher atitude de menor nota e decidir',
+    'seg-check-2': 'Segunda - Orar por oportunidades para não ser egoísta',
+    'seg-check-3': 'Segunda - Decorar João 3:30',
+    'seg-check-4': 'Segunda - Alegrar-me quando amigos forem abençoados',
+    'ter-check-1': 'Terça - Orar pedindo espírito humilde',
+    'ter-check-2': 'Terça - Decorar 1 Coríntios 4:7',
+    'ter-check-3': 'Terça - Trabalhar uma atitude de humildade',
+    'ter-check-4': 'Terça - Reconhecer que tudo vem de Deus',
+    'qua-check-1': 'Quarta - Parar de reclamar e confiar na vontade de Deus',
+    'qua-check-2': 'Quarta - Obedecer e respeitar as autoridades',
+    'qua-check-3': 'Quarta - Orar pelas autoridades',
+    'qua-check-4': 'Quarta - Decorar Romanos 13:1',
+    'qui-check-1': 'Quinta - Perdoar aqueles que me magoaram',
+    'qui-check-2': 'Quinta - Pensar no que é verdadeiro, nobre e puro',
+    'qui-check-3': 'Quinta - Fazer o bem a quem me fez o mal',
+    'qui-check-4': 'Quinta - Orar por aqueles que me perseguem',
+    'sex-check-1': 'Sexta - Entregar ao Senhor toda a ansiedade',
+    'sex-check-2': 'Sexta - Praticar os 3 passos: oração, súplica e louvor',
+    'sex-check-3': 'Sexta - Colocar em prática as dicas contra a ansiedade',
+    'sex-check-4': 'Sexta - Decorar Filipenses 4:6'
+  };
+  for (const [id, nome] of Object.entries(checksMap)) {
+    if (localStorage.getItem('doencas_' + id) === 'true') {
+      texto += `[X] ${nome}\n`;
+    }
+  }
+
+  const blob = new Blob([texto], { type: 'text/plain;charset=utf-8' });
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(blob);
+  link.download = 'minhas-decisoes-cinco-doencas.txt';
+  link.click();
+}
+
+function exportarTudo() {
+  let texto = 'MINHA MEDITAÇÃO COMPLETA – AS CINCO DOENÇAS DO EU\n' + '='.repeat(70) + '\n\n';
+
+  document.querySelectorAll('textarea, input[type="text"]').forEach(el => {
+    if (el.id) {
+      const valor = localStorage.getItem('doencas_' + el.id);
+      if (valor && valor.trim() !== '') {
+        texto += `[${el.id}]: ${valor}\n`;
+      }
+    }
+  });
+
+  texto += '\nCHECKBOXES:\n' + '-'.repeat(30) + '\n';
+  document.querySelectorAll('input[type="checkbox"]').forEach(el => {
+    if (localStorage.getItem('doencas_' + el.id) === 'true') {
+      const label = el.nextElementSibling ? el.nextElementSibling.textContent : el.id;
+      texto += `[X] ${label}\n`;
+    }
+  });
+
+  const blob = new Blob([texto], { type: 'text/plain;charset=utf-8' });
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(blob);
+  link.download = 'meditacao-completa-cinco-doencas.txt';
+  link.click();
+}
+
+/* ============ TEXTOS BÍBLICOS NVI ============ */
+const versiculosNVI = {
+  'João 3.30': 'É necessário que ele cresça e que eu diminua.',
+  'João 14.21': 'Quem tem os meus mandamentos e lhes obedece, esse é o que me ama. Aquele que me ama será amado por meu Pai, e eu também o amarei e me revelarei a ele".',
+  '1 Coríntios 10.33': 'Também eu procuro agradar a todos de todas as formas. Porque não estou procurando o meu próprio bem, mas o bem de muitos, para que sejam salvos.',
+  'Efésios 5.2': 'e vivam em amor, como também Cristo nos amou e se entregou por nós como oferta e sacrifício de aroma agradável a Deus.',
+  'Filipenses 2.4': 'Cada um cuide, não somente dos seus interesses, mas também dos interesses dos outros.',
+  'Filipenses 2.5-8': 'Seja a atitude de vocês a mesma de Cristo Jesus, que, embora sendo Deus, não considerou que o ser igual a Deus era algo a que devia apegar-se; mas esvaziou-se a si mesmo, vindo a ser servo, tornando-se semelhante aos homens. E, sendo encontrado em forma humana, humilhou-se a si mesmo e foi obediente até à morte, e morte de cruz!',
+  'Lucas 6.27-38': '"Mas eu digo a vocês que estão me ouvindo: Amem os seus inimigos, façam o bem aos que os odeiam, abençoem os que os amaldiçoam, orem por aqueles que os maltratam. Se alguém lhe bater numa face, ofereça-lhe também a outra. Se alguém lhe tirar a capa, não o impeça de tirar-lhe a túnica. Dê a todo o que lhe pedir, e se alguém tirar o que pertence a você, não lhe exija que o devolva. Como vocês querem que os outros lhes façam, façam também vocês a eles. "Que mérito vocês terão, se amarem aos que os amam? Até os ‘pecadores’ amam aos que os amam. E que mérito terão, se fizerem o bem àqueles que são bons para com vocês? Até os ‘pecadores’ agem assim. E que mérito terão, se emprestarem a pessoas de quem esperam devolução? Até os ‘pecadores’ emprestam a ‘pecadores’, esperando receber devolução integral. Amem, porém, os seus inimigos, façam-lhes o bem e emprestem a eles, sem esperar receber nada de volta. Então, a recompensa que terão será grande e vocês serão filhos do Altíssimo, porque ele é bondoso para com os ingratos e maus. Sejam misericordiosos, assim como o Pai de vocês é misericordioso". "Não julguem, e vocês não serão julgados. Não condenem, e não serão condenados. Perdoem, e serão perdoados. Dêem, e lhes será dado: uma boa medida, calcada, sacudida e transbordante será dada a vocês. Pois a medida que usarem, também será usada para medir vocês".',
+  'Gênesis 13.9': 'Aí está a terra inteira diante de você. Vamos nos separar! Se você for para a esquerda, irei para a direita; se for para a direita, irei para a esquerda".',
+  '1 Coríntios 4.7': 'Pois, quem torna você diferente de qualquer outra pessoa? O que você tem que não tenha recebido? E se o recebeu, por que se orgulha, como se assim não fosse?',
+  'Marcos 10.43': 'Não será assim entre vocês. Pelo contrário, quem quiser tornar-se importante entre vocês deverá ser servo;',
+  'Provérbios 13.10': 'O orgulho só gera discussões, mas a sabedoria está com os que tomam conselho.',
+  'Provérbios 3.5': 'Confie no Senhor de todo o seu coração e não se apóie em seu próprio entendimento;',
+  'Provérbios 3.6': 'reconheça o Senhor em todos os seus caminhos, e ele endireitará as suas veredas.',
+  'Provérbios 3.7': 'Não seja sábio aos seus próprios olhos; tema ao Senhor e evite o mal.',
+  'Provérbios 30.32': '"Se você agiu como tolo e exaltou-se a si mesmo, ou se planejou o mal, tape a boca com a mão!',
+  '1 Pedro 4.10': 'Cada um exerça o dom que recebeu para servir aos outros, administrando fielmente a graça de Deus em suas múltiplas formas.',
+  'Mateus 5.3-11': '"Bem-aventurados os pobres em espírito, pois deles é o Reino dos céus. Bem-aventurados os que choram, pois serão consolados. Bem-aventurados os humildes, pois eles receberão a terra por herança. Bem-aventurados os que têm fome e sede de justiça, pois serão satisfeitos. Bem-aventurados os misericordiosos, pois obterão misericórdia. Bem-aventurados os puros de coração, pois verão a Deus. Bem-aventurados os pacificadores, pois serão chamados filhos de Deus. Bem-aventurados os perseguidos por causa da justiça, pois deles é o Reino dos céus. "Bem-aventurados serão vocês quando, por minha causa os insultarem, perseguirem e levantarem todo tipo de calúnia contra vocês.',
+  'Romanos 13.1': 'Todos devem sujeitar-se às autoridades governamentais, pois não há autoridade que não venha de Deus; as autoridades que existem foram por ele estabelecidas.',
+  'Colossenses 3.20': 'Filhos, obedeçam a seus pais em tudo, pois isso agrada ao Senhor.',
+  'Efésios 5.24': 'Assim como a igreja está sujeita a Cristo, também as mulheres estejam em tudo sujeitas a seus maridos.',
+  'Levítico 19.32': '"Levantem-se na presença dos idosos, honrem os anciãos, tema o seu Deus. Eu sou o Senhor.',
+  '1 Tessalonicenses 5.12-13': 'Agora lhes pedimos, irmãos, que tenham consideração para com os que se esforçam no trabalho entre vocês, que os lideram no Senhor e os aconselham. Tenham-nos na mais alta estima, com amor, por causa do trabalho deles. Vivam em paz uns com os outros.',
+  'Colossenses 3.22-24': 'Escravos, obedeçam em tudo a seus senhores terrenos, não somente para agradar os homens quando eles estão observando, mas com sinceridade de coração, pelo fato de vocês temerem ao Senhor. Tudo o que fizerem, façam de todo o coração, como para o Senhor, e não para os homens, sabendo que receberão do Senhor a recompensa da herança. É a Cristo, o Senhor, que vocês estão servindo.',
+  '1 Pedro 2.13-14': 'Por causa do Senhor, sujeitem-se a toda autoridade constituída entre os homens; seja ao rei, como autoridade suprema, seja aos governantes, como por ele enviados para punir os que praticam o mal e honrar os que praticam o bem.',
+  'Romanos 13.6-7': 'É por isso também que vocês pagam imposto, pois as autoridades estão a serviço de Deus, sempre dedicadas a esse trabalho. Dêem a cada um o que lhe é devido: Se imposto, imposto; se tributo, tributo; se temor, temor; se honra, honra.',
+  'Atos 5.29': 'Pedro e os outros apóstolos responderam: "É preciso obedecer antes a Deus do que aos homens!',
+  'Provérbios 21.1': 'O coração do rei é como um rio controlado pelo Senhor; ele o dirige para onde quer.',
+  '1 Timóteo 2.2': 'pelos reis e por todos os que exercem autoridade, para que tenhamos uma vida tranqüila e pacífica, com toda a piedade e dignidade.',
+  'Salmos 78.8': 'Eles não serão como os seus antepassados, obstinados e rebeldes, povo de coração desleal para com Deus, gente de espírito infiel.',
+  'Mateus 26.39': 'Indo um pouco mais adiante, prostrou-se com o rosto em terra e orou: "Meu Pai, se for possível, afasta de mim este cálice; contudo, não seja como eu quero, mas sim como tu queres".',
+  'Romanos 13.2': 'Portanto, aquele que se rebela contra a autoridade está se colocando contra o que Deus instituiu, e aqueles que assim procedem trazem condenação sobre si mesmos.',
+  '1 Coríntios 6.7': 'O fato de haver litígios entre vocês já significa uma completa derrota. Por que não preferem sofrer a injustiça? Por que não preferem sofrer o prejuízo?',
+  'Mateus 6.15': 'Mas se não perdoarem uns aos outros, o Pai celestial não lhes perdoará as ofensas".',
+  '1 João 4.20-21': 'Se alguém afirmar: "Eu amo a Deus", mas odiar seu irmão, é mentiroso, pois quem não ama seu irmão, a quem vê, não pode amar a Deus, a quem não vê. Ele nos deu este mandamento: Quem ama a Deus, ame também seu irmão.',
+  'Provérbios 17.22': 'O coração bem disposto é remédio eficiente, mas o espírito oprimido resseca os ossos.',
+  'Hebreus 12.15': 'Cuidem que ninguém se exclua da graça de Deus. Que nenhuma raiz de amargura brote e cause perturbação, contaminando a muitos.',
+  'Lucas 6.45': 'O homem bom tira coisas boas do bom tesouro que está em seu coração, e o homem mau tira coisas más do mal que está em seu coração, porque a sua boca fala do que está cheio o coração".',
+  'Colossenses 3.13': 'Suportem-se uns aos outros e perdoem as queixas que tiverem uns contra os outros. Perdoem como o Senhor lhes perdoou.',
+  '1 Pedro 3.9': 'Não retribuam mal com mal nem insulto com insulto; pelo contrário, bendigam; pois para isso vocês foram chamados, para receberem bênção por herança.',
+  'Romanos 12.19-21': 'Amados, nunca procurem vingar-se, mas deixem com Deus a ira, pois está escrito: "Minha é a vingança; eu retribuirei", diz o Senhor. Pelo contrário: "Se o seu inimigo tiver fome, dê-lhe de comer; se tiver sede, dê-lhe de beber. Fazendo isso, você amontoará brasas vivas sobre a cabeça dele". Não se deixem vencer pelo mal, mas vençam o mal com o bem.',
+  'Lucas 6.35': 'Amem, porém, os seus inimigos, façam-lhes o bem e emprestem a eles, sem esperar receber nada de volta. Então, a recompensa que terão será grande e vocês serão filhos do Altíssimo, porque ele é bondoso para com os ingratos e maus.',
+  'Tiago 4.1': 'De onde vêm as guerras e contendas que há entre vocês? Não vêm das paixões que guerreiam dentro de vocês?',
+  'Filipenses 4.8': 'Finalmente, irmãos, tudo o que for verdadeiro, tudo o que for nobre, tudo o que for correto, tudo o que for puro, tudo o que for amável, tudo o que for de boa fama, se houver algo de excelente ou digno de louvor, pensem nessas coisas.',
+  'Provérbios 24.17-18': 'Não se alegre quando o seu inimigo cair, nem exulte o seu coração quando ele tropeçar, para que o Senhor não veja isso, e se desagrade, e desvie dele a sua ira.',
+  'Mateus 5.44': 'Mas eu lhes digo: Amem os seus inimigos e orem por aqueles que os perseguem,',
+  '2 Samuel 16.11-12': 'Disse então Davi a Abisai e a todos os seus conselheiros: "Até meu filho, sangue do meu sangue, procura matar-me. Quanto mais este benjamita! Deixem-no em paz! Que amaldiçoe, pois foi o que o Senhor lhe mandou fazer. Talvez o Senhor considere a minha aflição e me retribua com o bem a maldição que hoje recebo".',
+  '1 Pedro 2.19-21': 'Porque é louvável que, por motivo de sua consciência para com Deus, alguém suporte aflições sofrendo injustamente. Pois que vantagem há em suportar açoites recebidos por terem cometido o mal? Mas se vocês suportam o sofrimento por terem feito o bem, isso é louvável diante de Deus. Para isso vocês foram chamados, pois também Cristo sofreu no lugar de vocês, deixando-lhes exemplo, para que sigam os seus passos.',
+  'Filipenses 4.6': 'Não andem ansiosos por coisa alguma, mas em tudo, pela oração e súplicas, e com ação de graças, apresentem seus pedidos a Deus.',
+  'Lucas 12.25': 'Quem de vocês, por mais que se preocupe, pode acrescentar uma hora que seja à sua vida?',
+  'Mateus 14.31': 'Imediatamente Jesus estendeu a mão e o segurou. E disse: "Homem de pequena fé, porque você duvidou? "',
+  'Hebreus 11.6': 'Sem fé é impossível agradar a Deus, pois quem dele se aproxima precisa crer que ele existe e que recompensa aqueles que o buscam.',
+  '1 Pedro 5.7': 'Lancem sobre ele toda a sua ansiedade, porque ele tem cuidado de vocês.',
+  '1 Pedro 5.8-9': 'Sejam sóbrios e vigiem. O diabo, o inimigo de vocês, anda ao redor como leão, rugindo e procurando a quem possa devorar. Resistam-lhe, permanecendo firmes na fé, sabendo que os irmãos que vocês têm em todo o mundo estão passando pelos mesmos sofrimentos.',
+  'Isaías 48.22': '"Não há paz alguma para os ímpios", diz o Senhor.',
+  'Mateus 11.28': '"Venham a mim, todos os que estão cansados e sobrecarregados, e eu lhes darei descanso.',
+  '1 Tessalonicenses 5.17': 'Orem continuamente.',
+  'Salmos 121.1-2': 'Levanto os meus olhos para os montes e pergunto: De onde me vem o socorro? O meu socorro vem do Senhor, que fez os céus e a terra.',
+  '1 Tessalonicenses 5.18': 'Dêem graças em todas as circunstâncias, pois esta é a vontade de Deus para vocês em Cristo Jesus.',
+  'Romanos 1.21': 'porque, tendo conhecido a Deus, não o glorificaram como Deus, nem lhe renderam graças, mas os seus pensamentos tornaram-se fúteis e os seus corações insensatos se obscureceram.',
+  'Marcos 12.24': 'Jesus respondeu: "Vocês estão enganados! Pois não conhecem as Escrituras nem o poder de Deus!',
+  'Hebreus 12.1-2': 'Portanto, também nós, uma vez que estamos rodeados por tão grande nuvem de testemunhas, livremo-nos de tudo o que nos atrapalha e do pecado que nos envolve, e corramos com perseverança a corrida que nos é proposta, tendo os olhos fitos em Jesus, autor e consumador da nossa fé. Ele, pela alegria que lhe fora proposta, suportou a cruz, desprezando a vergonha, e assentou-se à direita do trono de Deus.'
+};
+
+/* ============ INICIALIZAÇÃO ============ */
+window.onload = function() {
+  carregarTudo();
+};
+
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') {
+    document.getElementById('modal-overlay').classList.remove('aberto');
+  }
+});
+</script>
+
+</body>
+</html>

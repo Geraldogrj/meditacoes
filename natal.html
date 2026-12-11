@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meditação Interativa - O Verdadeiro Sentido do Natal</title>
+<style>
+  :root {
+    --verde: #3d5a4c;
+    --verde-claro: #5b7a68;
+    --verde-suave: #e8efe9;
+    --grafite: #2e3532;
+    --grafite-claro: #55605b;
+    --areia: #f4f1ea;
+    --areia-escura: #e6e0d4;
+    --terracota: #a2674c;
+    --terracota-suave: #f3e6df;
+    --fundo: #faf9f6;
+    --card: #ffffff;
+    --texto: #2e3532;
+    --borda: #d8d3c8;
+    --sombra: rgba(46, 53, 50, .08);
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+    font-size: 20px;
+    line-height: 1.7;
+    background: var(--fundo);
+    color: var(--texto);
+    margin: 0;
+    padding: 0 12px 100px;
+  }
+  header {
+    background: linear-gradient(135deg, #3d5a4c 0%, #2e3532 100%);
+    color: #f4f1ea;
+    padding: 30px 16px 26px;
+    text-align: center;
+    border-radius: 0 0 18px 18px;
+    margin: 0 -12px 24px;
+    box-shadow: 0 3px 14px rgba(46,53,50,.18);
+  }
+  header h1 { margin: 0 0 8px; font-size: 26px; letter-spacing: .4px; font-weight: 600; }
+  header p { margin: 4px 0; font-size: 18px; opacity: .9; font-weight: 300; }
+
+  .abas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    margin-bottom: 22px;
+    position: sticky;
+    top: 0;
+    background: var(--fundo);
+    padding: 10px 0;
+    z-index: 50;
+  }
+  .aba {
+    background: #fff;
+    border: 2px solid var(--borda);
+    color: var(--grafite);
+    padding: 11px 18px;
+    font-size: 16px;
+    font-weight: 600;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: .2s;
+  }
+  .aba:hover { background: var(--verde-suave); border-color: var(--verde-claro); }
+  .aba.ativa { background: var(--verde); color: #fff; border-color: var(--verde); }
+
+  .dia { display: none; animation: fade .3s; }
+  .dia.ativo { display: block; }
+  @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+
+  .card {
+    background: var(--card);
+    border-radius: 14px;
+    padding: 26px;
+    margin-bottom: 22px;
+    box-shadow: 0 1px 6px var(--sombra);
+    border: 1px solid var(--areia-escura);
+    border-top: 4px solid var(--verde);
+  }
+  .card.destaque { border-top-color: var(--verde); }
+  .card h2 {
+    font-size: 22px;
+    color: var(--verde);
+    margin: 0 0 16px;
+    border-bottom: 1px solid var(--areia-escura);
+    padding-bottom: 12px;
+    font-weight: 600;
+  }
+  .card h3 {
+    font-size: 20px;
+    color: var(--grafite);
+    margin-top: 28px;
+    margin-bottom: 10px;
+    font-weight: 600;
+    letter-spacing: .2px;
+  }
+
+  .versiculo-chave {
+    font-style: italic;
+    background: var(--verde-suave);
+    border-left: 4px solid var(--verde-claro);
+    padding: 16px 20px;
+    border-radius: 8px;
+    margin: 14px 0;
+    font-size: 18px;
+    color: var(--grafite);
+    line-height: 1.65;
+  }
+  .versiculo-chave .rotulo {
+    display: block;
+    font-style: normal;
+    font-weight: 700;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--verde-claro);
+    margin-bottom: 6px;
+  }
+
+  .contexto-box { background: var(--areia); border-left: 4px solid var(--terracota); padding: 16px 18px; border-radius: 8px; margin: 16px 0; font-size: 18px; }
+  .contexto-box strong { color: var(--terracota); }
+  .oracao-box { background: var(--verde-suave); border-left: 4px solid var(--verde-claro); padding: 18px 22px; border-radius: 10px; margin: 16px 0; font-size: 18px; color: var(--grafite); }
+  .oracao-box strong { color: var(--verde); display: block; margin-bottom: 8px; font-size: 14px; text-transform: uppercase; letter-spacing: 1px; }
+
+  textarea, input[type="text"] {
+    width: 100%;
+    font-family: inherit;
+    font-size: 18px;
+    padding: 12px;
+    border: 1.5px solid var(--borda);
+    border-radius: 8px;
+    background: #fff;
+    resize: vertical;
+    min-height: 60px;
+    margin-top: 6px;
+    transition: border-color .2s;
+  }
+  textarea:focus, input:focus {
+    outline: none;
+    border-color: var(--verde-claro);
+    box-shadow: 0 0 0 3px rgba(91,122,104,.15);
+  }
+  .salvo-aviso {
+    font-size: 14px;
+    color: var(--verde-claro);
+    margin-top: 4px;
+    height: 18px;
+    font-weight: 600;
+  }
+
+  .versiculo-btn {
+    display: block;
+    width: 100%;
+    background: #fff;
+    color: var(--grafite);
+    border: 1.5px solid var(--borda);
+    padding: 12px 18px;
+    margin: 8px 0;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 17px;
+    font-weight: 600;
+    transition: .2s;
+    text-align: left;
+  }
+  .versiculo-btn:hover { background: var(--verde-suave); border-color: var(--verde-claro); color: var(--verde); }
+
+  .btn {
+    background: var(--verde);
+    color: #fff;
+    border: none;
+    padding: 12px 24px;
+    font-size: 17px;
+    font-weight: 600;
+    border-radius: 10px;
+    cursor: pointer;
+    margin: 8px 8px 8px 0;
+    transition: .2s;
+  }
+  .btn:hover { background: var(--grafite); }
+  .btn-verde { background: var(--verde-claro); }
+  .btn-verde:hover { background: var(--verde); }
+  .btn-limpar { background: #9ca3a0; }
+  .btn-limpar:hover { background: #7a827e; }
+  .btn-ouro { background: var(--terracota); }
+  .btn-ouro:hover { background: #86533c; }
+
+  .feedback { font-size: 17px; font-weight: 600; margin-top: 10px; min-height: 30px; }
+  .feedback.ok { color: var(--verde); }
+  .feedback.erro { color: var(--terracota); }
+
+  .memoriza-area { background: var(--areia); border: 1.5px dashed var(--verde-claro); border-radius: 10px; padding: 20px; margin: 14px 0; }
+  .memoriza-frase { font-size: 19px; line-height: 2.6; margin-bottom: 14px; color: var(--grafite); }
+  .lacuna {
+    display: inline-block;
+    width: 90px;
+    border: none;
+    border-bottom: 2px solid var(--terracota);
+    background: #fff;
+    font-size: 18px;
+    padding: 4px 6px;
+    margin: 0 4px;
+    text-align: center;
+    font-weight: 700;
+    color: var(--verde);
+    border-radius: 4px 4px 0 0;
+  }
+  .lacuna.larga { width: 150px; }
+  .lacuna.curta { width: 55px; }
+  .lacuna:focus { outline: none; background: #fffef9; box-shadow: 0 2px 6px rgba(162,103,76,.2); }
+  .lacuna.correta { border-bottom-color: var(--verde); background: #e3efe6; color: var(--verde); }
+  .lacuna.errada { border-bottom-color: var(--terracota); background: #f7e7e0; color: var(--terracota); }
+  .placar {
+    background: var(--grafite);
+    color: var(--areia);
+    padding: 9px 20px;
+    border-radius: 8px;
+    font-size: 17px;
+    font-weight: 600;
+    display: inline-block;
+    margin: 10px 0;
+    letter-spacing: .3px;
+  }
+
+  .check-group { margin: 12px 0; display: flex; flex-direction: column; gap: 10px; }
+  .check-item { display: flex; align-items: flex-start; gap: 12px; background: #fff; padding: 13px 15px; border-radius: 8px; border: 1.5px solid var(--borda); cursor: pointer; transition: .2s; font-size: 18px; }
+  .check-item:hover { border-color: var(--verde-claro); background: var(--verde-suave); }
+  .check-item input[type="checkbox"] { width: 22px; height: 22px; margin-top: 4px; cursor: pointer; accent-color: var(--verde); flex-shrink: 0; }
+
+  .lista-decisoes { list-style: none; padding: 0; }
+  .lista-decisoes li { background: var(--areia); border-left: 4px solid var(--terracota); padding: 14px 18px; margin-bottom: 12px; border-radius: 8px; font-size: 17px; }
+
+  .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(46,53,50,.7); z-index: 999; justify-content: center; align-items: center; padding: 16px; }
+  .modal-overlay.aberto { display: flex; }
+  .modal { background: #fff; border-radius: 14px; max-width: 720px; width: 100%; max-height: 85vh; overflow-y: auto; padding: 30px; box-shadow: 0 12px 40px rgba(46,53,50,.3); }
+  .modal h3 { margin-top: 0; color: var(--verde); border-bottom: 2px solid var(--areia-escura); padding-bottom: 12px; font-size: 22px; }
+  .modal .texto-nvi { font-size: 20px; line-height: 1.8; color: var(--grafite); }
+  .modal .ref { font-weight: 600; color: var(--terracota); margin-bottom: 14px; font-size: 15px; text-transform: uppercase; letter-spacing: .5px; }
+  .modal .pergunta { background: var(--verde-suave); border-left: 4px solid var(--verde-claro); padding: 14px 18px; border-radius: 8px; margin: 18px 0; font-size: 18px; font-weight: 600; color: var(--verde); }
+  .modal .btn-fechar { background: var(--grafite); margin-top: 18px; }
+  .modal .btn-fechar:hover { background: #1d2320; }
+
+  footer { text-align: center; color: #8a938e; font-size: 14px; margin-top: 30px; padding: 20px; border-top: 1px solid var(--borda); }
+  footer p { margin: 4px 0; }
+
+  @media (max-width: 600px) {
+    body { font-size: 18px; }
+    .aba { font-size: 14px; padding: 10px 12px; }
+    .lacuna { width: 65px; }
+    .lacuna.larga { width: 110px; }
+    .lacuna.curta { width: 45px; }
+    .card h2 { font-size: 20px; }
+    .card { padding: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🎄 O Verdadeiro Sentido do Natal</h1>
+  <p>Meditação semanal · Dezembro</p>
+</header>
+
+<div class="abas">
+  <button class="aba ativa" onclick="mostrarDia(0, this)">Introdução</button>
+  <button class="aba" onclick="mostrarDia(1, this)">Segunda</button>
+  <button class="aba" onclick="mostrarDia(2, this)">Terça</button>
+  <button class="aba" onclick="mostrarDia(3, this)">Quarta</button>
+  <button class="aba" onclick="mostrarDia(4, this)">Quinta</button>
+  <button class="aba" onclick="mostrarDia(5, this)">Sexta</button>
+  <button class="aba" onclick="mostrarDia(6, this)">📋 Decisões</button>
+</div>
+
+<!-- ============ INTRODUÇÃO ============ -->
+<div class="dia ativo" id="dia-0">
+  <div class="card destaque">
+    <h2>Introdução – O Natal que muda vidas</h2>
+
+    <div class="versiculo-chave">
+      <span class="rotulo">Leia em voz alta · Isaías 9:6</span>
+      “Porque um Menino nos nasceu, um Filho se nos deu; o governo está sobre os seus ombros; e o seu nome será: Maravilhoso, Conselheiro, Deus Forte, Pai da Eternidade, Príncipe da Paz.”
+    </div>
+
+    <h3>Leia</h3>
+    <p>Nesta semana de dezembro, quase todo o mundo comemora o Natal. Sabemos que estas datas quase que certamente não são as datas corretas, pois no passado houve uma grande confusão com os calendários gregoriano e judaico, que são muito diferentes. Entretanto, isto não importa. Natal é algo que acontece todos os dias, em nossos corações, nos corações daqueles que aceitam Cristo como o Senhor de suas vidas.</p>
+    <p>Desta forma, se quisermos escolher essa data, independente de qualquer tradição, podemos usá-la para direcionar nossos corações a este fato tão importante em nossas vidas. Jesus nasceu! Isto é o que é importante! Agora somos livres! Verdadeiramente livres!</p>
+    <p>Nesta semana vamos meditar a respeito do verdadeiro sentido do Natal, na importância deste fato em nossas vidas, em o que este fato histórico pode mudar as nossas vidas e quais são as consequências e bênçãos para nós deste milagroso nascimento. Procure refletir durante esta semana justamente nisto. O Natal é algo que mudou a sua vida e pode mudar a vida de muitos ainda.</p>
+    <p>Leia durante esta semana textos e mensagens natalinas, ouça músicas que trazem esta mensagem verdadeira, mande mensagens, cartões, etc., para os seus amigos. Entre no clima! Pois é Natal! Mas principalmente, fale para quem você puder as mais belas boas-novas de muita alegria! O Messias prometido nasceu!</p>
+    <p>Aproveite para se dedicar à meditação. Esta é uma época perigosa, pois a nossa tendência é tirar férias de Deus, mas não podemos fazer isto! Lute por sua vida!</p>
+    <p>Leia o texto do evangelho que fala a respeito deste momento maravilhoso e reflita no que tudo isto significa para a sua vida: <strong>Lucas, capítulos 1 e 2</strong>.</p>
+
+    <h3>Imagine</h3>
+    <div class="contexto-box">
+      <strong>Relato de um dos pastores que conheceu o menino Messias</strong><br><br>
+      Realmente, os acontecimentos dos últimos dias mudaram minha vida, mudaram a história, mudaram o mundo. Muitos no futuro em toda terra vão comemorar o aniversário deste que é o santo Messias do Senhor. Muitos vão lembrar destes dias como dias especiais, em que pude entender a essência da vida, a razão da minha própria existência! Dias nos quais obtive a certeza absoluta de que Deus ama essa humanidade que, mesmo em pecado, agora tem a chance de conhecer o Cristo e assim mudar completamente suas vidas.<br><br>
+      Nestes dias Deus cumpriu sua palavra predita pelos santos profetas. Sim! Agora entendo! Todas as profecias encaixaram-se nos acontecimentos! Agora sei que não foram em vão as horas que eu passei no templo quando ainda criança estudava as Santas Escrituras aos pés dos bons sacerdotes. Como Deus é sábio! Justo! Compassivo! Amoroso! Cumpridor de sua palavra!<br><br>
+      Eu, como um bom judeu, sempre esperei a redenção de Israel, o Messias Salvador! O Cristo! O Leão de Judá! A Raiz de Davi! Mas jamais pude imaginar o quanto seria diferente de como eu pensava. Meu Deus! Eu peguei em meus braços a luz de Israel, ouvi seu choro que um dia se tornará palavras de salvação! Vi seus olhos que um dia certamente vão chorar por ver o seu povo mergulhado em uma tão grande incredulidade. Pude pegar em suas mãos que um dia vão curar enfermos, dar visão aos cegos, fazer os paralíticos andarem, dar uma pele limpa aos leprosos e até... até ressuscitar mortos.<br><br>
+      Que maravilha! Realmente o mundo todo agora tem motivos de sobra para comemorar, porque agora temos uma fonte eterna de paz. Deus é maravilhoso, jamais vou cansar de dizer, porque numa noite de paz eu pude ver que o menino Deus nasceu e se fez um de nós.
+    </div>
+
+    <p><strong>Leia com atenção:</strong> A força de Deus nasceu de nós.</p>
+
+    <h3>Minhas observações sobre o texto</h3>
+    <p>Registre suas descobertas, dúvidas, palavras importantes e observações sobre o texto lido.</p>
+    <textarea id="int-obs" placeholder="Suas observações..." oninput="salvarAuto('int-obs')"></textarea>
+    <div class="salvo-aviso" id="aviso-int-obs"></div>
+
+    <h3>Para aprender mais</h3>
+    <p>Leia as passagens e procure observar o que elas ensinam sobre o nascimento de Jesus e o cumprimento das profecias.</p>
+    <button class="versiculo-btn" onclick="abrirVersiculo('Lucas 1.26-38', 'Como Maria respondeu ao anúncio do anjo?', 'int-v1')">📖 Lucas 1:26-38</button>
+    <button class="versiculo-btn" onclick="abrirVersiculo('Lucas 2.1-20', 'O que os pastores fizeram depois de ouvir o anúncio dos anjos?', 'int-v2')">📖 Lucas 2:1-20</button>
+    <button class="versiculo-btn" onclick="abrirVersiculo('Isaías 9.6-7', 'Quais nomes são atribuídos ao Menino? O que isso revela sobre Ele?', 'int-v3')">📖 Isaías 9:6-7</button>
+    <button class="versiculo-btn" onclick="abrirVersiculo('Isaías 7.14', 'Que sinal o Senhor prometeu dar? Qual é o significado do nome Emanuel?', 'int-v4')">📖 Isaías 7:14</button>
+    <button class="versiculo-btn" onclick="abrirVersiculo('Miqueias 5.2', 'O que o profeta diz sobre a cidade de onde viria o governante de Israel?', 'int-v5')">📖 Miqueias 5:2</button>
+
+    <h3>Reflita</h3>
+    <p>Natal é algo que acontece todos os dias, em nossos corações, nos corações daqueles que aceitam Cristo como o Senhor de suas vidas.</p>
+    <p>O Natal é algo que mudou a sua vida e pode mudar a vida de muitos ainda.</p>
+    <p>Aproveite para se dedicar à meditação. Esta é uma época perigosa, pois a nossa tendência é tirar férias de Deus, mas não podemos fazer isto! Lute por sua vida!</p>
+
+    <h3>Olhando no espelho</h3>
+    <p>1. O que o nascimento de Jesus significou para a minha vida até hoje?</p>
+    <textarea id="int-e1" placeholder="Sua resposta..." oninput="salvarAuto('int-e1')"></textarea>
+    <div class="salvo-aviso" id="aviso-int-e1"></div>
+
+    <p>2. Tenho permitido que o Natal seja apenas uma tradição ou tenho vivido o seu verdadeiro sentido?</p>
+    <textarea id="int-e2" placeholder="Sua resposta..." oninput="salvarAuto('int-e2')"></textarea>
+    <div class="salvo-aviso" id="aviso-int-e2"></div>
+
+    <p>3. Tenho tirado férias de Deus nesta época do ano? Como posso evitar isso?</p>
+    <textarea id="int-e3" placeholder="Sua resposta..." oninput="salvarAuto('int-e3')"></textarea>
+    <div class="salvo-aviso" id="aviso-int-e3"></div>
+
+    <p>4. A quem posso falar sobre o verdadeiro sentido do Natal esta semana?</p>
+    <textarea id="int-e4" placeholder="Sua resposta..." oninput="salvarAuto('int-e4')"></textarea>
+    <div class="salvo-aviso" id="aviso-int-e4"></div>
+
+    <h3>Decida</h3>
+    <div class="check-group">
+      <label class="check-item">
+        <input type="checkbox" id="int-check-1" onchange="salvarCheck('int-check-1')">
+        <span>Vou ler Lucas 1 e 2 durante esta semana.</span>
+      </label>
+      <label class="check-item">
+        <input type="checkbox" id="int-check-2" onchange="salvarCheck('int-check-2')">
+        <span>Vou ouvir músicas que tragam a mensagem verdadeira do Natal.</span>
+      </label>
+      <label class="check-item">
+        <input type="checkbox" id="int-check-3" onchange="salvarCheck('int-check-3')">
+        <span>Vou enviar mensagens natalinas que apontem para Cristo.</span>
+      </label>
+      <label class="check-item">
+        <input type="checkbox" id="int-check-4" onchange="salvarCheck('int-check-4')">
+        <span>Vou falar para alguém as boas-novas de grande alegria.</span>
+      </label>
+    </div>
+
+    <p>Minha decisão pessoal:</p>
+    <textarea id="int-dec" placeholder="Escreva sua decisão..." oninput="salvarAuto('int-dec')"></textarea>
+    <div class="salvo-aviso" id="aviso-int-dec"></div>
+
+    <h3>Ore</h3>
+    <div class="oracao-box">
+      <strong>Oração</strong>
+      Senhor, obrigado por teres enviado teu Filho ao mundo para nos salvar. Ajuda-me a viver o verdadeiro sentido do Natal todos os dias, não apenas em dezembro. Não permita que eu tire férias de ti nesta época. Usa-me para falar do teu amor a quem precisa ouvir. Amém.
+    </div>
+  </div>
+</div>
+
+<!-- ============ SEGUNDA ============ -->
+<div class="dia" id="dia-1">
+  <div class="card destaque">
+    <h2>Segunda-feira – O povo que andava em trevas viu uma grande luz</h2>
+
+    <div class="versiculo-chave">
+      <span class="rotulo">Para memorizar · Isaías 9:2</span>
+      “O povo que caminhava em trevas viu uma grande luz; sobre os que viviam na terra da sombra da morte raiou uma luz.”
+    </div>
+
+    <h3>Entendendo a Palavra</h3>
+    <p>Durante esta semana, estamos meditando e refletindo sobre o verdadeiro Natal. Vamos separar esta parte para fazer uma reflexão sobre o grande presente de Deus para nós, a vinda do Seu Filho ao mundo.</p>
+    <p>Também vamos pensar no nosso lado inverso: quais são os nossos presentes para Deus? Primeiramente, analisando o verso de hoje, constatamos a grandiosidade do presente que Deus nos deu. Ele é a luz que ilumina nossas trevas. Como sempre falámos, o ser humano já nasce na escuridão do pecado. E seria assim se o Natal não tivesse acontecido. Mas em Jesus agora temos o único caminho que nos leva de volta ao Pai. Agora temos a Luz! O outro aspecto que eu gostaria de citar para que reflitamos é que todos nós gostamos de ganhar presentes em nossos aniversários, mesmo que sejam adiantados ou atrasados. E o aniversariante do Natal? Será que não gosta de ganhar presentes também? Mas como podemos dar presentes para Ele?</p>
+    <p>A Bíblia dá algumas formas: Quando damos nomes e dízimos e ofertas (Mal. 3:10), quando ajudamos aos pobres e crianças (Prov. 19:17; Mat. 18:6; 25:40), quando apresentamos nossos corpos puros a Ele (Romanos 12:1-2). Existem outras, mas começamos fazendo estas e estaremos dando um ótimo presente ao nosso Aniversariante. Perceba que até os sábios do oriente levaram presentes ao Menino e o que vai dar ou deu ao aniversariante este ano?</p>
+
+    <h3>Minhas observações sobre o texto</h3>
+    <p>Registre suas descobertas, dúvidas, palavras importantes e observações sobre o texto lido.</p>
+    <textarea id="seg-obs" placeholder="Suas observações..." oninput="salvarAuto('seg-obs')"></textarea>
+    <div class="salvo-aviso" id="aviso-seg-obs"></div>
+
+    <h3>Para aprender mais</h3>
+    <p>Leia as passagens e procure observar o que elas ensinam sobre a luz que Deus oferece e os presentes que podemos oferecer a Ele.</p>
+    <button class="versiculo-btn" onclick="abrirVersiculo('Mateus 1.18-25', 'Como José reagiu ao anúncio do anjo? Que nome foi dado ao menino?', 'seg-v1')">📖 Mateus 1:18-25</button>
+    <button class="versiculo-btn" onclick="abrirVersiculo('João 1.1-16', 'O que o apóstolo João afirma sobre a Palavra e a luz?', 'seg-v2')">📖 João 1:1-16</button>
+    <button class="versiculo-btn" onclick="abrirVersiculo('João 3.19-21', 'Por que os homens amaram as trevas em vez da luz?', 'seg-v3')">📖 João 3:19-21</button>
+    <button class="versiculo-btn" onclick="abrirVersiculo('João 8.12', 'O que Jesus afirma sobre si mesmo em relação à luz?', 'seg-v4')">📖 João 8:12</button>
+    <button class="versiculo-btn" onclick="abrirVersiculo('Romanos 12.1-2', 'O que Paulo orienta sobre a apresentação do nosso corpo a Deus?', 'seg-v5')">📖 Romanos 12:1-2</button>
+
+    <h3>Reflita</h3>
+    <p>O povo que caminhava em trevas viu uma grande luz. Esta é a nossa história. Antes de Cristo, estávamos na escuridão do pecado. Mas Deus, em seu amor, enviou seu Filho para ser a luz do mundo.</p>
+    <p>Como sempre falámos, o ser humano já nasce na escuridão do pecado. E seria assim se o Natal não tivesse acontecido. Mas em Jesus agora temos o único caminho que nos leva de volta ao Pai. Agora temos a Luz!</p>
+    <p>E o aniversariante do Natal? Será que não gosta de ganhar presentes também? Mas como podemos dar presentes para Ele? A Bíblia dá algumas formas: quando damos nomes e dízimos e ofertas (Mal. 3:10), quando ajudamos aos pobres e crianças (Prov. 19:17; Mat. 18:6; 25:40), quando apresentamos nossos corpos puros a Ele (Romanos 12:1-2).</p>
+
+    <h3>Olhando no espelho</h3>
+    <p>1. Tenho vivido na luz que Cristo oferece ou ainda estou preso às trevas do pecado?</p>
+    <textarea id="seg-e1" placeholder="Sua resposta..." oninput="salvarAuto('seg-e1')"></textarea>
+    <div class="salvo-aviso" id="aviso-seg-e1"></div>
+
+    <p>2. Que presente tenho oferecido a Jesus neste Natal?</p>
+    <textarea id="seg-e2" placeholder="Sua resposta..." oninput="salvarAuto('seg-e2')"></textarea>
+    <div class="salvo-aviso" id="aviso-seg-e2"></div>
+
+    <p>3. Tenho ajudado aos pobres e às crianças, como a Bíblia ensina?</p>
+    <textarea id="seg-e3" placeholder="Sua resposta..." oninput="salvarAuto('seg-e3')"></textarea>
+    <div class="salvo-aviso" id="aviso-seg-e3"></div>
+
+    <p>4. Meu corpo tem sido apresentado a Deus como sacrifício vivo, santo e agradável?</p>
+    <textarea id="seg-e4" placeholder="Sua resposta..." oninput="salvarAuto('seg-e4')"></textarea>
+    <div class="salvo-aviso" id="aviso-seg-e4"></div>
+
+    <h3>Decida</h3>
+    <div class="check-group">
+      <label class="check-item">
+        <input type="checkbox" id="seg-check-1" onchange="salvarCheck('seg-check-1')">
+        <span>Vou separar um tempo para ler Lucas 1 e 2 esta semana.</span>
+      </label>
+      <label class="check-item">
+        <input type="checkbox" id="seg-check-2" onchange="salvarCheck('seg-check-2')">
+        <span>Vou refletir sobre que presente posso oferecer a Jesus neste Natal.</span>
+      </label>
+      <label class="check-item">
+        <input type="checkbox" id="seg-check-3" onchange="salvarCheck('seg-check-3')">
+        <span>Vou buscar uma forma concreta de ajudar alguém necessitado.</span>
+      </label>
+      <label class="check-item">
+        <input type="checkbox" id="seg-check-4" onchange="salvarCheck('seg-check-4')">
+        <span>Vou examinar minha vida e me afastar das trevas do pecado.</span>
+      </label>
+    </div>
+
+    <p>Minha decisão pessoal:</p>
+    <textarea id="seg-dec" placeholder="Escreva sua decisão..." oninput="salvarAuto('seg-dec')"></textarea>
+    <div class="salvo-aviso" id="aviso-seg-dec"></div>
+
+    <h3>Ore</h3>
+    <div class="oracao-box">
+      <strong>Oração</strong>
+      Senhor, obrigado porque a luz veio ao mundo em Jesus Cristo. Ajuda-me a viver na tua luz e a não amar as trevas. Que eu possa oferecer-te o presente que te agrada: uma vida santa, um coração obediente e mãos abertas para ajudar os necessitados. Amém.
+    </div>
+  </div>
+</div>
+
+<!-- ============ TERÇA ============ -->
+<div class="dia" id="dia-2">
+  <div class="card destaque">
+    <h2>Terça-feira – Natal: nós temos o maior presente!</h2>
+
+    <div class="versiculo-chave">
+      <span class="rotulo">Para memorizar · Lucas 2:10</span>
+      “Mas o anjo lhes disse: ‘Não tenham medo. Estou lhes trazendo boas novas de grande alegria, que são para todo o povo’.”
+    </div>
+
+    <h3>Entendendo a Palavra</h3>
+    <p>O verso que hoje lemos nos mostra uma coisa maravilhosa: o anjo trouxe boas novas de grande alegria para todo o povo. Não apenas para os pastores, não apenas para os judeus, mas para todo o povo. O nascimento de Jesus é o maior presente que a humanidade já recebeu.</p>
+    <p>Deus não nos deixou sozinhos. Ele enviou seu Filho para nos salvar. E este presente não é apenas para uma época do ano, mas para toda a vida.</p>
+    <p>Assim como os pastores, que estavam nos campos e receberam o anúncio do anjo, também nós somos chamados a receber este presente com alegria e a compartilhá-lo com outros.</p>
+    <p>O Natal não é sobre presentes materiais, mas sobre o Presente que veio do céu: Jesus Cristo, o Salvador.</p>
+
+    <h3>Minhas observações sobre o texto</h3>
+    <p>Registre suas descobertas, dúvidas, palavras importantes e observações sobre o texto lido.</p>
+    <textarea id="ter-obs" placeholder="Suas observações..." oninput="salvarAuto('ter-obs')"></textarea>
+    <div class="salvo-aviso" id="aviso-ter-obs"></div>
+
+    <h3>Para aprender mais</h3>
+    <p>Leia as passagens e observe como o nascimento de Jesus foi anunciado e recebido.</p>
+    <button class="versiculo-btn" onclick="abrirVersiculo('Lucas 2.8-14', 'Como os pastores reagiram ao anúncio do anjo?', 'ter-v1')">📖 Lucas 2:8-14</button>
+    <button class="versiculo-btn" onclick="abrirVersiculo('Mateus 2.1-12', 'O que os magos do Oriente vieram fazer? Que presentes ofereceram?', 'ter-v2')">📖 Mateus 2:1-12</button>
+    <button class="versiculo-btn" onclick="abrirVersiculo('Lucas 2.15-20', 'O que os pastores fizeram depois de ver o menino?', 'ter-v3')">📖 Lucas 2:15-20</button>
+    <button class="versiculo-btn" onclick="abrirVersiculo('João 3.16', 'O que este versículo revela sobre o amor de Deus e o seu presente?', 'ter-v4')">📖 João 3:16</button>
+    <button class="versiculo-btn" onclick="abrirVersiculo('Romanos 6.23', 'Qual é o salário do pecado e qual é o dom de Deus?', 'ter-v5')">📖 Romanos 6:23</button>
+
+    <h3>Reflita</h3>
+    <p>Os pastores estavam nos campos, cuidando de suas ovelhas, quando o anjo apareceu e lhes trouxe a maior notícia de todos os tempos. Eles não estavam no templo, não eram pessoas importantes aos olhos do mundo, mas Deus escolheu anunciar primeiro a eles o nascimento do Salvador.</p>
+    <p>Isso nos mostra que o presente de Deus é para todos, independentemente de quem somos ou de onde estamos. E assim como os pastores, somos chamados a receber este presente com alegria e a compartilhá-lo com outros.</p>
+
+    <h3>Olhando no espelho</h3>
+    <p>1. Tenho recebido o presente de Deus com a mesma alegria dos pastores?</p>
+    <textarea id="ter-e1" placeholder="Sua resposta..." oninput="salvarAuto('ter-e1')"></textarea>
+    <div class="salvo-aviso" id="aviso-ter-e1"></div>
+
+    <p>2. Tenho compartilhado este presente com outras pessoas?</p>
+    <textarea id="ter-e2" placeholder="Sua resposta..." oninput="salvarAuto('ter-e2')"></textarea>
+    <div class="salvo-aviso" id="aviso-ter-e2"></div>
+
+    <p>3. O que os magos me ensinam sobre a disposição de oferecer presentes a Jesus?</p>
+    <textarea id="ter-e3" placeholder="Sua resposta..." oninput="salvarAuto('ter-e3')"></textarea>
+    <div class="salvo-aviso" id="aviso-ter-e3"></div>
+
+    <p>4. Tenho valorizado mais os presentes materiais do que o Presente que é Cristo?</p>
+    <textarea id="ter-e4" placeholder="Sua resposta..." oninput="salvarAuto('ter-e4')"></textarea>
+    <div class="salvo-aviso" id="aviso-ter-e4"></div>
+
+    <h3>Decida</h3>
+    <div class="check-group">
+      <label class="check-item">
+        <input type="checkbox" id="ter-check-1" onchange="salvarCheck('ter-check-1')">
+        <span>Vou agradecer a Deus pelo presente que é Jesus.</span>
+      </label>
+      <label class="check-item">
+        <input type="checkbox" id="ter-check-2" onchange="salvarCheck('ter-check-2')">
+        <span>Vou compartilhar com alguém a boa notícia do nascimento de Jesus.</span>
+      </label>
+      <label class="check-item">
+        <input type="checkbox" id="ter-check-3" onchange="salvarCheck('ter-check-3')">
+        <span>Vou refletir sobre o que posso oferecer a Jesus neste Natal.</span>
+      </label>
+      <label class="check-item">
+        <input type="checkbox" id="ter-check-4" onchange="salvarCheck('ter-check-4')">
+        <span>Vou ler a história do nascimento de Jesus com alguém da minha família.</span>
+      </label>
+    </div>
+
+    <p>Minha decisão pessoal:</p>
+    <textarea id="ter-dec" placeholder="Escreva sua decisão..." oninput="salvarAuto('ter-dec')"></textarea>
+    <div class="salvo-aviso" id="aviso-ter-dec"></div>
+
+    <h3>Ore</h3>
+    <div class="oracao-box">
+      <strong>Oração</strong>
+      Senhor, obrigado pelo maior presente que já recebi: Jesus Cristo. Ajuda-me a recebê-lo com alegria e a compartilhá-lo com outros. Que eu não me deixe levar pelo consumismo desta época, mas que eu saiba valorizar o que realmente importa. Amém.
+    </div>
+  </div>
+</div>
+
+<!-- ============ QUARTA ============ -->
+<div class="dia" id="dia-3">
+  <div class="card destaque">
+    <h2>Quarta-feira – O menino crescia e se fortalecia</h2>
+
+    <div class="versiculo-chave">
+      <span class="rotulo">Para memorizar · Lucas 2:40</span>
+      “O menino crescia e se fortalecia, enchendo-se de sabedoria; e a graça de Deus estava sobre ele.”
+    </div>
+
+    <h3>Entendendo a Palavra</h3>
+    <p>O texto de Lucas 2:40 nos mostra que Jesus cresceu e se fortaleceu, enchendo-se de sabedoria, e a graça de Deus estava sobre ele. Isso nos ensina que o desenvolvimento de Jesus foi completo: físico, intelectual e espiritual.</p>
+    <p>Da mesma forma, nós também somos chamados a crescer em todas as áreas da vida. Não apenas fisicamente, mas também em sabedoria e em graça diante de Deus e dos homens.</p>
+    <p>O Natal não é apenas sobre o nascimento de Jesus, mas sobre o que Ele se tornou e o que Ele fez por nós. Ele cresceu, foi tentado, sofreu, morreu e ressuscitou para nos salvar.</p>
+    <p>Que possamos, como Jesus, crescer em sabedoria, estatura e graça diante de Deus e dos homens.</p>
+
+    <h3>Minhas observações sobre o texto</h3>
+    <p>Registre suas descobertas, dúvidas, palavras importantes e observações sobre o texto lido.</p>
+    <textarea id="qua-obs" placeholder="Suas observações..." oninput="salvarAuto('qua-obs')"></textarea>
+    <div class="salvo-aviso" id="aviso-qua-obs"></div>
+
+    <h3>Para aprender mais</h3>
+    <p>Leia as passagens e observe como Jesus cresceu e como devemos crescer também.</p>
+    <button class="versiculo-btn" onclick="abrirVersiculo('Lucas 2.52', 'Como Jesus crescia? Em que áreas?', 'qua-v1')">📖 Lucas 2:52</button>
+    <button class="versiculo-btn" onclick="abrirVersiculo('1 Samuel 2.26', 'Como Samuel crescia diante de Deus e dos homens?', 'qua-v2')">📖 1 Samuel 2:26</button>
+    <button class="versiculo-btn" onclick="abrirVersiculo('Provérbios 3.1-8', 'O que o sábio aconselha sobre confiar em Deus e crescer em sabedoria?', 'qua-v3')">📖 Provérbios 3:1-8</button>
+    <button class="versiculo-btn" onclick="abrirVersiculo('2 Pedro 3.18', 'Como Pedro nos exorta a crescer?', 'qua-v4')">📖 2 Pedro 3:18</button>
+    <button class="versiculo-btn" onclick="abrirVersiculo('Efésios 4.11-16', 'O que Paulo ensina sobre o crescimento da igreja e dos crentes?', 'qua-v5')">📖 Efésios 4:11-16</button>
+
+    <h3>Reflita</h3>
+    <p>Jesus cresceu e se fortaleceu, enchendo-se de sabedoria. Ele não nasceu já adulto, não nasceu já sabendo tudo o que precisava. Ele cresceu como qualquer criança, aprendeu, desenvolveu-se.</p>
+    <p>Isso nos ensina que o crescimento é um processo. Não nos tornamos maduros espiritualmente da noite para o dia. Precisamos crescer em sabedoria, em estatura e em graça diante de Deus e dos homens.</p>
+    <p>Que possamos, neste Natal, refletir sobre o nosso próprio crescimento e buscar crescer mais em Cristo.</p>
+
+    <h3>Olhando no espelho</h3>
+    <p>1. Tenho crescido em sabedoria e em graça diante de Deus?</p>
+    <textarea id="qua-e1" placeholder="Sua resposta..." oninput="salvarAuto('qua-e1')"></textarea>
+    <div class="salvo-aviso" id="aviso-qua-e1"></div>
+
+    <p>2. Em que áreas da minha vida preciso crescer mais?</p>
+    <textarea id="qua-e2" placeholder="Sua resposta..." oninput="salvarAuto('qua-e2')"></textarea>
+    <div class="salvo-aviso" id="aviso-qua-e2"></div>
+
+    <p>3. Tenho dedicado tempo para crescer no conhecimento da Palavra de Deus?</p>
+    <textarea id="qua-e3" placeholder="Sua resposta..." oninput="salvarAuto('qua-e3')"></textarea>
+    <div class="salvo-aviso" id="aviso-qua-e3"></div>
+
+    <p>4. Minha vida tem demonstrado crescimento em sabedoria e em graça?</p>
+    <textarea id="qua-e4" placeholder="Sua resposta..." oninput="salvarAuto('qua-e4')"></textarea>
+    <div class="salvo-aviso" id="aviso-qua-e4"></div>
+
+    <h3>Decida</h3>
+    <div class="check-group">
+      <label class="check-item">
+        <input type="checkbox" id="qua-check-1" onchange="salvarCheck('qua-check-1')">
+        <span>Vou dedicar tempo diário à leitura da Palavra de Deus.</span>
+      </label>
+      <label class="check-item">
+        <input type="checkbox" id="qua-check-2" onchange="salvarCheck('qua-check-2')">
+        <span>Vou buscar crescer em sabedoria nas decisões que tomo.</span>
+      </label>
+      <label class="check-item">
+        <input type="checkbox" id="qua-check-3" onchange="salvarCheck('qua-check-3')">
+        <span>Vou pedir a Deus que me ajude a crescer em graça.</span>
+      </label>
+      <label class="check-item">
+        <input type="checkbox" id="qua-check-4" onchange="salvarCheck('qua-check-4')">
+        <span>Vou investir em meu crescimento espiritual nesta semana.</span>
+      </label>
+    </div>
+
+    <p>Minha decisão pessoal:</p>
+    <textarea id="qua-dec" placeholder="Escreva sua decisão..." oninput="salvarAuto('qua-dec')"></textarea>
+    <div class="salvo-aviso" id="aviso-qua-dec"></div>
+
+    <h3>Ore</h3>
+    <div class="oracao-box">
+      <strong>Oração</strong>
+      Senhor, ajuda-me a crescer em sabedoria, estatura e graça diante de ti e dos homens. Que eu não me acomode, mas que busque crescer a cada dia no conhecimento do teu Filho. Amém.
+    </div>
+  </div>
+</div>
+
+<!-- ============ QUINTA ============ -->
+<div class="dia" id="dia-4">
+  <div class="card destaque">
+    <h2>Quinta-feira – Deus cumpriu suas promessas</h2>
+
+    <div class="versiculo-chave">
+      <span class="rotulo">Para memorizar · Mateus 1:22-23</span>
+      “Tudo isso aconteceu para que se cumprisse o que o Senhor dissera pelo profeta: ‘A virgem ficará grávida e dará à luz um filho, e lhe chamarão Emanuel’, que significa ‘Deus conosco’.”
+    </div>
+
+    <h3>Entendendo a Palavra</h3>
+    <p>O nascimento de Jesus não foi um acidente na história. Ele foi prometido por Deus séculos antes, através dos profetas. Isaías profetizou que uma virgem daria à luz um filho e lhe chamaria Emanuel. Miqueias profetizou que o governante de Israel nasceria em Belém. Jeremias profetizou o choro de Raquel.</p>
+    <p>Todas essas profecias se cumpriram em Jesus. Isso nos mostra que Deus é fiel às suas promessas. Ele não esquece, não se atrasa, não falha. O que Ele prometeu, Ele cumpre.</p>
+    <p>Assim como Deus cumpriu suas promessas no nascimento de Jesus, Ele também cumprirá todas as promessas que fez a nós. Podemos confiar plenamente em sua fidelidade.</p>
+
+    <h3>Minhas observações sobre o texto</h3>
+    <p>Registre suas descobertas, dúvidas, palavras importantes e observações sobre o texto lido.</p>
+    <textarea id="qui-obs" placeholder="Suas observações..." oninput="salvarAuto('qui-obs')"></textarea>
+    <div class="salvo-aviso" id="aviso-qui-obs"></div>
+
+    <h3>Para aprender mais</h3>
+    <p>Leia as passagens e observe como as profecias do Antigo Testamento se cumpriram em Jesus.</p>
+    <button class="versiculo-btn" onclick="abrirVersiculo('Isaías 7.14', 'Que sinal o Senhor prometeu? Qual é o significado do nome Emanuel?', 'qui-v1')">📖 Isaías 7:14</button>
+    <button class="versiculo-btn" onclick="abrirVersiculo('Miqueias 5.2', 'O que o profeta diz sobre Belém e o governante que viria?', 'qui-v2')">📖 Miqueias 5:2</button>
+    <button class="versiculo-btn" onclick="abrirVersiculo('Jeremias 31.15', 'O que o profeta diz sobre o choro de Raquel?', 'qui-v3')">📖 Jeremias 31:15</button>
+    <button class="versiculo-btn" onclick="abrirVersiculo('Oseias 11.1', 'O que o profeta diz sobre o filho chamado do Egito?', 'qui-v4')">📖 Oseias 11:1</button>
+    <button class="versiculo-btn" onclick="abrirVersiculo('Mateus 2.13-18', 'Como as profecias se cumpriram na fuga para o Egito e na matança dos inocentes?', 'qui-v5')">📖 Mateus 2:13-18</button>
+
+    <h3>Reflita</h3>
+    <p>Deus prometeu e cumpriu. Séculos antes do nascimento de Jesus, os profetas anunciaram detalhes precisos sobre Ele: onde nasceria, como nasceria, o que aconteceria. E tudo se cumpriu.</p>
+    <p>Isso nos dá confiança para crer que Deus também cumprirá as promessas que fez a nós. Ele é fiel. Ele não mente. Ele não se esquece. Podemos confiar nele.</p>
+
+    <h3>Olhando no espelho</h3>
+    <p>1. Tenho confiado nas promessas de Deus mesmo quando parecem demorar?</p>
+    <textarea id="qui-e1" placeholder="Sua resposta..." oninput="salvarAuto('qui-e1')"></textarea>
+    <div class="salvo-aviso" id="aviso-qui-e1"></div>
+
+    <p>2. Tenho reconhecido a fidelidade de Deus em minha vida?</p>
+    <textarea id="qui-e2" placeholder="Sua resposta..." oninput="salvarAuto('qui-e2')"></textarea>
+    <div class="salvo-aviso" id="aviso-qui-e2"></div>
+
+    <p>3. Que promessa de Deus preciso lembrar nesta semana?</p>
+    <textarea id="qui-e3" placeholder="Sua resposta..." oninput="salvarAuto('qui-e3')"></textarea>
+    <div class="salvo-aviso" id="aviso-qui-e3"></div>
+
+    <p>4. Tenho sido fiel nas promessas que faço a Deus e às pessoas?</p>
+    <textarea id="qui-e4" placeholder="Sua resposta..." oninput="salvarAuto('qui-e4')"></textarea>
+    <div class="salvo-aviso" id="aviso-qui-e4"></div>
+
+    <h3>Decida</h3>
+    <div class="check-group">
+      <label class="check-item">
+        <input type="checkbox" id="qui-check-1" onchange="salvarCheck('qui-check-1')">
+        <span>Vou agradecer a Deus por sua fidelidade em cumprir suas promessas.</span>
+      </label>
+      <label class="check-item">
+        <input type="checkbox" id="qui-check-2" onchange="salvarCheck('qui-check-2')">
+        <span>Vou confiar mais nas promessas de Deus para a minha vida.</span>
+      </label>
+      <label class="check-item">
+        <input type="checkbox" id="qui-check-3" onchange="salvarCheck('qui-check-3')">
+        <span>Vou ler as profecias messiânicas e compará-las com o cumprimento em Jesus.</span>
+      </label>
+      <label class="check-item">
+        <input type="checkbox" id="qui-check-4" onchange="salvarCheck('qui-check-4')">
+        <span>Vou ser fiel nas promessas que faço.</span>
+      </label>
+    </div>
+
+    <p>Minha decisão pessoal:</p>
+    <textarea id="qui-dec" placeholder="Escreva sua decisão..." oninput="salvarAuto('qui-dec')"></textarea>
+    <div class="salvo-aviso" id="aviso-qui-dec"></div>
+
+    <h3>Ore</h3>
+    <div class="oracao-box">
+      <strong>Oração</strong>
+      Senhor, obrigado porque és fiel e cumpre todas as tuas promessas. Ajuda-me a confiar em ti mesmo quando as circunstâncias parecem contrárias. Que eu também seja fiel nas promessas que faço. Amém.
+    </div>
+  </div>
+</div>
+
+<!-- ============ SEXTA ============ -->
+<div class="dia" id="dia-5">
+  <div class="card destaque">
+    <h2>Sexta-feira – Deus cumpriu seu propósito</h2>
+
+    <div class="versiculo-chave">
+      <span class="rotulo">Para memorizar · 1 João 5:20</span>
+      “Sabemos também que o Filho de Deus veio e nos deu entendimento, para que conheçamos aquele que é o Verdadeiro. E nós estamos naquele que é o Verdadeiro, em seu Filho Jesus Cristo. Este é o verdadeiro Deus e a vida eterna.”
+    </div>
+
+    <h3>Entendendo a Palavra</h3>
+    <p>Este é um versículo um pouco grande para se decorar, mas faça este desafio para si mesmo. Ele traz uma mensagem muito importante para nós: Jesus é o Deus que veio ao mundo para nos reconciliar consigo a humanidade. Toda a comemoração do natal não tem o verdadeiro sentido se a pessoa que comemora não tem a certeza de que o propósito do natal se cumpriu. O natal só tem sentido porque Jesus morreu por nós e ressuscitou vencendo o poder da morte.</p>
+    <p>Quando os anjos, lá em Belém comemoravam o nascimento do Messias, já sabiam qual seria o fim desta história. Assim como os profetas anunciaram muitos anos antes os anjos, o Cristo nasceria, eles também anunciaram como seria a sua vida, como morreria, inclusive com detalhes, e plenamente como seria o seu grande triunfo. Desta forma, devemos visualizar o natal como uma grande história, da qual fazemos parte e na qual, pelas promessas de Deus, teremos um final feliz.</p>
+
+    <h3>Minhas observações sobre o texto</h3>
+    <p>Registre suas descobertas, dúvidas, palavras importantes e observações sobre o texto lido.</p>
+    <textarea id="sex-obs" placeholder="Suas observações..." oninput="salvarAuto('sex-obs')"></textarea>
+    <div class="salvo-aviso" id="aviso-sex-obs"></div>
+
+    <h3>Para aprender mais</h3>
+    <p>Leia as passagens e observe como o propósito de Deus se cumpriu na vida, morte e ressurreição de Jesus.</p>
+    <button class="versiculo-btn" onclick="abrirVersiculo('Salmos 16.10', 'O que o salmista profetiza sobre a ressurreição?', 'sex-v1')">📖 Salmos 16:10</button>
+    <button class="versiculo-btn" onclick="abrirVersiculo('Mateus 28.6', 'O que o anjo disse às mulheres sobre Jesus?', 'sex-v2')">📖 Mateus 28:6</button>
+    <button class="versiculo-btn" onclick="abrirVersiculo('Zacarias 9.9', 'Como o rei viria a Sião?', 'sex-v3')">📖 Zacarias 9:9</button>
+    <button class="versiculo-btn" onclick="abrirVersiculo('Isaías 53.7', 'Como o Servo sofredor é descrito?', 'sex-v4')">📖 Isaías 53:7</button>
+    <button class="versiculo-btn" onclick="abrirVersiculo('1 João 4.1-3', 'Como podemos reconhecer o Espírito de Deus?', 'sex-v5')">📖 1 João 4:1-3</button>
+
+    <h3>Reflita</h3>
+    <p>O Natal só tem sentido porque Jesus morreu por nós e ressuscitou vencendo o poder da morte. Se Ele tivesse nascido, vivido, ensinado e morrido, mas não ressuscitado, nossa fé seria vã. Mas Ele ressuscitou!</p>
+    <p>Assim como os profetas anunciaram o nascimento de Jesus, também anunciaram sua morte e ressurreição. E tudo se cumpriu. O propósito de Deus foi cumprido.</p>
+    <p>Que possamos viver o Natal com a certeza de que fazemos parte desta grande história e que, pelas promessas de Deus, teremos um final feliz.</p>
+
+    <h3>Olhando no espelho</h3>
+    <p>1. Tenho vivido o Natal com a certeza de que o propósito de Deus se cumpriu em Cristo?</p>
+    <textarea id="sex-e1" placeholder="Sua resposta..." oninput="salvarAuto('sex-e1')"></textarea>
+    <div class="salvo-aviso" id="aviso-sex-e1"></div>
+
+    <p>2. Tenho reconhecido Jesus como o verdadeiro Deus e a vida eterna?</p>
+    <textarea id="sex-e2" placeholder="Sua resposta..." oninput="salvarAuto('sex-e2')"></textarea>
+    <div class="salvo-aviso" id="aviso-sex-e2"></div>
+
+    <p>3. Minha vida tem demonstrado que faço parte desta grande história?</p>
+    <textarea id="sex-e3" placeholder="Sua resposta..." oninput="salvarAuto('sex-e3')"></textarea>
+    <div class="salvo-aviso" id="aviso-sex-e3"></div>
+
+    <p>4. Tenho compartilhado com outros a esperança que há em Cristo?</p>
+    <textarea id="sex-e4" placeholder="Sua resposta..." oninput="salvarAuto('sex-e4')"></textarea>
+    <div class="salvo-aviso" id="aviso-sex-e4"></div>
+
+    <h3>Decida</h3>
+    <div class="check-group">
+      <label class="check-item">
+        <input type="checkbox" id="sex-check-1" onchange="salvarCheck('sex-check-1')">
+        <span>Vou celebrar o Natal com a certeza de que Cristo ressuscitou.</span>
+      </label>
+      <label class="check-item">
+        <input type="checkbox" id="sex-check-2" onchange="salvarCheck('sex-check-2')">
+        <span>Vou compartilhar com alguém a esperança que tenho em Jesus.</span>
+      </label>
+      <label class="check-item">
+        <input type="checkbox" id="sex-check-3" onchange="salvarCheck('sex-check-3')">
+        <span>Vou agradecer a Deus pelo cumprimento do seu propósito em Cristo.</span>
+      </label>
+      <label class="check-item">
+        <input type="checkbox" id="sex-check-4" onchange="salvarCheck('sex-check-4')">
+        <span>Vou viver este Natal com a alegria de quem faz parte da história de Deus.</span>
+      </label>
+    </div>
+
+    <p>Minha decisão pessoal:</p>
+    <textarea id="sex-dec" placeholder="Escreva sua decisão..." oninput="salvarAuto('sex-dec')"></textarea>
+    <div class="salvo-aviso" id="aviso-sex-dec"></div>
+
+    <h3>Ore</h3>
+    <div class="oracao-box">
+      <strong>Oração</strong>
+      Senhor Jesus, obrigado porque vieste ao mundo para nos salvar. Obrigado porque morreste e ressuscitaste, cumprindo o propósito do Pai. Ajuda-me a viver este Natal com a alegria de quem faz parte da tua história. Usa-me para compartilhar esta esperança com outros. Amém.
+    </div>
+  </div>
+</div>
+
+<!-- ============ ABA DE DECISÕES / DESAFIO ============ -->
+<div class="dia" id="dia-6">
+  <div class="card">
+    <h2>🌟 Desafio da Semana</h2>
+    <p>O Natal é algo que acontece todos os dias, em nossos corações, nos corações daqueles que aceitam Cristo como o Senhor de suas vidas.</p>
+    <p>Nesta semana, procure colocar em prática pelo menos uma decisão de cada dia:</p>
+    <ul class="lista-decisoes">
+      <li>Reconheça que Jesus é a luz que ilumina as trevas.</li>
+      <li>Receba e compartilhe o maior presente: Jesus Cristo.</li>
+      <li>Cresça em sabedoria, estatura e graça diante de Deus e dos homens.</li>
+      <li>Confie nas promessas de Deus, que sempre se cumprem.</li>
+      <li>Viva o Natal com a certeza de que o propósito de Deus se cumpriu em Cristo.</li>
+    </ul>
+    <p>Não se trata de uma data no calendário, mas de uma realidade que transforma vidas. Que este Natal seja diferente porque Cristo nasceu em você.</p>
+
+    <div class="contexto-box">
+      <strong>Pergunta para encerrar a semana:</strong><br>
+      O que minha família tem aprendido sobre Deus não apenas pelo que eu digo, mas também pela maneira como vivemos?
+    </div>
+
+    <p>Minha principal decisão para esta semana:</p>
+    <textarea id="desafio-dec" placeholder="Escreva sua principal decisão..." oninput="salvarAuto('desafio-dec')"></textarea>
+    <div class="salvo-aviso" id="aviso-desafio-dec"></div>
+
+    <p>Que presente quero oferecer a Jesus neste Natal?</p>
+    <textarea id="desafio-presente" placeholder="Escreva o presente que deseja oferecer..." oninput="salvarAuto('desafio-presente')"></textarea>
+    <div class="salvo-aviso" id="aviso-desafio-presente"></div>
+  </div>
+
+  <div class="card">
+    <h2>📋 Minhas Decisões da Semana</h2>
+    <p>Aqui está o resumo de todas as suas decisões e checkboxes marcados. Você pode revisá-las e orar sobre cada uma.</p>
+    <ul class="lista-decisoes" id="lista-decisoes"></ul>
+    <button class="btn btn-ouro" onclick="exportarDecisoes()">📥 Exportar como texto</button>
+    <button class="btn btn-verde" onclick="exportarTudo()">📤 Exportar TUDO (respostas + decisões)</button>
+  </div>
+</div>
+
+<!-- MODAL DE VERSÍCULOS -->
+<div class="modal-overlay" id="modal-overlay" onclick="fecharModal(event)">
+  <div class="modal" onclick="event.stopPropagation()">
+    <h3 id="modal-titulo">Versículo</h3>
+    <div class="ref" id="modal-ref"></div>
+    <div class="texto-nvi" id="modal-texto"></div>
+    <div class="pergunta" id="modal-pergunta" style="display:none;"></div>
+    <div id="modal-resposta-area" style="display:none;">
+      <label style="font-weight:700; color:var(--verde); font-size:16px; text-transform:uppercase; letter-spacing:.5px;">Sua resposta</label>
+      <textarea id="modal-resposta" placeholder="Escreva sua resposta aqui..." oninput="salvarRespostaModal()"></textarea>
+      <div class="salvo-aviso" id="aviso-modal-resposta"></div>
+    </div>
+    <button class="btn btn-fechar" onclick="fecharModal()">Fechar</button>
+  </div>
+</div>
+
+<footer>
+  <p>Nova Igreja Batista · Ministério de Meditação</p>
+  <p>O Verdadeiro Sentido do Natal — Meditação semanal de dezembro</p>
+</footer>
+
+<script>
+/* ============ NAVEGAÇÃO ============ */
+function mostrarDia(index, btn) {
+  document.querySelectorAll('.dia').forEach(d => d.classList.remove('ativo'));
+  document.getElementById('dia-' + index).classList.add('ativo');
+  document.querySelectorAll('.aba').forEach(a => a.classList.remove('ativa'));
+  btn.classList.add('ativa');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  if (index === 6) atualizarListaDecisoes();
+}
+
+/* ============ SALVAMENTO ============ */
+function salvarAuto(id) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  localStorage.setItem('natal_' + id, el.value);
+  const aviso = document.getElementById('aviso-' + id);
+  if (aviso) {
+    aviso.textContent = '✔ Salvo';
+    setTimeout(() => aviso.textContent = '', 1500);
+  }
+}
+
+function salvarCheck(id) {
+  const el = document.getElementById(id);
+  if (el) {
+    localStorage.setItem('natal_' + id, el.checked ? 'true' : 'false');
+  }
+}
+
+function carregarTudo() {
+  document.querySelectorAll('textarea, input').forEach(el => {
+    if (el.id && el.id !== 'modal-resposta') {
+      const salvo = localStorage.getItem('natal_' + el.id);
+      if (salvo !== null) {
+        if (el.type === 'checkbox') {
+          el.checked = salvo === 'true';
+        } else {
+          el.value = salvo;
+        }
+      }
+    }
+  });
+}
+
+/* ============ MODAL COM PERGUNTA E RESPOSTA ============ */
+let chaveRespostaAtual = null;
+
+function abrirVersiculo(ref, pergunta, chaveResposta) {
+  const modal = document.getElementById('modal-overlay');
+  document.getElementById('modal-titulo').textContent = '📖 ' + ref;
+  document.getElementById('modal-ref').textContent = 'Nova Versão Internacional (NVI)';
+  document.getElementById('modal-texto').textContent = versiculosNVI[ref] || 'Texto não disponível offline.';
+
+  const areaPergunta = document.getElementById('modal-pergunta');
+  const areaResposta = document.getElementById('modal-resposta-area');
+  const campoResposta = document.getElementById('modal-resposta');
+
+  if (pergunta) {
+    areaPergunta.style.display = 'block';
+    areaPergunta.textContent = '❓ ' + pergunta;
+    areaResposta.style.display = 'block';
+    chaveRespostaAtual = chaveResposta;
+    campoResposta.value = localStorage.getItem('natal_' + chaveResposta) || '';
+    document.getElementById('aviso-modal-resposta').textContent = '';
+  } else {
+    areaPergunta.style.display = 'none';
+    areaResposta.style.display = 'none';
+    chaveRespostaAtual = null;
+  }
+
+  modal.classList.add('aberto');
+}
+
+function salvarRespostaModal() {
+  if (!chaveRespostaAtual) return;
+  const campo = document.getElementById('modal-resposta');
+  localStorage.setItem('natal_' + chaveRespostaAtual, campo.value);
+  const aviso = document.getElementById('aviso-modal-resposta');
+  aviso.textContent = '✔ Salvo';
+  setTimeout(() => aviso.textContent = '', 1500);
+}
+
+function fecharModal(event) {
+  if (event && event.target !== event.currentTarget && event.target.className !== 'btn btn-fechar') return;
+  document.getElementById('modal-overlay').classList.remove('aberto');
+}
+
+/* ============ LISTA DE DECISÕES ============ */
+function atualizarListaDecisoes() {
+  const lista = document.getElementById('lista-decisoes');
+  lista.innerHTML = '';
+
+  const decisoesMap = {
+    'int-dec': 'Introdução - O Natal que muda vidas',
+    'seg-dec': 'Segunda - O povo que andava em trevas viu uma grande luz',
+    'ter-dec': 'Terça - Natal: nós temos o maior presente',
+    'qua-dec': 'Quarta - O menino crescia e se fortalecia',
+    'qui-dec': 'Quinta - Deus cumpriu suas promessas',
+    'sex-dec': 'Sexta - Deus cumpriu seu propósito',
+    'desafio-dec': 'Desafio da Semana - Minha principal decisão',
+    'desafio-presente': 'Desafio - Presente que quero oferecer a Jesus'
+  };
+
+  let temAlgo = false;
+
+  for (const [id, nome] of Object.entries(decisoesMap)) {
+    const valor = localStorage.getItem('natal_' + id);
+    if (valor && valor.trim() !== '') {
+      temAlgo = true;
+      const li = document.createElement('li');
+      li.innerHTML = `<strong>${nome}:</strong><br>${valor.replace(/\n/g, '<br>')}`;
+      lista.appendChild(li);
+    }
+  }
+
+  const checksMap = {
+    'int-check-1': 'Introdução - Ler Lucas 1 e 2 durante a semana',
+    'int-check-2': 'Introdução - Ouvir músicas com a mensagem verdadeira do Natal',
+    'int-check-3': 'Introdução - Enviar mensagens natalinas que apontem para Cristo',
+    'int-check-4': 'Introdução - Falar para alguém as boas-novas',
+    'seg-check-1': 'Segunda - Separar tempo para ler Lucas 1 e 2',
+    'seg-check-2': 'Segunda - Refletir sobre que presente oferecer a Jesus',
+    'seg-check-3': 'Segunda - Buscar forma concreta de ajudar alguém necessitado',
+    'seg-check-4': 'Segunda - Examinar a vida e afastar-se das trevas',
+    'ter-check-1': 'Terça - Agradecer a Deus pelo presente que é Jesus',
+    'ter-check-2': 'Terça - Compartilhar a boa notícia do nascimento de Jesus',
+    'ter-check-3': 'Terça - Refletir sobre o que oferecer a Jesus',
+    'ter-check-4': 'Terça - Ler a história do nascimento de Jesus com a família',
+    'qua-check-1': 'Quarta - Dedicar tempo diário à leitura da Palavra',
+    'qua-check-2': 'Quarta - Buscar crescer em sabedoria nas decisões',
+    'qua-check-3': 'Quarta - Pedir a Deus que ajude a crescer em graça',
+    'qua-check-4': 'Quarta - Investir em crescimento espiritual',
+    'qui-check-1': 'Quinta - Agradecer pela fidelidade de Deus',
+    'qui-check-2': 'Quinta - Confiar mais nas promessas de Deus',
+    'qui-check-3': 'Quinta - Ler as profecias messiânicas',
+    'qui-check-4': 'Quinta - Ser fiel nas promessas que faço',
+    'sex-check-1': 'Sexta - Celebrar o Natal com a certeza da ressurreição',
+    'sex-check-2': 'Sexta - Compartilhar a esperança em Jesus',
+    'sex-check-3': 'Sexta - Agradecer pelo cumprimento do propósito em Cristo',
+    'sex-check-4': 'Sexta - Viver o Natal com alegria'
+  };
+
+  for (const [id, nome] of Object.entries(checksMap)) {
+    if (localStorage.getItem('natal_' + id) === 'true') {
+      temAlgo = true;
+      const li = document.createElement('li');
+      li.innerHTML = `✅ <strong>${nome}</strong>`;
+      lista.appendChild(li);
+    }
+  }
+
+  if (!temAlgo) {
+    lista.innerHTML = '<li>Nenhuma decisão registrada ainda. Comece a meditar e suas decisões aparecerão aqui.</li>';
+  }
+}
+
+function exportarDecisoes() {
+  let texto = 'MINHAS DECISÕES – O VERDADEIRO SENTIDO DO NATAL\n' + '='.repeat(60) + '\n\n';
+
+  const decisoesMap = {
+    'int-dec': 'INTRODUÇÃO - O Natal que muda vidas',
+    'seg-dec': 'SEGUNDA - O povo que andava em trevas viu uma grande luz',
+    'ter-dec': 'TERÇA - Natal: nós temos o maior presente',
+    'qua-dec': 'QUARTA - O menino crescia e se fortalecia',
+    'qui-dec': 'QUINTA - Deus cumpriu suas promessas',
+    'sex-dec': 'SEXTA - Deus cumpriu seu propósito',
+    'desafio-dec': 'DESAFIO DA SEMANA - Minha principal decisão',
+    'desafio-presente': 'DESAFIO - Presente que quero oferecer a Jesus'
+  };
+
+  for (const [id, nome] of Object.entries(decisoesMap)) {
+    const valor = localStorage.getItem('natal_' + id) || '(sem decisão)';
+    texto += nome + '\n' + '-'.repeat(40) + '\n' + valor + '\n\n';
+  }
+
+  texto += '\nCHECKBOXES MARCADOS:\n' + '-'.repeat(40) + '\n';
+  const checksMap = {
+    'int-check-1': 'Introdução - Ler Lucas 1 e 2 durante a semana',
+    'int-check-2': 'Introdução - Ouvir músicas com a mensagem verdadeira do Natal',
+    'int-check-3': 'Introdução - Enviar mensagens natalinas que apontem para Cristo',
+    'int-check-4': 'Introdução - Falar para alguém as boas-novas',
+    'seg-check-1': 'Segunda - Separar tempo para ler Lucas 1 e 2',
+    'seg-check-2': 'Segunda - Refletir sobre que presente oferecer a Jesus',
+    'seg-check-3': 'Segunda - Buscar forma concreta de ajudar alguém necessitado',
+    'seg-check-4': 'Segunda - Examinar a vida e afastar-se das trevas',
+    'ter-check-1': 'Terça - Agradecer a Deus pelo presente que é Jesus',
+    'ter-check-2': 'Terça - Compartilhar a boa notícia do nascimento de Jesus',
+    'ter-check-3': 'Terça - Refletir sobre o que oferecer a Jesus',
+    'ter-check-4': 'Terça - Ler a história do nascimento de Jesus com a família',
+    'qua-check-1': 'Quarta - Dedicar tempo diário à leitura da Palavra',
+    'qua-check-2': 'Quarta - Buscar crescer em sabedoria nas decisões',
+    'qua-check-3': 'Quarta - Pedir a Deus que ajude a crescer em graça',
+    'qua-check-4': 'Quarta - Investir em crescimento espiritual',
+    'qui-check-1': 'Quinta - Agradecer pela fidelidade de Deus',
+    'qui-check-2': 'Quinta - Confiar mais nas promessas de Deus',
+    'qui-check-3': 'Quinta - Ler as profecias messiânicas',
+    'qui-check-4': 'Quinta - Ser fiel nas promessas que faço',
+    'sex-check-1': 'Sexta - Celebrar o Natal com a certeza da ressurreição',
+    'sex-check-2': 'Sexta - Compartilhar a esperança em Jesus',
+    'sex-check-3': 'Sexta - Agradecer pelo cumprimento do propósito em Cristo',
+    'sex-check-4': 'Sexta - Viver o Natal com alegria'
+  };
+  for (const [id, nome] of Object.entries(checksMap)) {
+    if (localStorage.getItem('natal_' + id) === 'true') {
+      texto += `[X] ${nome}\n`;
+    }
+  }
+
+  const blob = new Blob([texto], { type: 'text/plain;charset=utf-8' });
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(blob);
+  link.download = 'minhas-decisoes-natal.txt';
+  link.click();
+}
+
+function exportarTudo() {
+  let texto = 'MINHA MEDITAÇÃO COMPLETA – O VERDADEIRO SENTIDO DO NATAL\n' + '='.repeat(70) + '\n\n';
+
+  document.querySelectorAll('textarea, input[type="text"]').forEach(el => {
+    if (el.id) {
+      const valor = localStorage.getItem('natal_' + el.id);
+      if (valor && valor.trim() !== '') {
+        texto += `[${el.id}]: ${valor}\n`;
+      }
+    }
+  });
+
+  texto += '\nCHECKBOXES:\n' + '-'.repeat(30) + '\n';
+  document.querySelectorAll('input[type="checkbox"]').forEach(el => {
+    if (localStorage.getItem('natal_' + el.id) === 'true') {
+      const label = el.nextElementSibling ? el.nextElementSibling.textContent : el.id;
+      texto += `[X] ${label}\n`;
+    }
+  });
+
+  const blob = new Blob([texto], { type: 'text/plain;charset=utf-8' });
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(blob);
+  link.download = 'meditacao-completa-natal.txt';
+  link.click();
+}
+
+/* ============ TEXTOS BÍBLICOS NVI ============ */
+const versiculosNVI = {
+  'Lucas 1.26-38': 'No sexto mês, Deus enviou o anjo Gabriel a Nazaré, cidade da Galileia, a uma virgem prometida em casamento a um homem chamado José, descendente de Davi. O nome da virgem era Maria. O anjo, aproximando-se dela, disse: "Alegre-se, agraciada! O Senhor está com você!" Maria ficou perturbada com essas palavras e perguntou o que significaria essa saudação. O anjo respondeu: "Não tenha medo, Maria; você foi agraciada por Deus! Você ficará grávida e dará à luz um filho, e lhe porá o nome de Jesus. Ele será grande e será chamado Filho do Altíssimo. O Senhor Deus lhe dará o trono de Davi, seu pai, e ele reinará para sempre sobre o povo de Jacó; seu Reino jamais terá fim". Perguntou Maria ao anjo: "Como acontecerá isso, se sou virgem?" O anjo respondeu: "O Espírito Santo virá sobre você, e o poder do Altíssimo a cobrirá com a sua sombra. Assim, aquele que há de nascer será chamado Santo, Filho de Deus. Também Isabel, sua parenta, terá um filho na velhice; aquela que diziam ser estéril está no sexto mês de gestação. Pois nada é impossível para Deus". Respondeu Maria: "Sou serva do Senhor; que aconteça comigo conforme a tua palavra". Então o anjo a deixou.',
+  'Lucas 2.1-20': 'Naqueles dias César Augusto publicou um decreto ordenando o recenseamento de todo o império romano. Este foi o primeiro recenseamento feito quando Quirino era governador da Síria. E todos iam registrar-se cada um na sua própria cidade. José também subiu da Galileia, da cidade de Nazaré, para a Judeia, à cidade de Davi chamada Belém, por ser ele da casa e da linhagem de Davi, a fim de registrar-se com Maria, sua mulher, que estava grávida. Enquanto estavam ali, chegou a hora de ela dar à luz, e teve o seu filho primogênito. Envolveu-o em panos e o colocou numa manjedoura, porque não havia lugar para eles na hospedaria. Havia pastores que estavam nos campos próximos, cuidando de seus rebanhos durante a noite. Um anjo do Senhor apareceu a eles, e a glória do Senhor os envolveu em luz, e eles ficaram com muito medo. O anjo, porém, lhes disse: "Não tenham medo. Estou lhes trazendo boas novas de grande alegria, que são para todo o povo: hoje, na cidade de Davi, nasceu para vocês um Salvador, que é Cristo, o Senhor. Isto lhes servirá de sinal: vocês encontrarão um recém-nascido envolto em panos e deitado numa manjedoura". De repente, apareceu junto ao anjo grande multidão do exército celestial, louvando a Deus e dizendo: "Glória a Deus nas alturas, e paz na terra aos homens aos quais ele concede o seu favor". Quando os anjos os deixaram e foram para o céu, os pastores disseram uns aos outros: "Vamos a Belém ver este acontecimento que o Senhor nos revelou". Então correram para lá e encontraram Maria e José, e o bebê deitado na manjedoura. Depois de o verem, contaram a todos o que lhes tinha sido dito a respeito daquele menino. Todos os que ouviram ficaram admirados com o que os pastores lhes contaram. Maria, porém, guardava todas essas coisas e refletia nelas em seu coração. Os pastores voltaram glorificando e louvando a Deus por tudo o que tinham visto e ouvido, conforme lhes tinha sido dito.',
+  'Isaías 9.6-7': 'Porque um menino nos nasceu, um filho nos foi dado, e o governo está sobre os seus ombros. E ele será chamado Maravilhoso Conselheiro, Deus Poderoso, Pai Eterno, Príncipe da Paz. Ele estenderá o seu domínio, e haverá paz sem fim sobre o trono de Davi e sobre o seu reino, estabelecido e mantido com justiça e retidão, desde agora e para sempre. O zelo do Senhor dos Exércitos fará isso.',
+  'Isaías 7.14': 'Por isso o Senhor mesmo lhes dará um sinal: a virgem ficará grávida e dará à luz um filho, e o chamará Emanuel.',
+  'Miqueias 5.2': 'Mas tu, Belém-Efrata, embora sejas pequena entre os clãs de Judá, de ti virá para mim aquele que será o governante sobre Israel. Suas origens estão no passado distante, em tempos antigos.',
+  'Mateus 1.18-25': 'Foi assim o nascimento de Jesus Cristo: Maria, sua mãe, estava prometida em casamento a José, mas, antes que se unissem, achou-se grávida pelo Espírito Santo. Por ser José, seu marido, um homem justo, e não querendo expô-la à desonra pública, pretendia anular o casamento secretamente. Mas, depois de ter pensado nisso, apareceu-lhe um anjo do Senhor em sonho e disse: "José, filho de Davi, não tema receber Maria como sua esposa, pois o que nela foi gerado procede do Espírito Santo. Ela dará à luz um filho, e você deverá dar-lhe o nome de Jesus, porque ele salvará o seu povo dos seus pecados". Tudo isso aconteceu para que se cumprisse o que o Senhor dissera pelo profeta: "A virgem ficará grávida e dará à luz um filho, e lhe chamarão Emanuel", que significa "Deus conosco". Ao acordar, José fez o que o anjo do Senhor lhe tinha ordenado e recebeu Maria como sua esposa. Mas não teve relações com ela enquanto ela não deu à luz um filho. E ele lhe pôs o nome de Jesus.',
+  'João 1.1-16': 'No princípio era aquele que é a Palavra. Ele estava com Deus, e era Deus. Ele estava com Deus no princípio. Todas as coisas foram feitas por intermédio dele; sem ele, nada do que existe teria sido feito. Nele estava a vida, e esta era a luz dos homens. A luz brilha nas trevas, e as trevas não a derrotaram. Surgiu um homem enviado por Deus, chamado João. Ele veio como testemunha, para testificar acerca da luz, a fim de que por meio dele todos os homens cressem. Ele próprio não era a luz, mas veio como testemunha da luz. Estava chegando ao mundo a verdadeira luz, que ilumina todos os homens. Aquele que é a Palavra estava no mundo, e o mundo foi feito por intermédio dele, mas o mundo não o reconheceu. Veio para o que era seu, mas os seus não o receberam. Contudo, aos que o receberam, aos que creram em seu nome, deu-lhes o direito de se tornarem filhos de Deus, os quais não nasceram por descendência natural, nem pela vontade da carne nem pela vontade de algum homem, mas nasceram de Deus. Aquele que é a Palavra tornou-se carne e viveu entre nós. Vimos a sua glória, glória como do Unigênito vindo do Pai, cheio de graça e de verdade. João dá testemunho dele. Ele exclama: "Este é aquele de quem eu falei: Aquele que vem depois de mim é superior a mim, porque já existia antes de mim". Todos recebemos da sua plenitude, graça sobre graça.',
+  'João 3.19-21': 'Este é o julgamento: a luz veio ao mundo, mas os homens amaram as trevas, e não a luz, porque as suas obras eram más. Quem pratica o mal odeia a luz e não se aproxima da luz, temendo que as suas obras sejam manifestas. Mas quem pratica a verdade vem para a luz, para que se veja claramente que as suas obras são realizadas por intermédio de Deus.',
+  'João 8.12': 'Falando novamente ao povo, Jesus disse: "Eu sou a luz do mundo. Quem me segue, nunca andará em trevas, mas terá a luz da vida".',
+  'Romanos 12.1-2': 'Portanto, irmãos, rogo-lhes pelas misericórdias de Deus que se ofereçam em sacrifício vivo, santo e agradável a Deus; este é o culto racional de vocês. Não se amoldem ao padrão deste mundo, mas transformem-se pela renovação da sua mente, para que sejam capazes de experimentar e comprovar a boa, agradável e perfeita vontade de Deus.',
+  'Lucas 2.8-14': 'Havia pastores que estavam nos campos próximos, cuidando de seus rebanhos durante a noite. Um anjo do Senhor apareceu a eles, e a glória do Senhor os envolveu em luz, e eles ficaram com muito medo. O anjo, porém, lhes disse: "Não tenham medo. Estou lhes trazendo boas novas de grande alegria, que são para todo o povo: hoje, na cidade de Davi, nasceu para vocês um Salvador, que é Cristo, o Senhor. Isto lhes servirá de sinal: vocês encontrarão um recém-nascido envolto em panos e deitado numa manjedoura". De repente, apareceu junto ao anjo grande multidão do exército celestial, louvando a Deus e dizendo: "Glória a Deus nas alturas, e paz na terra aos homens aos quais ele concede o seu favor".',
+  'Mateus 2.1-12': 'Depois que Jesus nasceu em Belém da Judeia, nos dias do rei Herodes, magos vindos do Oriente chegaram a Jerusalém e perguntaram: "Onde está o recém-nascido rei dos judeus? Vimos a sua estrela no Oriente e viemos adorá-lo". Quando o rei Herodes ouviu isso, ficou perturbado, e com ele toda a Jerusalém. Tendo reunido todos os chefes dos sacerdotes do povo e os mestres da lei, perguntou-lhes onde deveria nascer o Cristo. E eles responderam: "Em Belém da Judeia; pois assim escreveu o profeta: ‘Mas tu, Belém, da terra de Judá, de forma alguma és a menor entre as principais cidades de Judá; pois de ti virá o líder que, como pastor, conduzirá Israel, o meu povo’". Então Herodes chamou os magos secretamente e informou-se com eles a respeito do tempo exato em que a estrela tinha aparecido. Enviou-os a Belém e disse: "Vão informar-se com exatidão sobre o menino. Logo que o encontrarem, avisem-me, para que eu também vá adorá-lo". Depois de ouvirem o rei, eles seguiram o seu caminho, e a estrela que tinham visto no Oriente foi adiante deles, até que finalmente parou sobre o lugar onde estava o menino. Quando tornaram a ver a estrela, encheram-se de júbilo. Ao entrarem na casa, viram o menino com Maria, sua mãe, e, prostrando-se, o adoraram. Então abriram os seus tesouros e lhe deram presentes: ouro, incenso e mirra. E, tendo sido advertidos em sonho para não voltarem a Herodes, retornaram a sua terra por outro caminho.',
+  'Lucas 2.15-20': 'Quando os anjos os deixaram e foram para o céu, os pastores disseram uns aos outros: "Vamos a Belém ver este acontecimento que o Senhor nos revelou". Então correram para lá e encontraram Maria e José, e o bebê deitado na manjedoura. Depois de o verem, contaram a todos o que lhes tinha sido dito a respeito daquele menino. Todos os que ouviram ficaram admirados com o que os pastores lhes contaram. Maria, porém, guardava todas essas coisas e refletia nelas em seu coração. Os pastores voltaram glorificando e louvando a Deus por tudo o que tinham visto e ouvido, conforme lhes tinha sido dito.',
+  'João 3.16': 'Porque Deus tanto amou o mundo que deu o seu Filho Unigênito, para que todo o que nele crer não pereça, mas tenha a vida eterna.',
+  'Romanos 6.23': 'Pois o salário do pecado é a morte, mas o dom gratuito de Deus é a vida eterna em Cristo Jesus, nosso Senhor.',
+  'Lucas 2.40': 'O menino crescia e se fortalecia, enchendo-se de sabedoria; e a graça de Deus estava sobre ele.',
+  'Lucas 2.52': 'Jesus ia crescendo em sabedoria, estatura e graça diante de Deus e dos homens.',
+  '1 Samuel 2.26': 'E o menino Samuel ia crescendo em estatura e em graça diante do Senhor e dos homens.',
+  'Provérbios 3.1-8': 'Meu filho, não se esqueça da minha lei, mas guarde no coração os meus mandamentos, pois eles prolongarão a sua vida por muitos anos e lhe darão prosperidade e paz. Que o amor e a fidelidade jamais o abandonem; atenaz-os no pescoço, escreva-os na tábua do seu coração. Assim você encontrará favor e boa reputação diante de Deus e dos homens. Confie no Senhor de todo o seu coração e não se apoie em seu próprio entendimento; reconheça o Senhor em todos os seus caminhos, e ele endireitará as suas veredas. Não seja sábio aos seus próprios olhos; tema ao Senhor e evite o mal. Isso lhe dará saúde ao corpo e vigor aos ossos.',
+  '2 Pedro 3.18': 'Antes, cresçam na graça e no conhecimento de nosso Senhor e Salvador Jesus Cristo. A ele seja a glória, agora e para sempre! Amém.',
+  'Efésios 4.11-16': 'E ele designou alguns para apóstolos, outros para profetas, outros para evangelistas, e outros para pastores e mestres, com o fim de preparar os santos para a obra do ministério, para que o corpo de Cristo seja edificado, até que todos alcancemos a unidade da fé e do conhecimento do Filho de Deus, e cheguemos à maturidade, atingindo a medida da plenitude de Cristo. O propósito é que não sejamos mais como crianças, levados de um lado para outro pelas ondas, nem jogados para cá e para lá por todo vento de doutrina e pela astúcia e esperteza de homens que induzem ao erro. Antes, seguindo a verdade em amor, cresçamos em tudo naquele que é a cabeça, Cristo. Por meio dele, todo o corpo, bem ajustado e ligado pelo auxílio de todas as juntas, cresce e edifica-se a si mesmo em amor, na medida em que cada parte realiza a sua função.',
+  'Jeremias 31.15': 'Assim diz o Senhor: "Ouve-se uma voz em Ramá, pranto e amargo choro; é Raquel que chora por seus filhos e recusa ser consolada, porque os seus filhos já não existem".',
+  'Oseias 11.1': 'Quando Israel era menino, eu o amei, e do Egito chamei o meu filho.',
+  'Mateus 2.13-18': 'Depois que partiram, um anjo do Senhor apareceu a José em sonho e disse-lhe: "Levante-se, tome o menino e sua mãe, e fuja para o Egito. Fique lá até que eu lhe diga, pois Herodes vai procurar o menino para matá-lo". Então ele se levantou, tomou o menino e sua mãe durante a noite, e partiu para o Egito, onde ficou até a morte de Herodes. E assim se cumpriu o que o Senhor tinha dito pelo profeta: "Do Egito chamei o meu filho". Quando Herodes percebeu que havia sido enganado pelos magos, ficou furioso e ordenou que matassem todos os meninos de dois anos para baixo, em Belém e nas proximidades, de acordo com a informação que havia obtido dos magos. Então se cumpriu o que fora dito pelo profeta Jeremias: "Ouviu-se uma voz em Ramá, choro e grande lamentação; é Raquel que chora por seus filhos e recusa ser consolada, porque já não existem".',
+  'Salmos 16.10': 'Porque tu não me abandonarás no sepulcro, nem permitirás que o teu santo sofra decomposição.',
+  'Mateus 28.6': 'Ele não está aqui; ressuscitou, como tinha dito. Venham ver o lugar onde ele jazia.',
+  'Zacarias 9.9': 'Alegre-se muito, cidade de Sião! Exulte, Jerusalém! Eis que o seu rei vem a você, justo e vitorioso, humilde e montado num jumento, um jumentinho, cria de jumenta.',
+  'Isaías 53.7': 'Ele foi oprimido e afligido, contudo não abriu a sua boca; como um cordeiro foi levado para o matadouro, e como uma ovelha que diante de seus tosquiadores fica calada, ele não abriu a sua boca.',
+  '1 João 4.1-3': 'Amados, não creiam em qualquer espírito, mas examinem os espíritos para ver se eles procedem de Deus, porque muitos falsos profetas têm saído pelo mundo. Vocês podem reconhecer o Espírito de Deus deste modo: todo espírito que confessa que Jesus Cristo veio em carne procede de Deus; mas todo espírito que não confessa a Jesus não procede de Deus. Esse é o espírito do anticristo, acerca do qual vocês ouviram que está vindo, e agora já está no mundo.',
+  '1 João 5.20': 'Sabemos também que o Filho de Deus veio e nos deu entendimento, para que conheçamos aquele que é o Verdadeiro. E nós estamos naquele que é o Verdadeiro, em seu Filho Jesus Cristo. Este é o verdadeiro Deus e a vida eterna.'
+};
+
+/* ============ INICIALIZAÇÃO ============ */
+window.onload = function() {
+  carregarTudo();
+};
+
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') {
+    document.getElementById('modal-overlay').classList.remove('aberto');
+  }
+});
+</script>
+
+</body>
+</html>

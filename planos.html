@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meditação Interativa - Os Planos de Deus para Nossa Vida</title>
+<style>
+  :root {
+    --verde: #3d5a4c;
+    --verde-claro: #5b7a68;
+    --verde-suave: #e8efe9;
+    --grafite: #2e3532;
+    --grafite-claro: #55605b;
+    --areia: #f4f1ea;
+    --areia-escura: #e6e0d4;
+    --terracota: #a2674c;
+    --terracota-suave: #f3e6df;
+    --fundo: #faf9f6;
+    --card: #ffffff;
+    --texto: #2e3532;
+    --borda: #d8d3c8;
+    --sombra: rgba(46, 53, 50, .08);
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+    font-size: 20px;
+    line-height: 1.7;
+    background: var(--fundo);
+    color: var(--texto);
+    margin: 0;
+    padding: 0 12px 100px;
+  }
+  header {
+    background: linear-gradient(135deg, #3d5a4c 0%, #2e3532 100%);
+    color: #f4f1ea;
+    padding: 30px 16px 26px;
+    text-align: center;
+    border-radius: 0 0 18px 18px;
+    margin: 0 -12px 24px;
+    box-shadow: 0 3px 14px rgba(46,53,50,.18);
+  }
+  header h1 { margin: 0 0 8px; font-size: 26px; letter-spacing: .4px; font-weight: 600; }
+  header p { margin: 4px 0; font-size: 18px; opacity: .9; font-weight: 300; }
+
+  .abas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    margin-bottom: 22px;
+    position: sticky;
+    top: 0;
+    background: var(--fundo);
+    padding: 10px 0;
+    z-index: 50;
+  }
+  .aba {
+    background: #fff;
+    border: 2px solid var(--borda);
+    color: var(--grafite);
+    padding: 11px 18px;
+    font-size: 16px;
+    font-weight: 600;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: .2s;
+  }
+  .aba:hover { background: var(--verde-suave); border-color: var(--verde-claro); }
+  .aba.ativa { background: var(--verde); color: #fff; border-color: var(--verde); }
+
+  .dia { display: none; animation: fade .3s; }
+  .dia.ativo { display: block; }
+  @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+
+  .card {
+    background: var(--card);
+    border-radius: 14px;
+    padding: 26px;
+    margin-bottom: 22px;
+    box-shadow: 0 1px 6px var(--sombra);
+    border: 1px solid var(--areia-escura);
+    border-top: 4px solid var(--verde);
+  }
+  .card.destaque { border-top-color: var(--verde); }
+  .card h2 {
+    font-size: 22px;
+    color: var(--verde);
+    margin: 0 0 16px;
+    border-bottom: 1px solid var(--areia-escura);
+    padding-bottom: 12px;
+    font-weight: 600;
+  }
+  .card h3 {
+    font-size: 20px;
+    color: var(--grafite);
+    margin-top: 28px;
+    margin-bottom: 10px;
+    font-weight: 600;
+    letter-spacing: .2px;
+  }
+
+  .versiculo-chave {
+    font-style: italic;
+    background: var(--verde-suave);
+    border-left: 4px solid var(--verde-claro);
+    padding: 16px 20px;
+    border-radius: 8px;
+    margin: 14px 0;
+    font-size: 18px;
+    color: var(--grafite);
+    line-height: 1.65;
+  }
+  .versiculo-chave .rotulo {
+    display: block;
+    font-style: normal;
+    font-weight: 700;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--verde-claro);
+    margin-bottom: 6px;
+  }
+
+  .contexto-box { background: var(--areia); border-left: 4px solid var(--terracota); padding: 16px 18px; border-radius: 8px; margin: 16px 0; font-size: 18px; }
+  .contexto-box strong { color: var(--terracota); }
+  .oracao-box { background: var(--verde-suave); border-left: 4px solid var(--verde-claro); padding: 18px 22px; border-radius: 10px; margin: 16px 0; font-size: 18px; color: var(--grafite); }
+  .oracao-box strong { color: var(--verde); display: block; margin-bottom: 8px; font-size: 14px; text-transform: uppercase; letter-spacing: 1px; }
+
+  textarea, input[type="text"] {
+    width: 100%;
+    font-family: inherit;
+    font-size: 18px;
+    padding: 12px;
+    border: 1.5px solid var(--borda);
+    border-radius: 8px;
+    background: #fff;
+    resize: vertical;
+    min-height: 60px;
+    margin-top: 6px;
+    transition: border-color .2s;
+  }
+  textarea:focus, input:focus {
+    outline: none;
+    border-color: var(--verde-claro);
+    box-shadow: 0 0 0 3px rgba(91,122,104,.15);
+  }
+  .salvo-aviso {
+    font-size: 14px;
+    color: var(--verde-claro);
+    margin-top: 4px;
+    height: 18px;
+    font-weight: 600;
+  }
+
+  .versiculo-btn {
+    display: block;
+    width: 100%;
+    background: #fff;
+    color: var(--grafite);
+    border: 1.5px solid var(--borda);
+    padding: 12px 18px;
+    margin: 8px 0;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 17px;
+    font-weight: 600;
+    transition: .2s;
+    text-align: left;
+  }
+  .versiculo-btn:hover { background: var(--verde-suave); border-color: var(--verde-claro); color: var(--verde); }
+
+  .btn {
+    background: var(--verde);
+    color: #fff;
+    border: none;
+    padding: 12px 24px;
+    font-size: 17px;
+    font-weight: 600;
+    border-radius: 10px;
+    cursor: pointer;
+    margin: 8px 8px 8px 0;
+    transition: .2s;
+  }
+  .btn:hover { background: var(--grafite); }
+  .btn-verde { background: var(--verde-claro); }
+  .btn-verde:hover { background: var(--verde); }
+  .btn-limpar { background: #9ca3a0; }
+  .btn-limpar:hover { background: #7a827e; }
+  .btn-ouro { background: var(--terracota); }
+  .btn-ouro:hover { background: #86533c; }
+
+  .feedback { font-size: 17px; font-weight: 600; margin-top: 10px; min-height: 30px; }
+  .feedback.ok { color: var(--verde); }
+  .feedback.erro { color: var(--terracota); }
+
+  .memoriza-area { background: var(--areia); border: 1.5px dashed var(--verde-claro); border-radius: 10px; padding: 20px; margin: 14px 0; }
+  .memoriza-frase { font-size: 19px; line-height: 2.6; margin-bottom: 14px; color: var(--grafite); }
+  .lacuna {
+    display: inline-block;
+    width: 90px;
+    border: none;
+    border-bottom: 2px solid var(--terracota);
+    background: #fff;
+    font-size: 18px;
+    padding: 4px 6px;
+    margin: 0 4px;
+    text-align: center;
+    font-weight: 700;
+    color: var(--verde);
+    border-radius: 4px 4px 0 0;
+  }
+  .lacuna.larga { width: 150px; }
+  .lacuna.curta { width: 55px; }
+  .lacuna:focus { outline: none; background: #fffef9; box-shadow: 0 2px 6px rgba(162,103,76,.2); }
+  .lacuna.correta { border-bottom-color: var(--verde); background: #e3efe6; color: var(--verde); }
+  .lacuna.errada { border-bottom-color: var(--terracota); background: #f7e7e0; color: var(--terracota); }
+  .placar {
+    background: var(--grafite);
+    color: var(--areia);
+    padding: 9px 20px;
+    border-radius: 8px;
+    font-size: 17px;
+    font-weight: 600;
+    display: inline-block;
+    margin: 10px 0;
+    letter-spacing: .3px;
+  }
+
+  .check-group { margin: 12px 0; display: flex; flex-direction: column; gap: 10px; }
+  .check-item { display: flex; align-items: flex-start; gap: 12px; background: #fff; padding: 13px 15px; border-radius: 8px; border: 1.5px solid var(--borda); cursor: pointer; transition: .2s; font-size: 18px; }
+  .check-item:hover { border-color: var(--verde-claro); background: var(--verde-suave); }
+  .check-item input[type="checkbox"] { width: 22px; height: 22px; margin-top: 4px; cursor: pointer; accent-color: var(--verde); flex-shrink: 0; }
+
+  .lista-decisoes { list-style: none; padding: 0; }
+  .lista-decisoes li { background: var(--areia); border-left: 4px solid var(--terracota); padding: 14px 18px; margin-bottom: 12px; border-radius: 8px; font-size: 17px; }
+
+  .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(46,53,50,.7); z-index: 999; justify-content: center; align-items: center; padding: 16px; }
+  .modal-overlay.aberto { display: flex; }
+  .modal { background: #fff; border-radius: 14px; max-width: 720px; width: 100%; max-height: 85vh; overflow-y: auto; padding: 30px; box-shadow: 0 12px 40px rgba(46,53,50,.3); }
+  .modal h3 { margin-top: 0; color: var(--verde); border-bottom: 2px solid var(--areia-escura); padding-bottom: 12px; font-size: 22px; }
+  .modal .texto-nvi { font-size: 20px; line-height: 1.8; color: var(--grafite); }
+  .modal .ref { font-weight: 600; color: var(--terracota); margin-bottom: 14px; font-size: 15px; text-transform: uppercase; letter-spacing: .5px; }
+  .modal .pergunta { background: var(--verde-suave); border-left: 4px solid var(--verde-claro); padding: 14px 18px; border-radius: 8px; margin: 18px 0; font-size: 18px; font-weight: 600; color: var(--verde); }
+  .modal .btn-fechar { background: var(--grafite); margin-top: 18px; }
+  .modal .btn-fechar:hover { background: #1d2320; }
+
+  footer { text-align: center; color: #8a938e; font-size: 14px; margin-top: 30px; padding: 20px; border-top: 1px solid var(--borda); }
+  footer p { margin: 4px 0; }
+
+  @media (max-width: 600px) {
+    body { font-size: 18px; }
+    .aba { font-size: 14px; padding: 10px 12px; }
+    .lacuna { width: 65px; }
+    .lacuna.larga { width: 110px; }
+    .lacuna.curta { width: 45px; }
+    .card h2 { font-size: 20px; }
+    .card { padding: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>📋 Os Planos de Deus para Nossa Vida</h1>
+  <p>Meditação 5 · Uma semana para refletir sobre os planos de Deus</p>
+</header>
+
+<div class="abas">
+  <button class="aba ativa" onclick="mostrarDia(0, this)">Segunda</button>
+  <button class="aba" onclick="mostrarDia(1, this)">Terça</button>
+  <button class="aba" onclick="mostrarDia(2, this)">Quarta</button>
+  <button class="aba" onclick="mostrarDia(3, this)">Quinta</button>
+  <button class="aba" onclick="mostrarDia(4, this)">Sexta</button>
+  <button class="aba" onclick="mostrarDia(5, this)">📋 Decisões</button>
+</div>
+
+<!-- ============ MEDITAÇÃO 1 ============ -->
+<div class="dia ativo" id="dia-0">
+  <div class="card destaque">
+    <h2>Meditação 1 – Deus quer que façamos planos</h2>
+
+    <div class="versiculo-chave">
+      <span class="rotulo">Leia em voz alta · Provérbios 4:26</span>
+      “Veja bem por onde anda, e os seus passos serão seguros.”
+    </div>
+
+    <h3>Leia atentamente</h3>
+    <p>Você já colocou em prática todos os seus planos para o ano? Ou será que você não fez plano nenhum? Ou fez e não sabe como realizar? Nesta semana iremos aprender o que Deus diz e pensa sobre nossos planos. É evidente nas escrituras que o Pai gosta que sejamos pessoas que planejam o que fazem, que planejam coisas boas e que O colocam em primeiro lugar em seus planos. Deus quer que façamos planos, pois o cristão deve ser uma pessoa controlada e consciente, que sabe aonde quer chegar.</p>
+    <p>É verdade que o futuro pertence a Deus e que não devemos estar ansiosos e preocupados com o dia de amanhã. Entretanto, quem disse que fazer planos para o futuro viola estes princípios? De jeito nenhum. Quem faz planos é uma pessoa inteligente e cheia de sabedoria. O apóstolo Paulo, segundo os seus relatos, era uma pessoa que fazia muitos planos e lutava por eles. Assim também devemos ser.</p>
+    <p>Quando não fazemos planos para a vida ficamos sem orientação e acabamos fazendo o mínimo de coisas que teríamos capacidade de fazer. O mínimo na vida é comer banana e beber água, medíocre é o que só faz o mínimo. Como o versículo de hoje nos ensina, devemos pensar (planejar) bem no que vamos fazer. Ou seja, devemos ter alvos e ser conhecedores dos recursos e do caminho para se chegar a eles.</p>
+    <p>Desta forma, se formos inteligentes e tivermos Deus no comando dos nossos planos (como vamos aprender nos próximos dias), eles darão certo. Ou seja, aquilo que você faz de alvo, fica muito mais fácil de ser alcançado. Só por fazer planos, uma pessoa já pode ser considerada inteligente. Não deixe os anos se passarem vivendo uma “vidinha” sem graça, pois fomos chamados para uma vida abundante no Senhor. Pense nisto!</p>
+
+    <h3>Minhas observações sobre o texto</h3>
+    <p>Registre suas descobertas, dúvidas, palavras importantes e observações sobre o texto lido.</p>
+    <textarea id="m1-obs" placeholder="Suas observações..." oninput="salvarAuto('m1-obs')"></textarea>
+    <div class="salvo-aviso" id="aviso-m1-obs"></div>
+
+    <h3>Para aprender mais</h3>
+    <p>Leia as referências a seguir e tire princípios para a sua vida:</p>
+    <button class="versiculo-btn" onclick="abrirVersiculo('Provérbios 11.23', 'O que o desejo dos justos resulta? E a esperança dos ímpios?', 'm1-v1')">📖 Provérbios 11:23</button>
+    <button class="versiculo-btn" onclick="abrirVersiculo('Provérbios 22.12', 'O que os olhos do Senhor protegem?', 'm1-v2')">📖 Provérbios 22:12</button>
+    <button class="versiculo-btn" onclick="abrirVersiculo('Provérbios 24.27', 'O que devemos fazer primeiro antes de constituir família?', 'm1-v3')">📖 Provérbios 24:27</button>
+    <button class="versiculo-btn" onclick="abrirVersiculo('1 Reis 8.17-20', 'O que Davi planejou? O que Deus lhe disse?', 'm1-v4')">📖 1 Reis 8:17-20</button>
+    <button class="versiculo-btn" onclick="abrirVersiculo('1 Reis 20.21-22', 'O que o profeta disse ao rei de Israel?', 'm1-v5')">📖 1 Reis 20:21-22</button>
+    <button class="versiculo-btn" onclick="abrirVersiculo('Isaías 32.8', 'O que o homem nobre faz?', 'm1-v6')">📖 Isaías 32:8</button>
+    <button class="versiculo-btn" onclick="abrirVersiculo('Zacarias 7.10', 'O que Deus não quer que façamos?', 'm1-v7')">📖 Zacarias 7:10</button>
+    <button class="versiculo-btn" onclick="abrirVersiculo('Zacarias 8.17', 'O que Deus odeia?', 'm1-v8')">📖 Zacarias 8:17</button>
+    <button class="versiculo-btn" onclick="abrirVersiculo('2 Coríntios 1.15-17', 'Como Paulo fazia seus planos?', 'm1-v9')">📖 2 Coríntios 1:15-17</button>
+    <button class="versiculo-btn" onclick="abrirVersiculo('Romanos 1.13', 'O que Paulo planejava fazer?', 'm1-v10')">📖 Romanos 1:13</button>
+
+    <h3>Reflita para a sua vida</h3>
+    <div class="contexto-box">
+      <p>O lugar mais “rico” deste planeta não são os campos de petróleo do Kuwait, do Iraque ou da Arábia Saudita. Nem tão pouco as minas de ouro e diamantes da África do Sul, as minas de Urânio da União Soviética e as minas de prata da África. Embora isso seja surpreendente, os depósitos mais “ricos” de nosso planeta podem ser encontrados a alguns quarteirões da sua casa. Eles estão no cemitério local. Enterrados embaixo do solo. Dentro das paredes daqueles túmulos estão sonhos que nunca se realizaram, canções que nunca foram escritas, pinturas que nunca encheram uma tela, idéias que nunca foram compartilhadas, visões que nunca se tornaram realidade, invenções que nunca foram criadas, conquistas que nunca foram usufruídas e, principalmente, planos que nunca passaram da “prancheta” mental e propósitos que nunca foram realizados.</p>
+      <p>Nossos cemitérios estão cheios de um potencial que permaneceu inerte. Não deixe pra depois. Poderá ser tarde demais. Não enterre seus planos no cemitério da inércia. Mexa-se!</p>
+    </div>
+
+    <h3>Olhando no espelho</h3>
+    <p>1. Você já colocou em prática todos os seus planos para o ano? Ou não fez plano nenhum?</p>
+    <textarea id="m1-e1" placeholder="Sua resposta..." oninput="salvarAuto('m1-e1')"></textarea>
+    <div class="salvo-aviso" id="aviso-m1-e1"></div>
+
+    <p>2. Você tem sido uma pessoa que planeja o que faz, ou tem vivido uma "vidinha" sem graça?</p>
+    <textarea id="m1-e2" placeholder="Sua resposta..." oninput="salvarAuto('m1-e2')"></textarea>
+    <div class="salvo-aviso" id="aviso-m1-e2"></div>
+
+    <p>3. O que você aprendeu com o versículo de hoje (Pv 4.26) para a sua vida?</p>
+    <textarea id="m1-e3" placeholder="Sua resposta..." oninput="salvarAuto('m1-e3')"></textarea>
+    <div class="salvo-aviso" id="aviso-m1-e3"></div>
+
+    <p>4. Escreva uma lista com todos os seus planos para este ano. Procure não esquecer de nada. Mantenha-se no campo do "possível".</p>
+    <textarea id="m1-e4" placeholder="Sua resposta..." oninput="salvarAuto('m1-e4')"></textarea>
+    <div class="salvo-aviso" id="aviso-m1-e4"></div>
+
+    <h3>Decida</h3>
+    <div class="check-group">
+      <label class="check-item">
+        <input type="checkbox" id="m1-check-1" onchange="salvarCheck('m1-check-1')">
+        <span>Decido orar por cada um dos planos que escrevi, pedindo a Deus que a vontade dEle seja feita e não a minha, e entregá-los em Suas mãos.</span>
+      </label>
+      <label class="check-item">
+        <input type="checkbox" id="m1-check-2" onchange="salvarCheck('m1-check-2')">
+        <span>Vou decorar o versículo de hoje (Pv 4:26).</span>
+      </label>
+      <label class="check-item">
+        <input type="checkbox" id="m1-check-3" onchange="salvarCheck('m1-check-3')">
+        <span>Vou compartilhar com Deus as minhas decisões quanto aos meus planos.</span>
+      </label>
+      <label class="check-item">
+        <input type="checkbox" id="m1-check-4" onchange="salvarCheck('m1-check-4')">
+        <span>Vou pedir que Deus me mostre a Sua vontade quanto aos meus planos durante esta semana.</span>
+      </label>
+    </div>
+
+    <p>Minha decisão pessoal:</p>
+    <textarea id="m1-dec" placeholder="Escreva sua decisão..." oninput="salvarAuto('m1-dec')"></textarea>
+    <div class="salvo-aviso" id="aviso-m1-dec"></div>
+
+    <h3>Ore</h3>
+    <div class="oracao-box">
+      <strong>Oração</strong>
+      Senhor, obrigado porque tu te agradas que sejamos pessoas que planejam o que fazem. Ajuda-me a ser inteligente e sábio, a ter alvos e a conhecer os recursos e o caminho para alcançá-los. Que todos os meus planos estejam sob a tua direção. Amém.
+    </div>
+  </div>
+</div>
+
+<!-- ============ MEDITAÇÃO 2 ============ -->
+<div class="dia" id="dia-1">
+  <div class="card destaque">
+    <h2>Meditação 2 – Deus nos nossos planos</h2>
+
+    <div class="versiculo-chave">
+      <span class="rotulo">Para memorizar · Isaías 30:1</span>
+      “Ai dos filhos obstinados”, declara o Senhor, “que executam planos que não são meus, fazem acordo sem minha aprovação, para ajuntar pecado sobre pecado.”
+    </div>
+
+    <h3>Leia</h3>
+    <p>Deus deve ser o primeiro lugar em toda a nossa vida. Não é de se admirar, então, que Ele queira estar incluso nela. O verdadeiro cristão vive a sua vida sobre a perspectiva de que Jesus é o Senhor e, tudo o que somos, e tudo o que temos, pertence a Ele. Assim, de forma alguma podemos excluir Deus de nossos planos.</p>
+    <p>No versículo de hoje, aprendemos que os filhos de Deus que planejam sem consultarem ao Senhor e sem pedirem a Sua aprovação são chamados de obstinados, que se revoltam contra Deus, e ai deles, pois a mão do Senhor pesará. Fazer Deus participar da nossa vida é ir na contramão do que a nossa natureza humana e do que a sociedade moderna pensa. Neste mundo de competição, o que importa é o prazer e o dinheiro, se for preciso as pessoas largam até a igreja. Entretanto, grande será o castigo para tais. Tudo o que planejamos, por mais inteligentes que sejamos, se Deus não estiver incluso não vale nada e dificilmente prosperará. (A sabedoria, a inteligência e o entendimento das pessoas não são nada na presença do Deus Eterno - Pv 21.30). Assim, sem Deus nossos planos não são nada.</p>
+
+    <h3>Minhas observações sobre o texto</h3>
+    <p>Registre suas descobertas, dúvidas, palavras importantes e observações sobre o texto lido.</p>
+    <textarea id="m2-obs" placeholder="Suas observações..." oninput="salvarAuto('m2-obs')"></textarea>
+    <div class="salvo-aviso" id="aviso-m2-obs"></div>
+
+    <h3>Para aprender mais</h3>
+    <p>Leia as referências a seguir e escreva em seu caderno o que você aprendeu com cada uma delas. Siga o exemplo: Pv 16.3 – Se pedirmos e incluirmos Deus nos nossos planos eles darão certo. Agora é com você:</p>
+    <button class="versiculo-btn" onclick="abrirVersiculo('Provérbios 16.3', 'O que acontece quando consagramos ao Senhor tudo o que fazemos?', 'm2-v1')">📖 Provérbios 16:3</button>
+    <button class="versiculo-btn" onclick="abrirVersiculo('Provérbios 27.1', 'O que devemos evitar em relação ao dia de amanhã?', 'm2-v2')">📖 Provérbios 27:1</button>
+    <button class="versiculo-btn" onclick="abrirVersiculo('Provérbios 6.16-19', 'Quais são as coisas que o Senhor odeia?', 'm2-v3')">📖 Provérbios 6:16-19</button>
+    <button class="versiculo-btn" onclick="abrirVersiculo('Provérbios 24.9', 'O que é a intriga do insensato?', 'm2-v4')">📖 Provérbios 24:9</button>
+    <button class="versiculo-btn" onclick="abrirVersiculo('Isaías 29.15', 'O que Deus diz sobre os que escondem seus planos dele?', 'm2-v5')">📖 Isaías 29:15</button>
+    <button class="versiculo-btn" onclick="abrirVersiculo('Salmos 20.1-4', 'O que o salmista pede a Deus em relação aos planos?', 'm2-v6')">📖 Salmos 20:1-4</button>
+    <button class="versiculo-btn" onclick="abrirVersiculo('Salmos 119.18', 'O que o salmista pede a Deus em relação à sua lei?', 'm2-v7')">📖 Salmos 119:18</button>
+    <button class="versiculo-btn" onclick="abrirVersiculo('Filipenses 2.13', 'Quem efetua em nós o querer e o realizar?', 'm2-v8')">📖 Filipenses 2:13</button>
+
+    <h3>Reflita para a sua vida</h3>
+    <div class="contexto-box">
+      <p>“Muitos anos atrás, Charles E. Welch e sua esposa, jovens ainda, aceitaram o chamado para trabalhar num campo missionário da África. Durante o exame médico da esposa, entretanto, descobriu-se que ela não suportaria um clima quente e úmido sem pôr em risco a sua saúde. O chamado foi cancelado. Frustrado, mas decidido a servir ao Senhor em algum outro setor, o marido começou a procurar maneiras de ganhar dinheiro para que ele e sua esposa pudessem contribuir na disseminação das boas novas da salvação em terras estrangeiras.</p>
+      <p>Antes do desapontamento, Thomas B. Welch, pai daquele jovem, dentista e abstêmio, havia feito experiências no sentido de evitar que o suco da uva fermentasse. Ele cria que o uso do vinho na Santa Ceia era incompatível com o ensino bíblico acerca das bebidas alcoólicas. Charles, então, assumiu as experiências de seu pai e dedicou tempo e energias a esse projeto. Oportunamente, ele obteve sucesso além das expectativas. O casal Welch contribuiu com milhares de dólares para as missões estrangeiras a partir da venda do famoso Suco de Uva Welch.</p>
+      <p>Uma coisa parecida aconteceu com os primeiros missionários que levaram o evangelho à Europa. Você recorda: Paulo e Silas haviam decidido ir para a Bitínia, uma região situada onde agora está o noroeste da Turquia, mas quando tentaram ir, ‘o Espírito de Jesus não o permitiu’ (Atos 16:7). Talvez nunca cheguemos a compreender todas as razões que o Espírito Santo tinha para impedi-los de ir para a Bitínia, mas daí, quando consideramos a colheita de almas na Macedônia por terem obedecido à voz do Espírito, é possível que comecemos a entender.</p>
+      <p>Você já passou pela experiência de ver um plano seu fracassar, um plano que aparentemente estava em harmonia com a vontade de Deus, para depois descobrir que Ele tinha outra coisa em mente para a sua vida? Creia que os planos de Deus são sempre os melhores, por mais que não consigamos entender!”</p>
+    </div>
+
+    <h3>Verifique</h3>
+    <p>Existem 6 áreas de nossas vidas onde precisamos ter planos: a) Acadêmicos; b) Ministeriais; c) Desenvolvimento pessoal; d) Físico; e) Financeiro/Material; f) Espiritual (não está em ordem de importância). Neste momento, escreva estas áreas em seu caderno e divida a lista de planos que você fez ontem nestas áreas, conforme o caso.</p>
+    <textarea id="m2-e1" placeholder="Sua resposta..." oninput="salvarAuto('m2-e1')"></textarea>
+    <div class="salvo-aviso" id="aviso-m2-e1"></div>
+
+    <p>Verifique sinceramente um a um se você incluiu Deus em cada um deles. Talvez você esteja em dúvida do que significa incluir Deus nos planos, veja alguns exemplos reais: (Um amigo meu escolheu a faculdade de letras em vez de direito para se preparar melhor ao ministério. Uma irmã não aceitou um emprego até razoável para não ter que faltar ao seu grupo de amizade e cultos de jovens).</p>
+    <textarea id="m2-e2" placeholder="Sua resposta..." oninput="salvarAuto('m2-e2')"></textarea>
+    <div class="salvo-aviso" id="aviso-m2-e2"></div>
+
+    <h3>Decida</h3>
+    <div class="check-group">
+      <label class="check-item">
+        <input type="checkbox" id="m2-check-1" onchange="salvarCheck('m2-check-1')">
+        <span>Decido colocar Deus nos meus planos.</span>
+      </label>
+      <label class="check-item">
+        <input type="checkbox" id="m2-check-2" onchange="salvarCheck('m2-check-2')">
+        <span>Vou descartar os planos de que Deus não se agrada.</span>
+      </label>
+      <label class="check-item">
+        <input type="checkbox" id="m2-check-3" onchange="salvarCheck('m2-check-3')">
+        <span>Vou ouvir a voz do Espírito Santo.</span>
+      </label>
+      <label class="check-item">
+        <input type="checkbox" id="m2-check-4" onchange="salvarCheck('m2-check-4')">
+        <span>Vou decorar o versículo de hoje (Is 30:1).</span>
+      </label>
+    </div>
+
+    <p>Minha decisão pessoal:</p>
+    <textarea id="m2-dec" placeholder="Escreva sua decisão..." oninput="salvarAuto('m2-dec')"></textarea>
+    <div class="salvo-aviso" id="aviso-m2-dec"></div>
+
+    <h3>Ore</h3>
+    <div class="oracao-box">
+      <strong>Oração</strong>
+      Senhor, entrego a ti todos os meus planos. Ajuda-me a colocar-te em primeiro lugar em cada área da minha vida. Dá-me sabedoria para ouvir bons conselhos e discernir a tua vontade. Amém.
+    </div>
+  </div>
+</div>
+
+<!-- ============ MEDITAÇÃO 3 ============ -->
+<div class="dia" id="dia-2">
+  <div class="card destaque">
+    <h2>Meditação 3 – Precisamos ter conselheiros</h2>
+
+    <div class="versiculo-chave">
+      <span class="rotulo">Para memorizar · Provérbios 15:22</span>
+      “Os planos fracassam por falta de conselho, mas são bem-sucedidos quando há muitos conselheiros.”
+    </div>
+
+    <h3>Reflita</h3>
+    <p>Alguém certa vez disse com sabedoria: qualquer um aprende com os seus próprios erros, mas os sábios também aprendem com os erros dos outros. Esta bela afirmação do versículo de hoje define isto muito bem. O ser humano não foi criado para estar só. Deus mesmo disse que não era bom que ele ficasse assim. Em outra passagem diz que é melhor andarem dois juntos, pois se um cair o outro pode levantá-lo. Desta forma, nossos planos também não devem ser egoístas e solitários. Quanto mais ouvirmos os conselhos, mais temos chance de chegarmos a uma ótima decisão.</p>
+    <p>Não acredite na mentira do diabo que diz: se conselho fosse bom não se dava, vendia-se. Talvez você mesmo já disse isso, mas saiba que isto é mentira do diabo. O próprio verso de hoje já mata toda a questão. Conselhos são bons sim, e devemos estar sempre ávidos por ouvi-los. Quando fazemos nossos planos, estamos quase sempre olhando por apenas um ângulo. É como se estivéssemos olhando uma montanha russa, parados em frente à bilheteria. Com certeza a pessoa que está lá na roda gigante e até mesmo a que está rodopiando na própria montanha russa podem vê-la de um outro ângulo o qual podemos estar despercebidos. Por isso que Deus quer que nossos planos e decisões sejam alvos de conselhos, quanto mais, melhor. Caso contrário, estarão, segundo o verso de hoje, destinados ao fracasso.</p>
+    <p>É claro que nem todas as decisões da vida você vai precisar de um conselheiro, mas principalmente naquelas que vão lhe influenciar bastante.</p>
+    <p><strong>Conselho para os jovens:</strong> Antes de dizer sim a(ao) namorada(o), veja se Deus diz sim através da boca de seus líderes e de seu pastor. Está com medo de perguntar? Mau sinal.</p>
+
+    <h3>Minhas observações sobre o texto</h3>
+    <p>Registre suas descobertas, dúvidas, palavras importantes e observações sobre o texto lido.</p>
+    <textarea id="m3-obs" placeholder="Suas observações..." oninput="salvarAuto('m3-obs')"></textarea>
+    <div class="salvo-aviso" id="aviso-m3-obs"></div>
+
+    <h3>Para aprender mais</h3>
+    <p>Leia as passagens e observe o que a Bíblia ensina sobre a importância de ouvir conselhos:</p>
+    <button class="versiculo-btn" onclick="abrirVersiculo('Provérbios 15.22', 'O que acontece com os planos por falta de conselho?', 'm3-v1')">📖 Provérbios 15:22</button>
+    <button class="versiculo-btn" onclick="abrirVersiculo('Êxodo 18.13-26', 'Que conselho Jetro deu a Moisés sobre a organização do trabalho?', 'm3-v2')">📖 Êxodo 18:13-26</button>
+    <button class="versiculo-btn" onclick="abrirVersiculo('1 Reis 12.6-16', 'O que aconteceu quando Roboão rejeitou o conselho dos anciãos?', 'm3-v3')">📖 1 Reis 12:6-16</button>
+    <button class="versiculo-btn" onclick="abrirVersiculo('Neemias 6.10-13', 'Como Neemias percebeu que o conselho era falso?', 'm3-v4')">📖 Neemias 6:10-13</button>
+    <button class="versiculo-btn" onclick="abrirVersiculo('Ester 2.20', 'O que Ester manteve em segredo?', 'm3-v5')">📖 Ester 2:20</button>
+    <button class="versiculo-btn" onclick="abrirVersiculo('Provérbios 20.18', 'O que é importante para quem quer fazer planos?', 'm3-v6')">📖 Provérbios 20:18</button>
+    <button class="versiculo-btn" onclick="abrirVersiculo('Provérbios 25.12', 'O que é a repreensão dada com sabedoria?', 'm3-v7')">📖 Provérbios 25:12</button>
+    <button class="versiculo-btn" onclick="abrirVersiculo('Eclesiastes 9.18', 'O que é melhor do que as armas de guerra?', 'm3-v8')">📖 Eclesiastes 9:18</button>
+    <button class="versiculo-btn" onclick="abrirVersiculo('Daniel 4.27', 'Que conselho Daniel deu ao rei?', 'm3-v9')">📖 Daniel 4:27</button>
+
+    <h3>Reflita para a sua vida</h3>
+    <div class="contexto-box">
+      <p>Contam que, certa vez, duas moscas caíram num copo de leite. A primeira era forte e valente, mas acreditando que não havia saída, a mosca desanimou, parou de nadar, de se debater e afundou. Sua companheira de infortúnio, apesar de não ser tão forte, era tenaz, e, por isso, continuou a se debater, a se debater e a se debater por tanto tempo, que, aos poucos o leite ao seu redor, com toda aquela agitação, foi se transformando e formou um pequeno nódulo de manteiga, onde conseguiu subir e levantar vôo.</p>
+      <p>Durante anos, ouvi esta primeira parte da história como um elogio à persistência, que, sem dúvida, é um hábito que nos leva ao sucesso, no entanto... Tempos depois, a mosca tenaz novamente caiu no copo. Como já havia aprendido em sua experiência anterior, começou a se debater, na esperança de que, no devido tempo, se salvaria. Outra mosca, passando por ali e vendo a aflição da companheira de espécie, pousou na beira do copo e gritou: — Tem um canudo ali, nade até lá e suba pelo canudo! A mosca tenaz não lhe deu ouvidos, baseando-se na sua experiência anterior de sucesso e, continuou a se debater e a se debater, até que, exausta afundou no copo cheio de água.</p>
+      <p>Quantos de nós, baseados em experiências anteriores, deixamos de notar as mudanças no ambiente e ficamos nos esforçando para alcançar os resultados esperados até que afundamos na nossa própria falta de visão? Fazemos isto quando não conseguimos ouvir aquilo que quem está de fora da situação nos aponta como solução mais eficaz e, assim, perdemos a oportunidade de “reenquadrar” nossa experiência e ficamos paralisados, presos aos velhos hábitos, com medo de errar.</p>
+      <p>“Reenquadrar” é permitir-se olhar a situação atual como se ela fosse inteiramente diferente de tudo que já vivemos. “Reenquadrar” é buscar ver através de novos ângulos, de forma a perceber que, fracasso ou sucesso, tudo pode ser encarado como aprendizagem. Desta forma, todo o medo se extingue e toda experiência é como uma nova porta que pode nos levar à energia que precisamos, à motivação de continuar buscando o que queremos, à auto-estima que nos sustenta. Assim também em nossos planos, devemos olhá-los com todos os olhos possíveis antes de afundarmos em nossa própria ignorância e ou intransigência.</p>
+    </div>
+
+    <h3>Decida</h3>
+    <div class="check-group">
+      <label class="check-item">
+        <input type="checkbox" id="m3-check-1" onchange="salvarCheck('m3-check-1')">
+        <span>Decido submeter meus planos a conselheiros, lembrando que devem ser pessoas espirituais, sábias e confiáveis.</span>
+      </label>
+      <label class="check-item">
+        <input type="checkbox" id="m3-check-2" onchange="salvarCheck('m3-check-2')">
+        <span>Vou decorar o versículo de hoje (Pv 15:22).</span>
+      </label>
+      <label class="check-item">
+        <input type="checkbox" id="m3-check-3" onchange="salvarCheck('m3-check-3')">
+        <span>Vou orar por minhas decisões e pedir que Deus me mostre conselheiros.</span>
+      </label>
+    </div>
+
+    <p>Minha decisão pessoal:</p>
+    <textarea id="m3-dec" placeholder="Escreva sua decisão..." oninput="salvarAuto('m3-dec')"></textarea>
+    <div class="salvo-aviso" id="aviso-m3-dec"></div>
+
+    <h3>Ore</h3>
+    <div class="oracao-box">
+      <strong>Oração</strong>
+      Senhor, ajuda-me a ser humilde para ouvir conselhos e a buscar pessoas espirituais, sábias e confiáveis para me aconselharem em meus planos. Que eu não afunde em minha própria ignorância e intransigência. Amém.
+    </div>
+  </div>
+</div>
+
+<!-- ============ MEDITAÇÃO 4 ============ -->
+<div class="dia" id="dia-3">
+  <div class="card destaque">
+    <h2>Meditação 4 – Deus é quem decide o fim dos planos</h2>
+
+    <div class="versiculo-chave">
+      <span class="rotulo">Para memorizar · Provérbios 16:1</span>
+      “Ao homem pertencem os planos do coração, mas do Senhor vem a resposta da língua.”
+    </div>
+
+    <h3>Leia</h3>
+    <p>Deus é soberano sobre toda a terra. A bíblia diz que não cai um cabelo de nossa cabeça sem que Ele tenha absoluto conhecimento. Desta forma, jamais podemos esquecer que mesmo fazendo nossos planos, mesmo colocando Deus neles e dando a Ele prioridade em tudo, mesmo tendo ouvido bons conselheiros, mesmo assim a vontade de Deus é que no fim vai fazer a última decisão. Há caminho que ao homem parece ser bom, mas o seu fim é caminho de morte (Pv 14.12). Deus é quem sabe exatamente sobre o nosso futuro, então sabe decidir o melhor para nossas vidas.</p>
+    <p>Em nossa caminhada cristã, muitas vezes somos tentados a não entender porque certos planos não dão certo e porque as coisas não acontecem exatamente como queríamos, porém quando aprendemos o princípio de hoje, o da soberania de Deus sobre nossas vidas, podemos confiar que sempre teremos o melhor, mesmo que no momento não pareça assim.</p>
+    <p>Leia Pv 16.1-3 e escreva em seu caderno tudo o que você pode aprender destes versos.</p>
+
+    <h3>Minhas observações sobre o texto</h3>
+    <p>Registre suas descobertas, dúvidas, palavras importantes e observações sobre o texto lido.</p>
+    <textarea id="m4-obs" placeholder="Suas observações..." oninput="salvarAuto('m4-obs')"></textarea>
+    <div class="salvo-aviso" id="aviso-m4-obs"></div>
+
+    <h3>Para aprender mais</h3>
+    <p>Leia as passagens e observe o que a Bíblia ensina sobre a soberania de Deus:</p>
+    <button class="versiculo-btn" onclick="abrirVersiculo('Provérbios 16.1-3', 'O que podemos aprender destes versículos sobre os planos e a soberania de Deus?', 'm4-v1')">📖 Provérbios 16:1-3</button>
+    <button class="versiculo-btn" onclick="abrirVersiculo('Jó 5.12', 'O que Deus faz com os planos dos astutos?', 'm4-v2')">📖 Jó 5:12</button>
+    <button class="versiculo-btn" onclick="abrirVersiculo('Salmos 5.10', 'O que acontece com os que se rebelam contra Deus?', 'm4-v3')">📖 Salmos 5:10</button>
+    <button class="versiculo-btn" onclick="abrirVersiculo('Salmos 31.20', 'O que Deus faz pelos que nele confiam?', 'm4-v4')">📖 Salmos 31:20</button>
+    <button class="versiculo-btn" onclick="abrirVersiculo('Salmos 33.10', 'O que o Senhor faz com os planos das nações?', 'm4-v5')">📖 Salmos 33:10</button>
+    <button class="versiculo-btn" onclick="abrirVersiculo('Provérbios 16.9', 'Quem determina os passos do homem?', 'm4-v6')">📖 Provérbios 16:9</button>
+    <button class="versiculo-btn" onclick="abrirVersiculo('Provérbios 16.33', 'De quem vem a decisão final?', 'm4-v7')">📖 Provérbios 16:33</button>
+    <button class="versiculo-btn" onclick="abrirVersiculo('Provérbios 19.21', 'O que prevalece no fim?', 'm4-v8')">📖 Provérbios 19:21</button>
+    <button class="versiculo-btn" onclick="abrirVersiculo('Isaías 8.10', 'O que acontece com as estratégias e planos humanos?', 'm4-v9')">📖 Isaías 8:10</button>
+    <button class="versiculo-btn" onclick="abrirVersiculo('Isaías 55.8-9', 'Como são os pensamentos e caminhos de Deus em relação aos nossos?', 'm4-v10')">📖 Isaías 55:8-9</button>
+    <button class="versiculo-btn" onclick="abrirVersiculo('Lucas 1.51', 'O que Deus faz com os soberbos?', 'm4-v11')">📖 Lucas 1:51</button>
+    <button class="versiculo-btn" onclick="abrirVersiculo('Provérbios 14.12', 'O que acontece com o caminho que parece certo ao homem?', 'm4-v12')">📖 Provérbios 14:12</button>
+
+    <h3>Reflita para a sua vida</h3>
+    <div class="contexto-box">
+      <p>Haviam três árvores que fizeram grandes planos do que seriam. A 1ª olhando as estrelas disse: “eu quero ser o baú mais precioso do mundo, cheio de tesouros”. A 2ª olhando o riacho suspirou: “eu quero ser um navio que transporte reis e rainhas”. A 3ª olhou para o vale e disse: “eu quero ficar aqui, no alto da montanha e crescer tanto que as pessoas ao olharem para mim, levantem os olhos e pensem em Deus”.</p>
+      <p>Muitos anos se passaram e, certo dia, 3 lenhadores cortaram as árvores, todas três ansiosas em serem transformadas naquilo que sonhavam, mas, os lenhadores não costumavam ouvir ou entender os sonhos... Que pena! A 1ª acabou sendo transformada em cocho de animais coberto de feno. A 2ª virou um simples barco de pesca, carregando pessoas e peixes todos os dias. A 3ª foi cortada em grossas vigas e colocada de lado num depósito.</p>
+      <p>Então todas perguntaram desiludidas e tristes: “por que isto”? Mas, numa bela noite, uma jovem colocou seu bebê naquele cocho e, a primeira árvore percebeu que continha o maior tesouro do mundo. A 2ª transportou um homem que acalmou uma tempestade e, num relance, ela entendeu que estava transportando o Rei do céu e da terra! Tempo mais tarde, sexta feira, a 3ª árvore espantou-se quando suas vigas foram unidas em forma de cruz e um homem foi pregado nela: logo, sentiu-se horrível! Mas, no domingo, o mundo vibrou de alegria e a terceira árvore percebeu que nela havia sido pregado um homem para salvação da humanidade e que as pessoas sempre se lembrariam de DEUS e seu filho, ao olharem para ela.</p>
+      <p>As árvores haviam feito grandes planos ... Mas Deus fez com que suas realizações fossem mil vezes maior do que haviam imaginado. Pense nisto e confie em Deus.</p>
+    </div>
+
+    <h3>Olhando no espelho</h3>
+    <p>1. Você já passou pela experiência de ver um plano seu fracassar, um plano que aparentemente estava em harmonia com a vontade de Deus, para depois descobrir que Ele tinha outra coisa em mente para a sua vida?</p>
+    <textarea id="m4-e1" placeholder="Sua resposta..." oninput="salvarAuto('m4-e1')"></textarea>
+    <div class="salvo-aviso" id="aviso-m4-e1"></div>
+
+    <p>2. Você crê que os planos de Deus são sempre os melhores, por mais que não consigamos entender?</p>
+    <textarea id="m4-e2" placeholder="Sua resposta..." oninput="salvarAuto('m4-e2')"></textarea>
+    <div class="salvo-aviso" id="aviso-m4-e2"></div>
+
+    <p>3. Você tem confiado na soberania de Deus sobre os seus planos?</p>
+    <textarea id="m4-e3" placeholder="Sua resposta..." oninput="salvarAuto('m4-e3')"></textarea>
+    <div class="salvo-aviso" id="aviso-m4-e3"></div>
+
+    <p>4. Faça a decisão, inspirado(a) pelo Espírito, de aceitar a vontade de Deus sobre todos os seus planos.</p>
+    <textarea id="m4-e4" placeholder="Sua resposta..." oninput="salvarAuto('m4-e4')"></textarea>
+    <div class="salvo-aviso" id="aviso-m4-e4"></div>
+
+    <h3>Decida</h3>
+    <div class="check-group">
+      <label class="check-item">
+        <input type="checkbox" id="m4-check-1" onchange="salvarCheck('m4-check-1')">
+        <span>Vou aceitar a vontade de Deus sobre todos os meus planos.</span>
+      </label>
+      <label class="check-item">
+        <input type="checkbox" id="m4-check-2" onchange="salvarCheck('m4-check-2')">
+        <span>Vou confiar que os planos de Deus são sempre os melhores.</span>
+      </label>
+      <label class="check-item">
+        <input type="checkbox" id="m4-check-3" onchange="salvarCheck('m4-check-3')">
+        <span>Vou decorar o versículo de hoje (Pv 16:1).</span>
+      </label>
+      <label class="check-item">
+        <input type="checkbox" id="m4-check-4" onchange="salvarCheck('m4-check-4')">
+        <span>Vou fazer uma oração consciente entregando meus planos a Deus.</span>
+      </label>
+    </div>
+
+    <p>Minha decisão pessoal:</p>
+    <textarea id="m4-dec" placeholder="Escreva sua decisão..." oninput="salvarAuto('m4-dec')"></textarea>
+    <div class="salvo-aviso" id="aviso-m4-dec"></div>
+
+    <h3>Ore</h3>
+    <div class="oracao-box">
+      <strong>Oração</strong>
+      Senhor, reconheço que tu és soberano sobre todas as coisas. Aceito a tua vontade sobre todos os meus planos. Ajuda-me a confiar que os teus planos são sempre os melhores, mesmo quando não os entendo. Amém.
+    </div>
+  </div>
+</div>
+
+<!-- ============ MEDITAÇÃO 5 ============ -->
+<div class="dia" id="dia-4">
+  <div class="card destaque">
+    <h2>Meditação 5 – Os planos de Deus para nossa vida</h2>
+
+    <div class="versiculo-chave">
+      <span class="rotulo">Para memorizar · Jeremias 29:11</span>
+      “Porque sou eu que conheço os planos que tenho para vocês, diz o Senhor, planos de fazê-los prosperar e não de lhes causar dano, planos de dar-lhes esperança e um futuro.”
+    </div>
+
+    <h3>Leia</h3>
+    <p>Nesta semana, onde estamos meditando sobre a vontade de Deus em nossos planos, não poderíamos deixar de sermos abençoados com esta afirmação divina e maravilhosa. Deus tem planos para a nossa vida! Ele se preocupa conosco. Ele tem cuidado de nós. Se confiarmos nesta promessa, primeiro entregando todos os nossos planos e futuro ao Senhor e depois confiando que suas decisões sobre as nossas vidas sempre serão sábias e o que há de melhor, certamente poderemos contar de que nosso futuro será próspero e isento de desgraças, mas sempre com muita esperança.</p>
+    <p>Na verdade, como sempre falamos, muitas coisas só nos serão dadas quando estivermos diante do trono do Altíssimo, no dia em que a fé e a esperança vão acabar, mas muitas coisas poderemos receber ainda nesta vida. Deus é quem decide. É claro que podemos pedir do Pai as coisas que queremos e os caminhos que desejamos trilhar, mas sempre como Jesus: “que seja feita a tua vontade e não a minha”. Confiar em Deus é essencial, pois os seus planos para nossas vidas são sempre os melhores. Isto é ter fé.</p>
+
+    <h3>Minhas observações sobre o texto</h3>
+    <p>Registre suas descobertas, dúvidas, palavras importantes e observações sobre o texto lido.</p>
+    <textarea id="m5-obs" placeholder="Suas observações..." oninput="salvarAuto('m5-obs')"></textarea>
+    <div class="salvo-aviso" id="aviso-m5-obs"></div>
+
+    <h3>Para aprender mais</h3>
+    <p>Leia as passagens e procure observar o que elas ensinam sobre os planos de Deus para a nossa vida.</p>
+    <button class="versiculo-btn" onclick="abrirVersiculo('Jeremias 29.11', 'O que Deus diz sobre os planos que tem para nós?', 'm5-v1')">📖 Jeremias 29:11</button>
+    <button class="versiculo-btn" onclick="abrirVersiculo('Jó 23.13', 'Quem pode fazer oposição a Deus?', 'm5-v2')">📖 Jó 23:13</button>
+    <button class="versiculo-btn" onclick="abrirVersiculo('Jó 42.1-5', 'O que Jó reconhece sobre os planos de Deus?', 'm5-v3')">📖 Jó 42:1-5</button>
+    <button class="versiculo-btn" onclick="abrirVersiculo('Salmos 40.5', 'O que o salmista diz sobre os planos de Deus?', 'm5-v4')">📖 Salmos 40:5</button>
+    <button class="versiculo-btn" onclick="abrirVersiculo('Isaías 25.1', 'O que o profeta louva sobre os planos de Deus?', 'm5-v5')">📖 Isaías 25:1</button>
+    <button class="versiculo-btn" onclick="abrirVersiculo('Isaías 28.29', 'Como o profeta descreve a sabedoria de Deus?', 'm5-v6')">📖 Isaías 28:29</button>
+    <button class="versiculo-btn" onclick="abrirVersiculo('Jeremias 32.19', 'O que o profeta diz sobre os propósitos e feitos de Deus?', 'm5-v7')">📖 Jeremias 32:19</button>
+    <button class="versiculo-btn" onclick="abrirVersiculo('Amós 4.13', 'Como o profeta descreve Deus?', 'm5-v8')">📖 Amós 4:13</button>
+
+    <h3>Reflita para a sua vida</h3>
+    <div class="contexto-box">
+      <p><strong>Leia:</strong> Pedi ao Senhor Jesus para ser forte, a fim de executar projetos e planos grandiosos, e Ele me fez fraco para conservar-me humilde, pois Ele sabia o quanto meu ego conseguia me dominar. Pedi ao Senhor que me desse saúde para realizar grandes empreendimentos, e Ele permitiu-me a doença para compreendê-Lo melhor e jamais cair na tentação de esquecê-Lo. Pedi ao Senhor riqueza, para tudo possuir, e Ele permitiu-me ser pobre para não ser egoísta, pois Ele conhecia o mais profundo do meu ser. Pedi ao Senhor poder para que os homens precisassem de mim, e Ele deu-me humildade para que d'Ele precisasse. Pedi ao Senhor tudo para desfrutar a vida, e Ele me deu a vida para desfrutar de tudo.</p>
+      <p>Eu pedi Força.... e Deus me deu Dificuldades para me fazer forte. Eu pedi Sabedoria... e Deus me deu Problemas para resolver. Eu pedi Prosperidade... e Deus me deu Cérebro e Músculos para trabalhar. Eu pedi Coragem... e Deus me deu Perigo para superar. Eu pedi Amor... e Deus me deu pessoas com Problemas para ajudar. Eu pedi Favores... e Deus me deu oportunidades.</p>
+      <p>Senhor, não recebi nada do que pedi, mas deste-me tudo o que eu precisava, e quase contra a minha vontade, as preces que não fiz foram ouvidas. Louvado sejas, oh meu Deus! Entre todos os homens, ninguém tem mais do que eu. (oração de um atleta americano que aos 24 anos ficou paralítico e aceitou a Jesus como seu Senhor e Salvador).</p>
+      <p>Deus é o único que conhece o nosso coração e sempre vai dar o melhor para nossas vidas. Seus planos sempre são bons para nós. Sejamos como pequenos barcos velejando no mar da vida, levados apenas pelo sopro de Deus. Aonde Ele nos levar, mesmo que tenhamos que passar por grandes tormentas, poderemos ter certeza que um dia chegaremos a um porto seguro.</p>
+    </div>
+
+    <h3>Olhando no espelho</h3>
+    <p>1. O que você aprendeu com a oração do atleta paralítico sobre os planos de Deus?</p>
+    <textarea id="m5-e1" placeholder="Sua resposta..." oninput="salvarAuto('m5-e1')"></textarea>
+    <div class="salvo-aviso" id="aviso-m5-e1"></div>
+
+    <p>2. Você tem confiado que os planos de Deus são sempre os melhores para a sua vida?</p>
+    <textarea id="m5-e2" placeholder="Sua resposta..." oninput="salvarAuto('m5-e2')"></textarea>
+    <div class="salvo-aviso" id="aviso-m5-e2"></div>
+
+    <p>3. Revise os princípios que você meditou durante esta semana e compare seus planos e decisões a uma comida gostosa que deve ser feita em cinco panelas. Faça a decisão de passar todos os seus planos por estas "panelas": 1) Antes de fazer qualquer coisa vou planejar; 2) Deus tem que ser prioridade nestes meus planos, o que não for possível Deus estar, não vou levar adiante; 3) Antes de tomar qualquer decisão vou procurar me aconselhar com pessoas espirituais; 4) Vou entregar a Deus meus planos e orar por eles, pois sei que quem dá a última palavra é o Eterno; 5) Vou sempre verificar se meus planos estão de acordo com os planos de Deus para minha vida e vou confiar que sempre os planos de Deus são bons para mim.</p>
+    <textarea id="m5-e3" placeholder="Sua resposta..." oninput="salvarAuto('m5-e3')"></textarea>
+    <div class="salvo-aviso" id="aviso-m5-e3"></div>
+
+    <p>4. Se você ainda tiver alguma decisão a qual o Espírito Santo está lhe incomodando e você ainda não teve coragem de fazer, não deixe pra depois, faça agora. Tudo o que vem de Deus é bom e vem sem sombra de dúvida. Lembre-se sempre disto!</p>
+    <textarea id="m5-e4" placeholder="Sua resposta..." oninput="salvarAuto('m5-e4')"></textarea>
+    <div class="salvo-aviso" id="aviso-m5-e4"></div>
+
+    <h3>Decida</h3>
+    <div class="check-group">
+      <label class="check-item">
+        <input type="checkbox" id="m5-check-1" onchange="salvarCheck('m5-check-1')">
+        <span>Vou confiar na promessa de Jeremias 29:11.</span>
+      </label>
+      <label class="check-item">
+        <input type="checkbox" id="m5-check-2" onchange="salvarCheck('m5-check-2')">
+        <span>Vou revisar a lista de áreas onde preciso ter planos à luz das escrituras.</span>
+      </label>
+      <label class="check-item">
+        <input type="checkbox" id="m5-check-3" onchange="salvarCheck('m5-check-3')">
+        <span>Vou decorar o versículo de hoje (Jr 29:11).</span>
+      </label>
+      <label class="check-item">
+        <input type="checkbox" id="m5-check-4" onchange="salvarCheck('m5-check-4')">
+        <span>Vou encerrar orando e entregando todos os meus planos a Deus, aceitando a vontade dEle para a minha vida.</span>
+      </label>
+    </div>
+
+    <p>Minha decisão pessoal:</p>
+    <textarea id="m5-dec" placeholder="Escreva sua decisão..." oninput="salvarAuto('m5-dec')"></textarea>
+    <div class="salvo-aviso" id="aviso-m5-dec"></div>
+
+    <h3>Ore</h3>
+    <div class="oracao-box">
+      <strong>Oração</strong>
+      Senhor, obrigado porque tens planos de esperança e futuro para mim. Ajuda-me a confiar em ti e a aceitar a tua vontade sobre todos os meus planos. Que eu seja como um pequeno barco velejando no mar da vida, levado apenas pelo teu sopro, e que um dia chegue ao porto seguro. Amém.
+    </div>
+  </div>
+</div>
+
+<!-- ============ ABA DE DECISÕES / DESAFIO ============ -->
+<div class="dia" id="dia-5">
+  <div class="card">
+    <h2>🌟 Desafio da Semana</h2>
+    <p>Deus tem planos para a nossa vida! Ele se preocupa conosco. Ele tem cuidado de nós. Se confiarmos nesta promessa, primeiro entregando todos os nossos planos e futuro ao Senhor e depois confiando que suas decisões sobre as nossas vidas sempre serão sábias e o que há de melhor, certamente poderemos contar com um futuro próspero e cheio de esperança.</p>
+    <p>Nesta semana, procure colocar em prática pelo menos uma decisão de cada meditação:</p>
+    <ul class="lista-decisoes">
+      <li>Faça planos, pois Deus quer que sejamos pessoas inteligentes e organizadas.</li>
+      <li>Coloque Deus em primeiro lugar em todos os seus planos.</li>
+      <li>Busque conselhos de pessoas maduras para os seus planos.</li>
+      <li>Confie na soberania de Deus, pois Ele é quem decide o fim dos planos.</li>
+      <li>Descanse na promessa de que Deus tem planos de esperança e futuro para você.</li>
+    </ul>
+    <p>Não se esqueça: os planos de Deus são sempre os melhores, por mais que não consigamos entender!</p>
+
+    <div class="contexto-box">
+      <strong>Pergunta para encerrar a semana:</strong><br>
+      O que preciso ajustar nos meus planos para que Deus ocupe o primeiro lugar em cada um deles?
+    </div>
+
+    <p>Minha principal decisão para esta semana:</p>
+    <textarea id="desafio-dec" placeholder="Escreva sua principal decisão..." oninput="salvarAuto('desafio-dec')"></textarea>
+    <div class="salvo-aviso" id="aviso-desafio-dec"></div>
+
+    <p>Que plano preciso entregar a Deus nesta semana?</p>
+    <textarea id="desafio-plano" placeholder="Escreva o plano que precisa entregar a Deus..." oninput="salvarAuto('desafio-plano')"></textarea>
+    <div class="salvo-aviso" id="aviso-desafio-plano"></div>
+  </div>
+
+  <div class="card">
+    <h2>📋 Minhas Decisões da Semana</h2>
+    <p>Aqui está o resumo de todas as suas decisões e checkboxes marcados. Você pode revisá-las e orar sobre cada uma.</p>
+    <ul class="lista-decisoes" id="lista-decisoes"></ul>
+    <button class="btn btn-ouro" onclick="exportarDecisoes()">📥 Exportar como texto</button>
+    <button class="btn btn-verde" onclick="exportarTudo()">📤 Exportar TUDO (respostas + decisões)</button>
+  </div>
+</div>
+
+<!-- MODAL DE VERSÍCULOS -->
+<div class="modal-overlay" id="modal-overlay" onclick="fecharModal(event)">
+  <div class="modal" onclick="event.stopPropagation()">
+    <h3 id="modal-titulo">Versículo</h3>
+    <div class="ref" id="modal-ref"></div>
+    <div class="texto-nvi" id="modal-texto"></div>
+    <div class="pergunta" id="modal-pergunta" style="display:none;"></div>
+    <div id="modal-resposta-area" style="display:none;">
+      <label style="font-weight:700; color:var(--verde); font-size:16px; text-transform:uppercase; letter-spacing:.5px;">Sua resposta</label>
+      <textarea id="modal-resposta" placeholder="Escreva sua resposta aqui..." oninput="salvarRespostaModal()"></textarea>
+      <div class="salvo-aviso" id="aviso-modal-resposta"></div>
+    </div>
+    <button class="btn btn-fechar" onclick="fecharModal()">Fechar</button>
+  </div>
+</div>
+
+<footer>
+  <p>Nova Igreja Batista · Ministério de Meditação</p>
+  <p>Os Planos de Deus para Nossa Vida — Meditação 5</p>
+</footer>
+
+<script>
+/* ============ NAVEGAÇÃO ============ */
+function mostrarDia(index, btn) {
+  document.querySelectorAll('.dia').forEach(d => d.classList.remove('ativo'));
+  document.getElementById('dia-' + index).classList.add('ativo');
+  document.querySelectorAll('.aba').forEach(a => a.classList.remove('ativa'));
+  btn.classList.add('ativa');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  if (index === 5) atualizarListaDecisoes();
+}
+
+/* ============ SALVAMENTO ============ */
+function salvarAuto(id) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  localStorage.setItem('planos_' + id, el.value);
+  const aviso = document.getElementById('aviso-' + id);
+  if (aviso) {
+    aviso.textContent = '✔ Salvo';
+    setTimeout(() => aviso.textContent = '', 1500);
+  }
+}
+
+function salvarCheck(id) {
+  const el = document.getElementById(id);
+  if (el) {
+    localStorage.setItem('planos_' + id, el.checked ? 'true' : 'false');
+  }
+}
+
+function carregarTudo() {
+  document.querySelectorAll('textarea, input').forEach(el => {
+    if (el.id && el.id !== 'modal-resposta') {
+      const salvo = localStorage.getItem('planos_' + el.id);
+      if (salvo !== null) {
+        if (el.type === 'checkbox') {
+          el.checked = salvo === 'true';
+        } else {
+          el.value = salvo;
+        }
+      }
+    }
+  });
+}
+
+/* ============ MODAL COM PERGUNTA E RESPOSTA ============ */
+let chaveRespostaAtual = null;
+
+function abrirVersiculo(ref, pergunta, chaveResposta) {
+  const modal = document.getElementById('modal-overlay');
+  document.getElementById('modal-titulo').textContent = '📖 ' + ref;
+  document.getElementById('modal-ref').textContent = 'Nova Versão Internacional (NVI)';
+  document.getElementById('modal-texto').textContent = versiculosNVI[ref] || 'Texto não disponível offline.';
+
+  const areaPergunta = document.getElementById('modal-pergunta');
+  const areaResposta = document.getElementById('modal-resposta-area');
+  const campoResposta = document.getElementById('modal-resposta');
+
+  if (pergunta) {
+    areaPergunta.style.display = 'block';
+    areaPergunta.textContent = '❓ ' + pergunta;
+    areaResposta.style.display = 'block';
+    chaveRespostaAtual = chaveResposta;
+    campoResposta.value = localStorage.getItem('planos_' + chaveResposta) || '';
+    document.getElementById('aviso-modal-resposta').textContent = '';
+  } else {
+    areaPergunta.style.display = 'none';
+    areaResposta.style.display = 'none';
+    chaveRespostaAtual = null;
+  }
+
+  modal.classList.add('aberto');
+}
+
+function salvarRespostaModal() {
+  if (!chaveRespostaAtual) return;
+  const campo = document.getElementById('modal-resposta');
+  localStorage.setItem('planos_' + chaveRespostaAtual, campo.value);
+  const aviso = document.getElementById('aviso-modal-resposta');
+  aviso.textContent = '✔ Salvo';
+  setTimeout(() => aviso.textContent = '', 1500);
+}
+
+function fecharModal(event) {
+  if (event && event.target !== event.currentTarget && event.target.className !== 'btn btn-fechar') return;
+  document.getElementById('modal-overlay').classList.remove('aberto');
+}
+
+/* ============ LISTA DE DECISÕES ============ */
+function atualizarListaDecisoes() {
+  const lista = document.getElementById('lista-decisoes');
+  lista.innerHTML = '';
+
+  const decisoesMap = {
+    'm1-dec': 'Meditação 1 - Deus quer que façamos planos',
+    'm2-dec': 'Meditação 2 - Deus nos nossos planos',
+    'm3-dec': 'Meditação 3 - Precisamos ter conselheiros',
+    'm4-dec': 'Meditação 4 - Deus é quem decide o fim dos planos',
+    'm5-dec': 'Meditação 5 - Os planos de Deus para nossa vida',
+    'desafio-dec': 'Desafio da Semana - Minha principal decisão',
+    'desafio-plano': 'Desafio - Plano que preciso entregar a Deus'
+  };
+
+  let temAlgo = false;
+
+  for (const [id, nome] of Object.entries(decisoesMap)) {
+    const valor = localStorage.getItem('planos_' + id);
+    if (valor && valor.trim() !== '') {
+      temAlgo = true;
+      const li = document.createElement('li');
+      li.innerHTML = `<strong>${nome}:</strong><br>${valor.replace(/\n/g, '<br>')}`;
+      lista.appendChild(li);
+    }
+  }
+
+  const checksMap = {
+    'm1-check-1': 'Meditação 1 - Orar pelos planos e entregá-los a Deus',
+    'm1-check-2': 'Meditação 1 - Decorar Provérbios 4:26',
+    'm1-check-3': 'Meditação 1 - Compartilhar decisões com Deus',
+    'm1-check-4': 'Meditação 1 - Pedir que Deus mostre Sua vontade',
+    'm2-check-1': 'Meditação 2 - Colocar Deus nos planos',
+    'm2-check-2': 'Meditação 2 - Descartar planos de que Deus não se agrada',
+    'm2-check-3': 'Meditação 2 - Ouvir a voz do Espírito Santo',
+    'm2-check-4': 'Meditação 2 - Decorar Isaías 30:1',
+    'm3-check-1': 'Meditação 3 - Submeter planos a conselheiros',
+    'm3-check-2': 'Meditação 3 - Decorar Provérbios 15:22',
+    'm3-check-3': 'Meditação 3 - Orar e pedir conselheiros',
+    'm4-check-1': 'Meditação 4 - Aceitar a vontade de Deus sobre os planos',
+    'm4-check-2': 'Meditação 4 - Confiar que os planos de Deus são os melhores',
+    'm4-check-3': 'Meditação 4 - Decorar Provérbios 16:1',
+    'm4-check-4': 'Meditação 4 - Fazer oração consciente',
+    'm5-check-1': 'Meditação 5 - Confiar na promessa de Jeremias 29:11',
+    'm5-check-2': 'Meditação 5 - Revisar a lista de áreas de planos',
+    'm5-check-3': 'Meditação 5 - Decorar Jeremias 29:11',
+    'm5-check-4': 'Meditação 5 - Encerrar orando e entregando tudo a Deus'
+  };
+
+  for (const [id, nome] of Object.entries(checksMap)) {
+    if (localStorage.getItem('planos_' + id) === 'true') {
+      temAlgo = true;
+      const li = document.createElement('li');
+      li.innerHTML = `✅ <strong>${nome}</strong>`;
+      lista.appendChild(li);
+    }
+  }
+
+  if (!temAlgo) {
+    lista.innerHTML = '<li>Nenhuma decisão registrada ainda. Comece a meditar e suas decisões aparecerão aqui.</li>';
+  }
+}
+
+function exportarDecisoes() {
+  let texto = 'MINHAS DECISÕES – OS PLANOS DE DEUS PARA NOSSA VIDA\n' + '='.repeat(60) + '\n\n';
+
+  const decisoesMap = {
+    'm1-dec': 'MEDITAÇÃO 1 - Deus quer que façamos planos',
+    'm2-dec': 'MEDITAÇÃO 2 - Deus nos nossos planos',
+    'm3-dec': 'MEDITAÇÃO 3 - Precisamos ter conselheiros',
+    'm4-dec': 'MEDITAÇÃO 4 - Deus é quem decide o fim dos planos',
+    'm5-dec': 'MEDITAÇÃO 5 - Os planos de Deus para nossa vida',
+    'desafio-dec': 'DESAFIO DA SEMANA - Minha principal decisão',
+    'desafio-plano': 'DESAFIO - Plano que preciso entregar a Deus'
+  };
+
+  for (const [id, nome] of Object.entries(decisoesMap)) {
+    const valor = localStorage.getItem('planos_' + id) || '(sem decisão)';
+    texto += nome + '\n' + '-'.repeat(40) + '\n' + valor + '\n\n';
+  }
+
+  texto += '\nCHECKBOXES MARCADOS:\n' + '-'.repeat(40) + '\n';
+  const checksMap = {
+    'm1-check-1': 'Meditação 1 - Orar pelos planos e entregá-los a Deus',
+    'm1-check-2': 'Meditação 1 - Decorar Provérbios 4:26',
+    'm1-check-3': 'Meditação 1 - Compartilhar decisões com Deus',
+    'm1-check-4': 'Meditação 1 - Pedir que Deus mostre Sua vontade',
+    'm2-check-1': 'Meditação 2 - Colocar Deus nos planos',
+    'm2-check-2': 'Meditação 2 - Descartar planos de que Deus não se agrada',
+    'm2-check-3': 'Meditação 2 - Ouvir a voz do Espírito Santo',
+    'm2-check-4': 'Meditação 2 - Decorar Isaías 30:1',
+    'm3-check-1': 'Meditação 3 - Submeter planos a conselheiros',
+    'm3-check-2': 'Meditação 3 - Decorar Provérbios 15:22',
+    'm3-check-3': 'Meditação 3 - Orar e pedir conselheiros',
+    'm4-check-1': 'Meditação 4 - Aceitar a vontade de Deus sobre os planos',
+    'm4-check-2': 'Meditação 4 - Confiar que os planos de Deus são os melhores',
+    'm4-check-3': 'Meditação 4 - Decorar Provérbios 16:1',
+    'm4-check-4': 'Meditação 4 - Fazer oração consciente',
+    'm5-check-1': 'Meditação 5 - Confiar na promessa de Jeremias 29:11',
+    'm5-check-2': 'Meditação 5 - Revisar a lista de áreas de planos',
+    'm5-check-3': 'Meditação 5 - Decorar Jeremias 29:11',
+    'm5-check-4': 'Meditação 5 - Encerrar orando e entregando tudo a Deus'
+  };
+  for (const [id, nome] of Object.entries(checksMap)) {
+    if (localStorage.getItem('planos_' + id) === 'true') {
+      texto += `[X] ${nome}\n`;
+    }
+  }
+
+  const blob = new Blob([texto], { type: 'text/plain;charset=utf-8' });
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(blob);
+  link.download = 'minhas-decisoes-planos-deus.txt';
+  link.click();
+}
+
+function exportarTudo() {
+  let texto = 'MINHA MEDITAÇÃO COMPLETA – OS PLANOS DE DEUS PARA NOSSA VIDA\n' + '='.repeat(70) + '\n\n';
+
+  document.querySelectorAll('textarea, input[type="text"]').forEach(el => {
+    if (el.id) {
+      const valor = localStorage.getItem('planos_' + el.id);
+      if (valor && valor.trim() !== '') {
+        texto += `[${el.id}]: ${valor}\n`;
+      }
+    }
+  });
+
+  texto += '\nCHECKBOXES:\n' + '-'.repeat(30) + '\n';
+  document.querySelectorAll('input[type="checkbox"]').forEach(el => {
+    if (localStorage.getItem('planos_' + el.id) === 'true') {
+      const label = el.nextElementSibling ? el.nextElementSibling.textContent : el.id;
+      texto += `[X] ${label}\n`;
+    }
+  });
+
+  const blob = new Blob([texto], { type: 'text/plain;charset=utf-8' });
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(blob);
+  link.download = 'meditacao-completa-planos-deus.txt';
+  link.click();
+}
+
+/* ============ TEXTOS BÍBLICOS NVI ============ */
+const versiculosNVI = {
+  'Jeremias 29.11': 'Porque sou eu que conheço os planos que tenho para vocês", diz o Senhor, "planos de fazê-los prosperar e não de lhes causar dano, planos de dar-lhes esperança e um futuro.',
+  'Jó 23.13': 'Mas ele é ele! Quem poderá fazer-lhe oposição? Ele faz o que quer.',
+  'Jó 42.1-5': 'Então Jó respondeu ao Senhor: "Sei que podes fazer todas as coisas; nenhum dos teus planos pode ser frustrado. Tu perguntaste: ‘Quem é esse que obscurece o meu conselho sem conhecimento? ’ Certo é que falei de coisas que eu não entendia, coisas tão maravilhosas que eu não poderia saber. "Tu disseste: ‘Agora escute, e eu falarei; vou fazer-lhe perguntas, e você me responderá’. Meus ouvidos já tinham ouvido a teu respeito, mas agora os meus olhos te viram.',
+  'Salmos 40.5': 'Senhor meu Deus! Quantas maravilhas tens feito! Não se pode relatar os planos que preparaste para nós! Eu queria proclamá-los e anunciá-los, mas são por demais numerosos!',
+  'Isaías 25.1': 'Senhor, tu és o meu Deus; eu te exaltarei e louvarei o teu nome, pois com grande perfeição tens feito maravilhas, coisas há muito planejadas.',
+  'Isaías 28.29': 'Isso tudo vem da parte do Senhor dos Exércitos, maravilhoso em conselhos e magnífico em sabedoria.',
+  'Jeremias 32.19': 'grandes são os teus propósitos e poderosos os teus feitos. Os teus olhos estão atentos aos atos dos homens; tu retribuis a cada um de acordo com a sua conduta, de acordo com os efeitos das suas obras.',
+  'Amós 4.13': 'Aquele que forma os montes, cria o vento e revela os seus pensamentos ao homem, aquele que transforma a alvorada em trevas, e pisa sobre as montanhas da terra; o SENHOR, o Deus dos Exércitos, é o seu nome.',
+  'Provérbios 4.26': 'Veja bem por onde anda, e os seus passos serão seguros.',
+  'Provérbios 11.23': 'O desejo dos justos resulta em bem; a esperança dos ímpios, em ira.',
+  'Provérbios 22.12': 'Os olhos do Senhor protegem o conhecimento, mas ele frustra as palavras dos infiéis.',
+  'Provérbios 24.27': 'Termine primeiro o seu trabalho a céu aberto; deixe pronta a sua lavoura. Depois constitua família.',
+  '1 Reis 8.17-20': '"Meu pai Davi tinha no coração o propósito de construir um templo em honra do nome do Senhor, o Deus de Israel. Mas o Senhor lhe disse: ‘Você fez bem em ter no coração o plano de construir um templo em honra do meu nome; no entanto, não será você que o construirá, mas o seu filho, que procederá de você; ele construirá o templo em honra do meu nome’. "E o Senhor cumpriu a sua promessa: Sou o sucessor de meu pai Davi, e agora ocupo o trono de Israel, como o Senhor tinha prometido, e construí o templo em honra do nome do Senhor, o Deus de Israel.',
+  '1 Reis 20.21-22': 'O rei de Israel avançou e destruiu os cavalos e carros de guerra e infligiu pesadas baixas aos arameus. Depois disso, o profeta foi ao rei de Israel e disse: "Fortaleça a sua posição e veja o que deve ser feito, pois na próxima primavera o rei da Síria o atacará de novo".',
+  'Isaías 32.8': 'Mas o homem nobre faz planos nobres, e graças aos seus feitos nobres permanece firme.',
+  'Zacarias 7.10': 'Não oprimam a viúva e o órfão, nem o estrangeiro e o necessitado. Nem tramem maldades uns contra os outros’.',
+  'Zacarias 8.17': 'não planejem no íntimo o mal contra o seu próximo, e não queiram jurar com falsidade. Porque eu odeio todas essas coisas", declara o Senhor.',
+  '2 Coríntios 1.15-17': 'Confiando nisso, e para que vocês fossem duplamente beneficiados, planejava primeiro visitá-los em minha ida à Macedônia e voltar a vocês vindo de lá, para que me ajudassem em minha viagem para a Judéia. Quando planejei isso, será que o fiz levianamente? Ou será que faço meus planos de modo mundano, dizendo ao mesmo tempo "sim" e "não"?',
+  'Romanos 1.13': 'Quero que vocês saibam, irmãos, que muitas vezes planejei visitá-los, mas fui impedido de fazê-lo até agora. Meu propósito é colher algum fruto entre vocês, assim como tenho colhido entre os demais gentios.',
+  'Isaías 30.1': '"Ai dos filhos obstinados", declara o Senhor, "que executam planos que não são meus, fazem acordo sem minha aprovação, para ajuntar pecado sobre pecado,',
+  'Provérbios 21.30': 'Não há sabedoria alguma, nem discernimento algum, nem plano algum que possa opor-se ao Senhor.',
+  'Provérbios 16.3': 'Consagre ao Senhor tudo o que você faz, e os seus planos serão bem-sucedidos.',
+  'Provérbios 27.1': 'Não se gabe do dia de amanhã, pois você não sabe o que este ou aquele dia poderá trazer.',
+  'Provérbios 6.16-19': 'Há seis coisas que o Senhor odeia, sete coisas que ele detesta: olhos altivos, língua mentirosa, mãos que derramam sangue inocente, coração que traça planos perversos, pés que se apressam para fazer o mal, a testemunha falsa que espalha mentiras e aquele que provoca discórdia entre irmãos.',
+  'Provérbios 24.9': 'A intriga do insensato é pecado, e o zombador é detestado pelos homens.',
+  'Isaías 29.15': 'Ai daqueles que descem às profundezas para esconder seus planos do Senhor, que agem nas trevas e pensam: "Quem é que nos vê? Quem ficará sabendo? "',
+  'Salmos 20.1-4': 'Que o Senhor te responda no tempo da angústia; o nome do Deus de Jacó te proteja! Do santuário te envie auxílio e de Sião te dê apoio. Lembre-se de todas as tuas ofertas e aceite os teus holocaustos. Pausa Conceda-te o desejo do teu coração e leve a efeito todos os teus planos.',
+  'Salmos 119.18': 'Abre os meus olhos para que eu veja as maravilhas da tua lei.',
+  'Filipenses 2.13': 'pois é Deus quem efetua em vocês tanto o querer quanto o realizar, de acordo com a boa vontade dele.',
+  'Atos 16.7': 'Quando chegaram à fronteira da Mísia, tentaram entrar na Bitínia, mas o Espírito de Jesus os impediu.',
+  'Provérbios 15.22': 'Os planos fracassam por falta de conselho, mas são bem sucedidos quando há muitos conselheiros.',
+  'Êxodo 18.13-26': 'No dia seguinte Moisés assentou-se para julgar as questões do povo, e este permaneceu de pé diante dele, desde a manhã até o cair da tarde. Quando o seu sogro viu tudo o que ele estava fazendo pelo povo, disse: "Que é que você está fazendo? Por que só você se assenta para julgar, e todo este povo o espera de pé, desde a manhã até o cair da tarde? " Moisés lhe respondeu: "O povo me procura para que eu consulte a Deus. Toda vez que alguém tem uma questão, esta me é trazida, e eu decido entre as partes, e ensino-lhes os decretos e leis de Deus". Respondeu o sogro de Moisés: "O que você está fazendo não é bom. Você e o seu povo ficarão esgotados, pois esta tarefa lhe é pesada demais. Você não pode executá-la sozinho. Agora, ouça-me! Eu lhe darei um conselho, e que Deus esteja com você! Seja você o representante do povo diante de Deus e leve a Deus as suas questões. Oriente-os quanto aos decretos e leis, mostrando-lhes como devem viver e o que devem fazer. Mas escolha dentre todo o povo homens capazes, tementes a Deus, dignos de confiança e inimigos de ganho desonesto. Estabeleça-os como chefes de mil, de cem, de cinqüenta e de dez. Eles estarão sempre à disposição do povo para julgar as questões. Trarão a você apenas as questões difíceis; as mais simples decidirão sozinhos. Isso tornará mais leve o seu fardo, porque eles o dividirão com você. Se você assim fizer, e se assim Deus ordenar, você será capaz de suportar as dificuldades, e todo este povo voltará para casa satisfeito". Moisés aceitou o conselho do sogro e fez tudo como ele tinha sugerido. Escolheu homens capazes de todo o Israel e colocou-os como líderes do povo: chefes de mil, de cem, de cinqüenta e de dez. Estes ficaram como juízes permanentes do povo. As questões difíceis levavam a Moisés; as mais simples, porém, eles mesmos resolviam.',
+  '1 Reis 12.6-16': 'O rei Roboão perguntou às autoridades que haviam servido ao seu pai Salomão durante a vida dele: "Como vocês me aconselham a responder a este povo? " Eles responderam: "Se hoje fores um servo desse povo e servi-lo, dando-lhe uma resposta favorável, eles sempre serão teus servos". Roboão, contudo, rejeitou o conselho que as autoridades de Israel lhe tinham dito e consultou os jovens que haviam crescido com ele e o estavam servindo. Perguntou-lhes: "Qual é o conselho de vocês? Como devemos responder a este povo que me diz: ‘Diminui o jugo que teu pai colocou sobre nós’? " Os jovens que haviam crescido com ele responderam: "A este povo que te disse: ‘Teu pai colocou sobre nós um jugo pesado; torna-o mais leve’ — dize: ‘Meu dedo mínimo é mais grosso do que a cintura do meu pai. Pois bem, meu pai lhes impôs um jugo pesado; eu o tornarei ainda mais pesado. Meu pai os castigou com simples chicotes; eu os castigarei com chicotes pontiagudos’ ". Três dias depois, Jeroboão e todo o povo voltaram a Roboão, segundo a orientação dada pelo rei: "Voltem a mim daqui a três dias". Mas o rei lhes respondeu asperamente. Rejeitando o conselho das autoridades de Israel, seguiu o conselho dos jovens e disse: "Meu pai lhes tornou pesado o jugo; eu o tornarei ainda mais pesado. Meu pai os castigou com simples chicotes; eu os castigarei com chicotes pontiagudos". E o rei não ouviu o povo, pois esta mudança nos acontecimentos vinha da parte do Senhor, para que se cumprisse a palavra que o Senhor havia falado a Jeroboão, filho de Nebate, por meio do silonita Aías. Quando todo o Israel viu que o rei se recusava a ouvi-los, responderam ao rei: "Que temos em comum com Davi? Que temos em comum com o filho de Jessé? Para as suas tendas, ó Israel! Cuide da sua própria casa, ó Davi! " E assim os israelitas foram para as suas casas.',
+  'Neemias 6.10-13': 'Um dia fui à casa de Semaías, filho de Delaías, neto de Meetabel, que estava trancado portas adentro. Ele disse: "Vamos encontrar-nos na casa de Deus, no templo, a portas fechadas, pois estão querendo matá-lo; eles virão esta noite". Todavia, eu lhe respondi: Acha que um homem como eu deveria fugir? Alguém como eu deveria entrar no templo para salvar a vida? Não, eu não irei! Percebi que Deus não o tinha enviado, e que ele tinha profetizado contra mim porque Tobias e Sambalate o tinham contratado. Ele tinha sido pago para me intimidar, a fim de que eu cometesse um pecado agindo assim, e então eles poderiam difamar-me e desacreditar-me.',
+  'Ester 2.20': 'Ester havia mantido segredo sobre seu povo e sobre a origem de sua família, conforme a ordem de Mardoqueu, pois continuava a seguir as instruções de Mardoqueu, como fazia quando ainda estava sob sua tutela.',
+  'Provérbios 20.18': 'Os conselhos são importantes para quem quiser fazer planos, e quem sai à guerra precisa de orientação.',
+  'Provérbios 25.12': 'Como brinco de ouro e enfeite de ouro fino é a repreensão dada com sabedoria a quem se dispõe a ouvir.',
+  'Eclesiastes 9.18': 'A sabedoria é melhor do que as armas de guerra, mas um só pecador destrói muita coisa boa.',
+  'Daniel 4.27': 'Portanto, ó rei, aceita o meu conselho: Renuncia a teus pecados e à tua maldade, pratique a justiça e tenha compaixão dos necessitados. Talvez, então, continues a viver em paz".',
+  'Provérbios 16.1': 'Ao homem pertencem os planos do coração, mas do Senhor vem a resposta da língua.',
+  'Provérbios 16.1-3': 'Ao homem pertencem os planos do coração, mas do Senhor vem a resposta da língua. Todos os caminhos do homem lhe parecem puros, mas o Senhor avalia o espírito. Consagre ao Senhor tudo o que você faz, e os seus planos serão bem-sucedidos.',
+  'Jó 5.12': 'Ele frustra os planos dos astutos, para que fracassem as mãos deles.',
+  'Salmos 5.10': 'Condena-os, ó Deus! Caiam eles por suas próprias maquinações. Expulsa-os por causa dos seus muitos crimes, pois se rebelaram contra ti.',
+  'Salmos 31.20': 'No abrigo da tua presença os escondes das intrigas dos homens; na tua habitação os proteges das línguas acusadoras.',
+  'Salmos 33.10': 'O Senhor desfaz os planos das nações e frustra os propósitos dos povos.',
+  'Provérbios 16.9': 'Em seu coração o homem planeja o seu caminho, mas o Senhor determina os seus passos.',
+  'Provérbios 16.33': 'A sorte é lançada no colo, mas a decisão vem do Senhor.',
+  'Provérbios 19.21': 'Muitos são os planos no coração do homem, mas o que prevalece é o propósito do Senhor.',
+  'Isaías 8.10': 'Mesmo que vocês criem estratégias, elas serão frustradas; mesmo que façam planos, não terão sucesso, pois Deus está conosco!',
+  'Isaías 55.8-9': '"Pois os meus pensamentos não são os pensamentos de vocês, nem os seus caminhos são os meus caminhos", declara o Senhor. "Assim como os céus são mais altos do que a terra, também os meus caminhos são mais altos do que os seus caminhos e os meus pensamentos mais altos do que os seus pensamentos.',
+  'Lucas 1.51': 'Ele realizou poderosos feitos com seu braço; dispersou os que são soberbos no mais íntimo do coração.',
+  'Provérbios 14.12': 'Há caminho que parece certo ao homem, mas no final conduz à morte.'
+};
+
+/* ============ INICIALIZAÇÃO ============ */
+window.onload = function() {
+  carregarTudo();
+};
+
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') {
+    document.getElementById('modal-overlay').classList.remove('aberto');
+  }
+});
+</script>
+
+</body>
+</html>
